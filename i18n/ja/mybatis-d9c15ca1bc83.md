@@ -2,13 +2,13 @@
 
 Mapper インターフェースを通して、パラメーターのバインド、結果マッピング、動的 SQL、キャッシュを学びます。
 
-**前提知識とバージョン：** まず SQL と JDBC を学んでください。本記事は MyBatis 3 の概念を使用し、従来の POM と画像を残しています。古い依存関係は保守時の比較用です。パラメーターバインドの例は完全なログインシステムではなく、実際のログインで平文パスワードを SQL で比較してはいけません。
+**前提知識とバージョン：** まず SQL と JDBC を学んでください。本記事は MyBatis 3 の概念を使用し、従来の POM と画像を残しています。古い依存関係は保守時の比較用です。パラメーターバインドの例は完全なログインシステムではなく、実際のログインで平文パスワードを SQL で比較してはいけません。 文中の Log4j 1.x は2015年に保守を終了しており、新規プロジェクトには使いません。旧設定の確認用として扱い、新しいコードでは保守されているログ実装を選びます。[Log4j 1.x の状況](https://logging.apache.org/log4j/1.x/)。
 
 **スクリーンショットについて：** 画像には元の学習環境での操作手順を残しています。画像内の古い書き方が本文と異なる場合は、改訂した本文と使用するバージョンの公式ドキュメントに従ってください。
 
 **例の使い方：** 全ファイルと実行手順を明示したプロジェクト以外では、コードブロックは各節の独立した断片です。省略箇所や仮の名前を補ってください。誤りと明記した行は問題を説明するためのものです。同じ節にある代替の書き方を組み合わせないでください。
 
-[ドキュメント一覧](README.md) · [公式リファレンス](https://mybatis.org/mybatis-3/zh/index.html)
+[ドキュメント一覧](README.md) · [公式リファレンス](https://mybatis.org/mybatis-3/zh_CN/index.html)
 
 **目次**
 
@@ -409,7 +409,7 @@ public class UserMapperTest {
 5. パッケージ内のすべての型に既定のエイリアスを設定する。エイリアスはクラス名で、大文字小文字を区別しない。
 6. environments：複数のデータベース接続環境を設定する。属性：default で既定の環境の id を指定する。
 7. environment：具体的なデータベース接続環境を設定する。属性：id は環境の一意の識別子。environments タグの default にその id を設定すると、既定の環境になる。
-8. transactionManager：トランザクション の管理方式を設定する。属性：type は トランザクション の管理方式で、type="JDBC|MANAGED"。type="JDBC" では現在の環境の トランザクション を手動で管理する。type="MANAGED" では トランザクション の管理を委ねる。例：Spring の AOP。
+8. transactionManager：type="JDBC" は接続の commit/rollback を使用します。自動コミットは openSession の設定によるため、常に手動コミットが必要なわけではありません。type="MANAGED" は外部コンテナーにコミットとロールバックを委ねます。Spring 連携は MyBatis-Spring のトランザクション管理を使用し、MANAGED と Spring AOP は同義ではありません。[環境とトランザクションの設定](https://mybatis.org/mybatis-3/configuration.html#environments)。
 9. dataSource：データソースを設定する。属性：type は種類を指定し、type="POOLED|UNPOOLED|JNDI"。type="POOLED" は接続プールを使い、作成した接続をキャッシュして再利用するため、作り直す必要がない。type="UNPOOLED" はプールを使わず、毎回接続を作成する。type="JNDI" はコンテキストのデータソースを取得する。
 10. ドライバーの完全修飾クラス名を設定する
 11. データベースの接続 URL を設定する
@@ -1766,7 +1766,7 @@ User select(@Param("username") String username,@Param("password") String passwor
 
 Mybatis は複数の引数を Map に格納します。値は各引数の値で、`@Param` を付けない場合、キーには次の命名規則を使用します。
 
-- arg で始まる名前：最初は arg0、2番目は arg1、という順になります。例：
+- この例は -parameters を付けず、useActualParamName=true のため、リフレクション名は arg0、arg1 です。-parameters を付けると実際の仮引数名を使い、useActualParamName を無効にすると別の番号規則になります。すべてのプロジェクトで arg0 が使えるわけではありません。例：
 
   > map.put("arg0", 引数値1);
   >
@@ -1884,7 +1884,7 @@ Mybatis は複数の引数を Map に格納します。値は各引数の値で�
   >
   > map.put("collection", collection コレクション;
 
-  \==`@Param` アノテーションで、map の既定の arg キー名を置き換えられます。==
+  \==単一のコレクションや配列に `@Param` を付けたら、foreach の collection には指定した名前を使います。collection、list、array の別名が残ると仮定しないでください。未指定の場合も arg0 はコンパイル設定をまたいで保証されません。==
 
 - List コレクション型
 
@@ -1896,7 +1896,7 @@ Mybatis は複数の引数を Map に格納します。値は各引数の値で�
   >
   > map.put("list", list コレクション);
 
-  \==`@Param` アノテーションで、map の既定の arg キー名を置き換えられます。==
+  \==単一のコレクションや配列に `@Param` を付けたら、foreach の collection には指定した名前を使います。collection、list、array の別名が残ると仮定しないでください。未指定の場合も arg0 はコンパイル設定をまたいで保証されません。==
 
 - Array 型
 
@@ -1906,7 +1906,7 @@ Mybatis は複数の引数を Map に格納します。値は各引数の値で�
   >
   > map.put("array", 配列);
 
-  \==`@Param` アノテーションで、map の既定の arg キー名を置き換えられます。==
+  \==単一のコレクションや配列に `@Param` を付けたら、foreach の collection には指定した名前を使います。collection、list、array の別名が残ると仮定しないでください。未指定の場合も arg0 はコンパイル設定をまたいで保証されません。==
 
 - その他の型
 
@@ -1968,7 +1968,7 @@ Mybatis は CURD 操作用に、名前から意味が分かるアノテーショ
 
 - MyBatis でパラメーター値を取得する方法は、${} と #{} の2つです。
 - ${} は文字列の連結、#{} はプレースホルダーへの値のバインドです。
-- ${} は文字列を連結して SQL を作るため、文字列型や日付型の値には手動で単一引用符を付ける必要があります。#{} はプレースホルダーに値をバインドするため、文字列や日付の値を自動で処理でき、単一引用符を手動で付ける必要はありません。
+- ${} はテキストを SQL に直接挿入するため、文字列や日付のリテラルには引用符の処理が必要で、未検証のユーザー入力は危険です。#{} は ? プレースホルダーを生成し、TypeHandler と JDBC で値をバインドします。SQL 文字列に単一引用符を追加する仕組みではなく、'#{name}' と書いてはいけません。通常の値には #{} を優先します。
   <a id="section-19"></a>
 
 ## 単一のリテラル型パラメーター :id=h-2fb02fd1ec44
@@ -1995,10 +1995,10 @@ Mybatis は CURD 操作用に、名前から意味が分かるアノテーショ
 
 - mapper メソッドの引数が複数ある場合、MyBatis は自動で map に格納します。
 
-  1. arg0、arg1... をキー、引数を値にします。
+  1. この例では実際の引数名を保存せず useActualParamName を有効にしているため、キーは arg0、arg1... です。コンパイルや設定によって名前は変わります。
   2. param1、param2... をキー、引数を値にします。
 - ${} または #{} で map のキーにアクセスすれば、対応する値を取得できます。${} には手動の単一引用符が必要です。
-- arg と param のどちらも使用できますが、arg は arg0、param は param1 から始まります。
+- param1、param2 は複数の通常の引数の汎用別名です。arg0、arg1 の有無はコンパイル設定と useActualParamName に依存します。実際には各引数に @Param を付け、環境差への依存を避けます。[引数名の設定](https://mybatis.org/mybatis-3/configuration.html#settings)。
 
 ```xml
 <!--User checkLogin(String username,String password);-->
@@ -2402,7 +2402,7 @@ public void insertUser() {
     - 子タグの属性：
       - property：マッピング対象のエンティティのプロパティ名
       - column：マッピング対象のテーブルのカラム名
-- カラム名とプロパティ名が異なる場合、resultMap で独自のマッピングを設定できます。この例では、名前が一致するプロパティも含め、すべてのプロパティを列挙して対応付けます。
+- カラム名とプロパティ名が異なる場合は、resultMap で明示的に対応付けます。全プロパティの列挙は必須ではありません。単純な結果では、既定の PARTIAL 自動マッピングが未設定の同名カラムも処理します。入れ子のマッピングや autoMapping=false は別途確認します。[自動マッピングの説明](https://mybatis.org/mybatis-3/sqlmap-xml.html#Auto-mapping)。
 
 ```xml
 <resultMap id="empResultMap" type="Emp">
@@ -2653,10 +2653,10 @@ List<Emp> getDeptAndEmpByStepTwo(@Param("did") Integer did);
 
 ## 遅延読み込み :id=h-556efc5e5ef2
 
-- 段階的な検索には、遅延読み込みを実現できる利点があります。ただし、コア設定ファイルで次のグローバル設定が必要です。
-  - lazyLoadingEnabled：遅延読み込みのグローバルな切り替え。オンにすると、関連オブジェクトを遅延読み込みする
+- マッピングのネストした select は、関連データにアクセスするときまで実行を遅らせられます。次の設定で既定の動作を決めます。
+  - lazyLoadingEnabled は、ネストした select を既定で遅延読み込みするかどうかを決めます。
   - aggressiveLazyLoading：オンの場合、いずれかのメソッドを呼ぶとオブジェクトの全プロパティを読み込む。オフなら各プロパティを必要に応じて読み込む
-- これで必要なデータに対応する SQL だけを実行できます。association や collection の fetchType 属性で、個別の検索の遅延読み込みを設定できます。fetchType="lazy（遅延読み込み）|eager（即時読み込み）"。
+- association または collection に fetchType="lazy" か fetchType="eager" を指定すると、その関連だけグローバル設定を上書きできます。一覧の各項目で関連プロパティを読むと追加クエリが多数発行されることがあります。SQL ログで実行回数を確認してください。
 
 ```xml
 <settings>

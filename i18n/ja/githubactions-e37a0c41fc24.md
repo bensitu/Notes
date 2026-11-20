@@ -2,9 +2,9 @@
 
 学習目標：変更ごとにローカルと同じ検証を自動実行し、失敗したらマージやリリースを止めます。先にGitと各プロジェクトのテストコマンドを習得してください。
 
-**適用範囲：**&#x47;itHub Actionsのホスト型Linux runnerです。テンプレートの第三者Actionは完全なコミットSHAで固定し、実行環境はJava 25、Node 24、Python 3.15、uvのバージョンを固定します。
+**適用範囲：** テンプレートは GitHub ホステッドの Linux ランナーで動作します。各アクションは完全なコミット SHA、uv は 0.13.7 に固定しています。Java 25、Node 24、Python 3.15 はバージョン系列の指定で、同じ系列でもパッチバージョンは変わる場合があります。
 
-[ドキュメント一覧](README.md) · [一貫したサンプルプロジェクトと実行手順](examples/taskboard/README.md)
+[ドキュメント一覧](README.md) · [タスク管理サンプルの起動手順](examples/taskboard/README.md)
 
 **目次**
 
@@ -32,7 +32,9 @@ CIは変更を頻繁に統合して自動検証することです。継続的デ
 
 ```powershell
 New-Item -ItemType Directory -Force .github/workflows
-Copy-Item examples/taskboard/ci/learning-examples.yml .github/workflows/learning-examples.yml
+if (-not (Test-Path -LiteralPath .github/workflows/learning-examples.yml)) {
+    Copy-Item examples/taskboard/ci/learning-examples.yml .github/workflows/learning-examples.yml
+}
 ```
 
 同名のワークフローがある場合は、直接上書きせず先に内容を比較してください。examples内のテンプレートは自動実行されません。標準のワークフローディレクトリにコピーしてコミットすると、push、pull_request、手動イベントで実行されます。
@@ -41,12 +43,12 @@ Copy-Item examples/taskboard/ci/learning-examples.yml .github/workflows/learning
 
 ## テンプレートの実行内容 :id=h-2728fca57ce1
 
-| job      | 主な検証                        | 成果物              |
+| ジョブ | 主なチェック | 結果の確認先 |
 | -------- | --------------------------- | ---------------- |
 | java     | mvn verify                  | テスト済みのJAR        |
 | frontend | npm ci、テスト、型チェック、ビルド        | dist             |
-| python   | ロックに従うインストール、Ruff、pytest    | テスト結果            |
-| browser  | 実際のバックエンドを起動してPlaywrightを実行 | 実際のログインとタスク操作の結果 |
+| python | ロックファイルに従ってインストールし、Ruff と pytest を実行 | ジョブのログ |
+| browser | Java バックエンドを起動し、Playwright でログインとタスク操作をテスト | ジョブのログ |
 
 重複作業を減らすため、browser jobは起動用のJARをテストを省略してビルドします。独立したjava jobは完全なテストを実行する必要があります。リリースの条件はbrowserだけでなく、必須のすべてのjobの成功に依存させます。
 
@@ -58,7 +60,7 @@ npm ciはロックファイルを確認し、uv sync --lockedは依存関係の�
 
 キャッシュはダウンロードの高速化に、成果物は今回のビルド結果の受け渡しに使用します。キャッシュは無効化や置換があり得るため、唯一のリリース元にしてはいけません。成果物には元のコミット、ビルド番号、チェックサム、保持期間を記録します。
 
-テンプレートはJARとdistをアップロードし、7日間保持します。正式なリリースにはイメージのビルド、スキャン、リポジトリの権限、環境の保護も必要です。テンプレートは本番サーバーが設定済みであるとはしていません。
+テンプレートがアップロードするのは Java の JAR とフロントエンドの dist ディレクトリで、保持期間は 7 日です。コンテナーを配布する場合はイメージをビルドしてプッシュするジョブを追加し、デプロイ環境に権限、対象ブランチの制限、承認などを設定します。
 
 <a id="section-5"></a>
 

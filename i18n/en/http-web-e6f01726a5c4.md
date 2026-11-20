@@ -2,9 +2,9 @@
 
 Learning objectives: read a request and response and distinguish network, authentication, permission, and input errors. Basic browser skills are required first.
 
-**Scope:** Focuses on modern browsers, HTTP semantics, and same-origin Web applications. The running project uses HTTP locally; public deployment requires HTTPS.
+**Scope:** Focuses on modern browsers, HTTP semantics, and same-origin Web applications. The taskboard example uses HTTP locally; public deployment requires HTTPS.
 
-[Document index](README.md) · [Running project and instructions](examples/taskboard/README.md)
+[Document index](README.md) · [Taskboard example and setup guide](examples/taskboard/README.md)
 
 **Contents**
 
@@ -35,7 +35,7 @@ Idempotency describes the intended effect of repeated execution, not identical r
 
 ## Minimal exercise: inspect real responses :id=h-a665f96b1dd4
 
-Start the running project's backend first:
+Start the taskboard example's backend first:
 
 ```powershell
 curl.exe -i http://127.0.0.1:8080/actuator/health
@@ -72,13 +72,13 @@ HttpOnly restricts script access to cookies; Secure requires secure transport; S
 | SQL injection       | Concatenating input into SQL structure                        | Parameter binding; program allowlists for dynamic table names and sort fields          |
 | Unauthorized access | Changing a task ID in URL to read someone else's task         | Check task ownership against the current user on the server                            |
 
-CORS is browser control over cross-origin reads. Opening CORS does not log users in or grant business permissions; non-browser clients are not subject to the same read restrictions.
+An origin consists of a scheme, host, and port. Browsers use CORS response headers to decide whether scripts may read another origin’s response. Some requests go straight to the server. Others require a successful OPTIONS preflight before the browser sends the actual request. A CORS error can therefore appear after the server has processed a request. The API still needs its own authentication, authorization, and CSRF checks.
 
 <a id="section-5"></a>
 
 ## Caching, HTTPS, and boundaries :id=h-5d9a8c914b9d
 
-Content-hashed static assets suit long-term caching; the HTML entry point should support revalidation. Personal data and tokens must not enter shared caches. ETag and If-None-Match support conditional requests; 304 is not a business failure.
+Static files with a content hash in the filename are suitable for long-term caching. For entry HTML, Cache-Control: no-cache permits storage but requires validation before reuse. When a GET sends If-None-Match and the ETag still matches, the server can return 304 and the browser reuses the stored body. The private directive prevents storage by shared caches. Use no-store for sensitive credentials to tell all caches to avoid storing that response.
 
 HTTPS protects transport, but verify the domain and certificate are valid. Do not fix production connections by disabling certificate checks. Proxies should trust forwarded headers only from known proxies.
 
@@ -88,7 +88,7 @@ This project forwards /api requests through Vite or Nginx so browsers use same-o
 
 ## Verification and development quick reference :id=h-0d003d14ab05
 
-Record URL, method, status, Content-Type, cookies, and request body in the browser Network panel. For 403, distinguish insufficient permissions from missing CSRF first; for 401, check session expiration first.
+In the browser’s Network panel, inspect the method, status, Content-Type, and whether cookies were sent. Redact cookie values, tokens, and personal data in request bodies before sharing screenshots. For a 401, check whether you are signed in and the session is still valid. For a 403, check permissions and the CSRF token separately.
 
 Avoid logging passwords, full cookies, Authorization, or CSRF tokens. Tests for creation, deletion, and permission changes must cover success and rejection paths.
 

@@ -4,7 +4,7 @@ Learning objectives: understand asynchronous decoupling, acknowledgments, redeli
 
 **Scope:** Teaching server: RabbitMQ 4.2; see the lockfile for the Python pika version. The example uses AMQP 0-9-1, durable topology, and manual acknowledgments. Start the middleware containers first.
 
-[Document index](README.md) · [Running project and instructions](examples/taskboard/README.md)
+[Document index](README.md) · [Taskboard example and setup guide](examples/taskboard/README.md)
 
 **Contents**
 
@@ -36,7 +36,7 @@ An exchange is not a queue. A publisher confirmation only means the broker has a
 
 ## Minimal run instructions :id=h-e67da6969aa8
 
-First start from the running project directory:
+First start from the taskboard project directory:
 
 ```powershell
 docker compose --env-file .env --profile tools up -d rabbit
@@ -62,7 +62,7 @@ The [complete code](examples/taskboard/python/src/task_tools/mq_demo.py) retriev
 
 The producer enables confirms, marks messages persistent, and requires successful routing. The consumer first writes eventId together with the business effect into a local SQLite transaction, then acknowledges only after commit.
 
-When the same eventId arrives again, a database unique key prevents duplicate insertion. The demonstrated “business effect” is a single database record. It sends no email and does not claim the database and an external email service can commit atomically together.
+The unique key prevents reinsertion of an eventId. This implementation deduplicates only by ID, so different content with the same ID is also ignored; real systems should detect that conflict. Deduplication is shared only when using the same SQLite file, not independent files on different consumer machines. The effect is one database record, with no email or atomic commit across external services.
 
 In a clean practice queue, publish / consume again with the same eventId; expect Committed new effect: False. Inspect handled-events.db, rather than only checking that the queue emptied.
 

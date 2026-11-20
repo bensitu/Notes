@@ -4,7 +4,7 @@
 
 **適用範囲：**&#x4E00;貫したサンプルプロジェクトではPython 3.15、uv 0.13.7、pyproject.toml、uv.lock、Ruff、pytestを使用します。各パッケージのバージョンは固定されており、読者が最新の依存関係を手作業で組み合わせる必要はありません。
 
-[ドキュメント一覧](README.md) · [一貫したサンプルプロジェクトと実行手順](examples/taskboard/README.md)
+[ドキュメント一覧](README.md) · [タスク管理サンプルの起動手順](examples/taskboard/README.md)
 
 **目次**
 

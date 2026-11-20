@@ -5,8 +5,8 @@
       "source": "ApacheKafka基础与实践.md",
       "slug": "apachekafka-a7e474ec58d6",
       "language": "en",
-      "source_hash": "785a15dcfe5eea3d9dea7139b397f20efaf72209136df9cf0a12da53c02830fd",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "d9c5756609922feb8edc0fc80ff367ecb3a044cb503e3b11bdbde73d0ecdcf4e",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -57,8 +57,8 @@
       "source": "ApacheKafka基础与实践.md",
       "slug": "apachekafka-a7e474ec58d6",
       "language": "ja",
-      "source_hash": "785a15dcfe5eea3d9dea7139b397f20efaf72209136df9cf0a12da53c02830fd",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "d9c5756609922feb8edc0fc80ff367ecb3a044cb503e3b11bdbde73d0ecdcf4e",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -239,8 +239,8 @@
       "source": "Docker与Compose.md",
       "slug": "docker-compose-cdc15cf9c735",
       "language": "en",
-      "source_hash": "3cc260beb77a9246c98b036626b9030c1943747846bef6d6f84fec5984770186",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "9b3d1c0985e496b10ae9dbe16463cfaf9e839b05f5802321758f4d84ab28e990",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -280,14 +280,14 @@
         "官方参考": "h-1d0c8734d7cb",
         "h-1d0c8734d7cb": "h-1d0c8734d7cb"
       },
-      "structure_hash": "650281f27cc74557e83006bc2d9c667bad5dd5b89a87bfed67b4406893f7e191"
+      "structure_hash": "f769e004c4b80963a8aa1767315aad1d438b4af7d848b2dd7378fa929c72621d"
     },
     {
       "source": "Docker与Compose.md",
       "slug": "docker-compose-cdc15cf9c735",
       "language": "ja",
-      "source_hash": "3cc260beb77a9246c98b036626b9030c1943747846bef6d6f84fec5984770186",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "9b3d1c0985e496b10ae9dbe16463cfaf9e839b05f5802321758f4d84ab28e990",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -327,14 +327,14 @@
         "官方参考": "h-1d0c8734d7cb",
         "h-1d0c8734d7cb": "h-1d0c8734d7cb"
       },
-      "structure_hash": "650281f27cc74557e83006bc2d9c667bad5dd5b89a87bfed67b4406893f7e191"
+      "structure_hash": "f769e004c4b80963a8aa1767315aad1d438b4af7d848b2dd7378fa929c72621d"
     },
     {
       "source": "FastAPI接口开发.md",
       "slug": "fastapi-3d8c7f7442d7",
       "language": "en",
-      "source_hash": "f7694c2dbfec1deb67daa5ebf659ccd57f44504a6d10d22dbf1211dab717b9d3",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "639a40ed2b43bdc727a2bfae99491652c2e426979ec116794bd6771ab4373eb2",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -380,8 +380,8 @@
       "source": "FastAPI接口开发.md",
       "slug": "fastapi-3d8c7f7442d7",
       "language": "ja",
-      "source_hash": "f7694c2dbfec1deb67daa5ebf659ccd57f44504a6d10d22dbf1211dab717b9d3",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "639a40ed2b43bdc727a2bfae99491652c2e426979ec116794bd6771ab4373eb2",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -427,8 +427,8 @@
       "source": "GitHubActions持续集成.md",
       "slug": "githubactions-e37a0c41fc24",
       "language": "en",
-      "source_hash": "ed0c56218be0021960d81bb19032c444e98f4451a9c65926ca2f6d5b47f9cdc0",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "65ac30a94a0ef8b301e9f092c7d606a2322d7f52e902e2982f22b53f1679b07c",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -468,14 +468,14 @@
         "官方参考": "h-27c3ccb79f68",
         "h-27c3ccb79f68": "h-27c3ccb79f68"
       },
-      "structure_hash": "a1da1c506966191b314f36a5b4059c7eb53532ddc7bbfe8f4e6e2b6f088e6db0"
+      "structure_hash": "9a3af996279e6cd3d5811e0491c116911cb3adfe700ace4179b46202812be5cb"
     },
     {
       "source": "GitHubActions持续集成.md",
       "slug": "githubactions-e37a0c41fc24",
       "language": "ja",
-      "source_hash": "ed0c56218be0021960d81bb19032c444e98f4451a9c65926ca2f6d5b47f9cdc0",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "65ac30a94a0ef8b301e9f092c7d606a2322d7f52e902e2982f22b53f1679b07c",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -515,14 +515,14 @@
         "官方参考": "h-27c3ccb79f68",
         "h-27c3ccb79f68": "h-27c3ccb79f68"
       },
-      "structure_hash": "a1da1c506966191b314f36a5b4059c7eb53532ddc7bbfe8f4e6e2b6f088e6db0"
+      "structure_hash": "9a3af996279e6cd3d5811e0491c116911cb3adfe700ace4179b46202812be5cb"
     },
     {
       "source": "Git与团队协作.md",
       "slug": "git-084e2549d40c",
       "language": "en",
-      "source_hash": "c0c386f3e91df10d0fb63c2b8a72daf415713e732e5deaec3b4b00738aec3e77",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "07a0e281f1cda35b220a95983ea1ea44ed03bba946bbd16e2033b16c04b4b34f",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -564,8 +564,8 @@
       "source": "Git与团队协作.md",
       "slug": "git-084e2549d40c",
       "language": "ja",
-      "source_hash": "c0c386f3e91df10d0fb63c2b8a72daf415713e732e5deaec3b4b00738aec3e77",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "07a0e281f1cda35b220a95983ea1ea44ed03bba946bbd16e2033b16c04b4b34f",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -607,8 +607,8 @@
       "source": "HTTP与Web安全基础.md",
       "slug": "http-web-e6f01726a5c4",
       "language": "en",
-      "source_hash": "5c5375913e43be94d1dff3c59a368f97ad2cad0e1da47dc6bda631cc94b03299",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "78b9e279cf5ec3bd7255d98b79933886e8247a41d4f6c08ad60abf7a96b94141",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -655,8 +655,8 @@
       "source": "HTTP与Web安全基础.md",
       "slug": "http-web-e6f01726a5c4",
       "language": "ja",
-      "source_hash": "5c5375913e43be94d1dff3c59a368f97ad2cad0e1da47dc6bda631cc94b03299",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "78b9e279cf5ec3bd7255d98b79933886e8247a41d4f6c08ad60abf7a96b94141",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -703,8 +703,8 @@
       "source": "IDEA创建JSF项目.md",
       "slug": "idea-jsf-a10872548a14",
       "language": "en",
-      "source_hash": "891c5cfe22362373add7cc490a7a5acb6e82c636e650b6f1833e37e79e3d7f26",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "0ea3a5e40611bba9bbae43845072180eaa9c0f7752b5d07cce70f287135d965f",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -773,8 +773,7 @@
         "2输入名字finish": "h-e675018e4212",
         "_2、输入名字，finish": "h-e675018e4212",
         "h-e675018e4212": "h-e675018e4212",
-        "3右键新建的1项目选择添加框架支持": "h-86ea7d65eaad",
-        "_3、右键新建的1项目，选择添加框架支持": "h-86ea7d65eaad",
+        "3右键新建的项目选择添加框架支持": "h-86ea7d65eaad",
         "h-86ea7d65eaad": "h-86ea7d65eaad",
         "4选择jsf点击use-library选择下面两个jar包": "h-fdd4b34e4072",
         "_4、选择jsf，点击use-library，选择下面两个jar包": "h-fdd4b34e4072",
@@ -793,7 +792,9 @@
         "h-5fcb37a62a0b": "h-5fcb37a62a0b",
         "附加在tomcat上部署从maven骨架创建的jsf项目": "h-438cfc9d7f9f",
         "附加：在tomcat上部署从maven骨架创建的jsf项目": "h-438cfc9d7f9f",
-        "h-438cfc9d7f9f": "h-438cfc9d7f9f"
+        "h-438cfc9d7f9f": "h-438cfc9d7f9f",
+        "3右键新建的1项目选择添加框架支持": "h-86ea7d65eaad",
+        "_3、右键新建的1项目，选择添加框架支持": "h-86ea7d65eaad"
       },
       "structure_hash": "8a386221ab5f9211102c0c7f0b8036c3d903ffa23cf8f330bbd2bc33047cdb0b"
     },
@@ -801,8 +802,8 @@
       "source": "IDEA创建JSF项目.md",
       "slug": "idea-jsf-a10872548a14",
       "language": "ja",
-      "source_hash": "891c5cfe22362373add7cc490a7a5acb6e82c636e650b6f1833e37e79e3d7f26",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "0ea3a5e40611bba9bbae43845072180eaa9c0f7752b5d07cce70f287135d965f",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -871,8 +872,7 @@
         "2输入名字finish": "h-e675018e4212",
         "_2、输入名字，finish": "h-e675018e4212",
         "h-e675018e4212": "h-e675018e4212",
-        "3右键新建的1项目选择添加框架支持": "h-86ea7d65eaad",
-        "_3、右键新建的1项目，选择添加框架支持": "h-86ea7d65eaad",
+        "3右键新建的项目选择添加框架支持": "h-86ea7d65eaad",
         "h-86ea7d65eaad": "h-86ea7d65eaad",
         "4选择jsf点击use-library选择下面两个jar包": "h-fdd4b34e4072",
         "_4、选择jsf，点击use-library，选择下面两个jar包": "h-fdd4b34e4072",
@@ -891,7 +891,9 @@
         "h-5fcb37a62a0b": "h-5fcb37a62a0b",
         "附加在tomcat上部署从maven骨架创建的jsf项目": "h-438cfc9d7f9f",
         "附加：在tomcat上部署从maven骨架创建的jsf项目": "h-438cfc9d7f9f",
-        "h-438cfc9d7f9f": "h-438cfc9d7f9f"
+        "h-438cfc9d7f9f": "h-438cfc9d7f9f",
+        "3右键新建的1项目选择添加框架支持": "h-86ea7d65eaad",
+        "_3、右键新建的1项目，选择添加框架支持": "h-86ea7d65eaad"
       },
       "structure_hash": "8a386221ab5f9211102c0c7f0b8036c3d903ffa23cf8f330bbd2bc33047cdb0b"
     },
@@ -899,8 +901,8 @@
       "source": "Java Web基础.md",
       "slug": "java-web-f9db97efdc0c",
       "language": "en",
-      "source_hash": "ca84d5d6ea7a8798c0ac9801b2c8a5e70872d3ac217f61bae913cddc12c3d1fc",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "96af6c2dc095565fac9326c7b0d222e109a9d6604cd3805ad1351d0239e9e822",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -962,14 +964,14 @@
         "获取servletcontext": "h-4ba574f26b4b",
         "h-4ba574f26b4b": "h-4ba574f26b4b"
       },
-      "structure_hash": "2d7982ca79352443b01961dc190b8292c4043b4d31ad1112508453c8bc1b99fd"
+      "structure_hash": "ec243ad996d399a68f07b5f3317c9c8ba282a08f55290a9fe31fe307b08ff5c0"
     },
     {
       "source": "Java Web基础.md",
       "slug": "java-web-f9db97efdc0c",
       "language": "ja",
-      "source_hash": "ca84d5d6ea7a8798c0ac9801b2c8a5e70872d3ac217f61bae913cddc12c3d1fc",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "96af6c2dc095565fac9326c7b0d222e109a9d6604cd3805ad1351d0239e9e822",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -1031,7 +1033,7 @@
         "获取servletcontext": "h-4ba574f26b4b",
         "h-4ba574f26b4b": "h-4ba574f26b4b"
       },
-      "structure_hash": "2d7982ca79352443b01961dc190b8292c4043b4d31ad1112508453c8bc1b99fd"
+      "structure_hash": "ec243ad996d399a68f07b5f3317c9c8ba282a08f55290a9fe31fe307b08ff5c0"
     },
     {
       "source": "JDBC基础.md",
@@ -1161,8 +1163,8 @@
       "source": "JSF 基础.md",
       "slug": "jsf-72b623372d0e",
       "language": "en",
-      "source_hash": "3f4973d1b12f015bd3add5c74f7889901fde9937fbb7ac6f817ae90203c69d00",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "6432c2fc443af0e2d70e68c85caa280424128c537cd6d1aca3e11d4400db8915",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -1221,14 +1223,14 @@
         "访问-javascript-文件": "h-00b6258d1850",
         "h-00b6258d1850": "h-00b6258d1850"
       },
-      "structure_hash": "1811098029c4940bc1e8f793742ce18904c7809c414a8f608e0190d85181ef04"
+      "structure_hash": "9ac6c867af18d566c0a45a07ef1a0f05a3b03bb0651f9d6071bb52d76f9e1c77"
     },
     {
       "source": "JSF 基础.md",
       "slug": "jsf-72b623372d0e",
       "language": "ja",
-      "source_hash": "3f4973d1b12f015bd3add5c74f7889901fde9937fbb7ac6f817ae90203c69d00",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "6432c2fc443af0e2d70e68c85caa280424128c537cd6d1aca3e11d4400db8915",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -1287,14 +1289,14 @@
         "访问-javascript-文件": "h-00b6258d1850",
         "h-00b6258d1850": "h-00b6258d1850"
       },
-      "structure_hash": "1811098029c4940bc1e8f793742ce18904c7809c414a8f608e0190d85181ef04"
+      "structure_hash": "9ac6c867af18d566c0a45a07ef1a0f05a3b03bb0651f9d6071bb52d76f9e1c77"
     },
     {
       "source": "JSF 标签.md",
       "slug": "jsf-0bb3df295e16",
       "language": "en",
-      "source_hash": "185e79d8ab0badda80436e03aea7a1ec8d927799f2282fbdf8bdce327ac53949",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "badffe91d001b1fc315c3a97752bb00a5803cdf88da482cb3cd249585a675b81",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -1506,14 +1508,14 @@
         "使用复合组件": "h-e6a37bf8febf",
         "h-e6a37bf8febf": "h-e6a37bf8febf"
       },
-      "structure_hash": "c7e398ba98ecb1465e3e9bda5a3f17fe1ccbc833c226d4887b8ae9ec9e1b00ac"
+      "structure_hash": "74a9f28f61234eec5be6872d1a08228b1c4712c4dea3b88adceabb23135a7e0d"
     },
     {
       "source": "JSF 标签.md",
       "slug": "jsf-0bb3df295e16",
       "language": "ja",
-      "source_hash": "185e79d8ab0badda80436e03aea7a1ec8d927799f2282fbdf8bdce327ac53949",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "badffe91d001b1fc315c3a97752bb00a5803cdf88da482cb3cd249585a675b81",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -1725,7 +1727,7 @@
         "使用复合组件": "h-e6a37bf8febf",
         "h-e6a37bf8febf": "h-e6a37bf8febf"
       },
-      "structure_hash": "c7e398ba98ecb1465e3e9bda5a3f17fe1ccbc833c226d4887b8ae9ec9e1b00ac"
+      "structure_hash": "74a9f28f61234eec5be6872d1a08228b1c4712c4dea3b88adceabb23135a7e0d"
     },
     {
       "source": "Junit单元测试&反射&注解.md",
@@ -1813,8 +1815,8 @@
       "source": "Linux与网络排错.md",
       "slug": "linux-c082b79b5ae2",
       "language": "en",
-      "source_hash": "9fdff5584cd8c7d8c49ceb7fb242aa4dab9471d1cc48d6b65658ab1471a9560b",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "6d3a572257e579fc9401d713a8fa0b86fe3cd56cc0ed13a0652eb40a1f6b2276",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -1861,8 +1863,8 @@
       "source": "Linux与网络排错.md",
       "slug": "linux-c082b79b5ae2",
       "language": "ja",
-      "source_hash": "9fdff5584cd8c7d8c49ceb7fb242aa4dab9471d1cc48d6b65658ab1471a9560b",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "6d3a572257e579fc9401d713a8fa0b86fe3cd56cc0ed13a0652eb40a1f6b2276",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -1909,8 +1911,8 @@
       "source": "Maven基础.md",
       "slug": "maven-f4a54b28541e",
       "language": "en",
-      "source_hash": "84924a3d9a23bc770bd385322fe6c4ecfe5dafcc7090a554f2a3d4e431a484f0",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "855e1a5de8fab8f6a61dd788b6a5b7738f582b5c208d6aa9a67cd31e507e4d44",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -1991,8 +1993,8 @@
       "source": "Maven基础.md",
       "slug": "maven-f4a54b28541e",
       "language": "ja",
-      "source_hash": "84924a3d9a23bc770bd385322fe6c4ecfe5dafcc7090a554f2a3d4e431a484f0",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "855e1a5de8fab8f6a61dd788b6a5b7738f582b5c208d6aa9a67cd31e507e4d44",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -2221,8 +2223,8 @@
       "source": "MyBatis的使用.md",
       "slug": "mybatis-d9c15ca1bc83",
       "language": "en",
-      "source_hash": "a5920197d0467b4f9a46bc3db0d9917d97f4a2be4b23c6bd4ebc7f7262cc7744",
-      "source_revision": "9989bf719f4308de8a328cd605b6f2cacbe43705",
+      "source_hash": "475051911aab8899797a9713163bfa467b9ccd0fe778aab7dbef78f77508b368",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -2744,14 +2746,14 @@
         "常用数据：": "h-e1102932cedf",
         "h-e1102932cedf": "h-e1102932cedf"
       },
-      "structure_hash": "71b04a3e7d0901b7715f99961db44ed37b1dca00dd55837ccfdc4569fb3a18cd"
+      "structure_hash": "62a13d344988119d1e894cdb7f3681800ff6cf2dcac3d2eba90b938f02173699"
     },
     {
       "source": "MyBatis的使用.md",
       "slug": "mybatis-d9c15ca1bc83",
       "language": "ja",
-      "source_hash": "a5920197d0467b4f9a46bc3db0d9917d97f4a2be4b23c6bd4ebc7f7262cc7744",
-      "source_revision": "9989bf719f4308de8a328cd605b6f2cacbe43705",
+      "source_hash": "475051911aab8899797a9713163bfa467b9ccd0fe778aab7dbef78f77508b368",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -3273,14 +3275,14 @@
         "常用数据：": "h-e1102932cedf",
         "h-e1102932cedf": "h-e1102932cedf"
       },
-      "structure_hash": "71b04a3e7d0901b7715f99961db44ed37b1dca00dd55837ccfdc4569fb3a18cd"
+      "structure_hash": "62a13d344988119d1e894cdb7f3681800ff6cf2dcac3d2eba90b938f02173699"
     },
     {
       "source": "MySQL数据库与表的基本操作.md",
       "slug": "mysql-75b9f795c04a",
       "language": "en",
-      "source_hash": "c14214aba4da738a82d6a89c17ee063b8b12538d4d5d602d32c30ee5d4b01f6c",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "70e6f722a0441d41814a9779b594dfd78afbd949d438944cd765f47e0c1ce392",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -3446,14 +3448,14 @@
         "编码问题": "h-f1c848142a34",
         "h-f1c848142a34": "h-f1c848142a34"
       },
-      "structure_hash": "7df9070cb9120d0a83e04129f9cd9b26e6fc3b7c790c5ccdb28c552fd380513f"
+      "structure_hash": "fb599492bbd8b97be5c12eb84cd538752750f5d5c81c2de3ddc092e0ee5aa33a"
     },
     {
       "source": "MySQL数据库与表的基本操作.md",
       "slug": "mysql-75b9f795c04a",
       "language": "ja",
-      "source_hash": "c14214aba4da738a82d6a89c17ee063b8b12538d4d5d602d32c30ee5d4b01f6c",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "70e6f722a0441d41814a9779b594dfd78afbd949d438944cd765f47e0c1ce392",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -3619,7 +3621,7 @@
         "编码问题": "h-f1c848142a34",
         "h-f1c848142a34": "h-f1c848142a34"
       },
-      "structure_hash": "7df9070cb9120d0a83e04129f9cd9b26e6fc3b7c790c5ccdb28c552fd380513f"
+      "structure_hash": "fb599492bbd8b97be5c12eb84cd538752750f5d5c81c2de3ddc092e0ee5aa33a"
     },
     {
       "source": "MySQL的VARCHAR型自增.md",
@@ -3697,8 +3699,8 @@
       "source": "MySQL的基本查询, 多表查询与分页.md",
       "slug": "mysql-b51594d257cc",
       "language": "en",
-      "source_hash": "a3e413caffb2c2010facf544977914fb31d6cfb13b426198610743fab23cbb53",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "3d487fdb2f10bb0de6cde69e968f6623807a0b92005a70e4e6cf39c9c4929f89",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -3801,14 +3803,14 @@
         "子查询": "h-6036f3153ad5",
         "h-6036f3153ad5": "h-6036f3153ad5"
       },
-      "structure_hash": "f5c1dc39687a7b4a8ed696d2640250cc766c0c303d9744d5168d1bec64850ff7"
+      "structure_hash": "4196c1771cd299fa5ed0b070312c0d5c18441a593324e3b6766a5522bf1e65b2"
     },
     {
       "source": "MySQL的基本查询, 多表查询与分页.md",
       "slug": "mysql-b51594d257cc",
       "language": "ja",
-      "source_hash": "a3e413caffb2c2010facf544977914fb31d6cfb13b426198610743fab23cbb53",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "3d487fdb2f10bb0de6cde69e968f6623807a0b92005a70e4e6cf39c9c4929f89",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -3911,14 +3913,14 @@
         "子查询": "h-6036f3153ad5",
         "h-6036f3153ad5": "h-6036f3153ad5"
       },
-      "structure_hash": "f5c1dc39687a7b4a8ed696d2640250cc766c0c303d9744d5168d1bec64850ff7"
+      "structure_hash": "4196c1771cd299fa5ed0b070312c0d5c18441a593324e3b6766a5522bf1e65b2"
     },
     {
       "source": "MySQL运算符.md",
       "slug": "mysql-1ef2cc0adae8",
       "language": "en",
-      "source_hash": "5451d24c980b0a7356d0b41941c2b3d92eb11b161bd521abb02a2798895a46d8",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "1e026ba2685120457c15ef27b2e935d3481bf8d855972731c747bb454a51aa2c",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -4029,8 +4031,8 @@
       "source": "MySQL运算符.md",
       "slug": "mysql-1ef2cc0adae8",
       "language": "ja",
-      "source_hash": "5451d24c980b0a7356d0b41941c2b3d92eb11b161bd521abb02a2798895a46d8",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "1e026ba2685120457c15ef27b2e935d3481bf8d855972731c747bb454a51aa2c",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -4237,8 +4239,8 @@
       "source": "Nginx反向代理与HTTPS.md",
       "slug": "nginx-https-1b09ab8bd83b",
       "language": "en",
-      "source_hash": "9ea4030996871e878125a958b66f82b14dce8c33d31e4696728bf46cfea9dce7",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "6826e3d7769d306843bb8bf517ba312b209bd0145140b3f165232e0939b8b675",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -4276,14 +4278,14 @@
         "官方参考": "h-f8d4934fee49",
         "h-f8d4934fee49": "h-f8d4934fee49"
       },
-      "structure_hash": "e66494a0c0447fbcdc8080c3024bc30455eca130e2919a6859d6f685d4bbea86"
+      "structure_hash": "69f9f77d0c5594499bdb9a3e4a73d4467128ae43fa1416c308ffbeddf7ed0402"
     },
     {
       "source": "Nginx反向代理与HTTPS.md",
       "slug": "nginx-https-1b09ab8bd83b",
       "language": "ja",
-      "source_hash": "9ea4030996871e878125a958b66f82b14dce8c33d31e4696728bf46cfea9dce7",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "6826e3d7769d306843bb8bf517ba312b209bd0145140b3f165232e0939b8b675",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -4321,14 +4323,14 @@
         "官方参考": "h-f8d4934fee49",
         "h-f8d4934fee49": "h-f8d4934fee49"
       },
-      "structure_hash": "e66494a0c0447fbcdc8080c3024bc30455eca130e2919a6859d6f685d4bbea86"
+      "structure_hash": "69f9f77d0c5594499bdb9a3e4a73d4467128ae43fa1416c308ffbeddf7ed0402"
     },
     {
       "source": "NoSQL与MongoDB基础.md",
       "slug": "nosql-mongodb-7eaf6db5412f",
       "language": "en",
-      "source_hash": "fda720dbe180f130f5c449b664f87c5c43a7a0eb2f04ebb872df619a2ff3c45b",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "e78c57ac506bf6ad75fc338d28a3cef1e47422713a35c9465b24d30661377ccf",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -4373,8 +4375,8 @@
       "source": "NoSQL与MongoDB基础.md",
       "slug": "nosql-mongodb-7eaf6db5412f",
       "language": "ja",
-      "source_hash": "fda720dbe180f130f5c449b664f87c5c43a7a0eb2f04ebb872df619a2ff3c45b",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "e78c57ac506bf6ad75fc338d28a3cef1e47422713a35c9465b24d30661377ccf",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -5145,8 +5147,8 @@
       "source": "Redis缓存实践.md",
       "slug": "redis-86cb94edfd9c",
       "language": "en",
-      "source_hash": "010c49e8e87f6b182466c76082e1f67f6acf15667c30fa5268ce3bc649992da1",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "1da6987cd85eb0bcba66433c512f424a55eaa1746089f229d9eb4922e7b204df",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -5191,8 +5193,8 @@
       "source": "Redis缓存实践.md",
       "slug": "redis-86cb94edfd9c",
       "language": "ja",
-      "source_hash": "010c49e8e87f6b182466c76082e1f67f6acf15667c30fa5268ce3bc649992da1",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "1da6987cd85eb0bcba66433c512f424a55eaa1746089f229d9eb4922e7b204df",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -5237,8 +5239,8 @@
       "source": "SpringBoot.md",
       "slug": "springboot-4c721fda9028",
       "language": "en",
-      "source_hash": "048e76d5642ddc87f47298b0f06fc4208c4e1f730d5a029da30e814247d81d8f",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "83c62b6f76af948f2a5c35c42ea8e117c3b9b4f8cd7bb6206d5c5c09956bb19e",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -5505,14 +5507,14 @@
         "_54--静态资源": "h-f30a86c686e1",
         "h-f30a86c686e1": "h-f30a86c686e1"
       },
-      "structure_hash": "0bf03c6c7a7cef8f944db106ed61cdf8fe65e7ec1770c241dfeb3ecbe4e8646f"
+      "structure_hash": "d042e5a5f3edac086ea32ba436d7fe4af03a30bd2dcf4b39e45fcbd5fd691233"
     },
     {
       "source": "SpringBoot.md",
       "slug": "springboot-4c721fda9028",
       "language": "ja",
-      "source_hash": "048e76d5642ddc87f47298b0f06fc4208c4e1f730d5a029da30e814247d81d8f",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "83c62b6f76af948f2a5c35c42ea8e117c3b9b4f8cd7bb6206d5c5c09956bb19e",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -5779,7 +5781,7 @@
         "_54--静态资源": "h-f30a86c686e1",
         "h-f30a86c686e1": "h-f30a86c686e1"
       },
-      "structure_hash": "0bf03c6c7a7cef8f944db106ed61cdf8fe65e7ec1770c241dfeb3ecbe4e8646f"
+      "structure_hash": "d042e5a5f3edac086ea32ba436d7fe4af03a30bd2dcf4b39e45fcbd5fd691233"
     },
     {
       "source": "Springboot+JSF+Mybatis.md",
@@ -6181,8 +6183,8 @@
       "source": "SpringMVC_1.md",
       "slug": "springmvc-1-f934641a9acc",
       "language": "en",
-      "source_hash": "a1b8e16e771c27fb7b45c8b38899387f9d3c1fb17d0476adca7da980f94d0d98",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "90b342982009926c85b420e14c51d7601fa3e8247e2568b529da8c9d5880d813",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -6612,14 +6614,14 @@
         "步骤3修改bookshtml页面": "h-9046d9a91f56",
         "h-9046d9a91f56": "h-9046d9a91f56"
       },
-      "structure_hash": "964c07e8481a20f17a95f63b4e28d43c7aba28eff5ca4169c8c3b2fad9f16f5f"
+      "structure_hash": "00807bc0768c00b471e988ce56b79de1e1f86434eddf536d00fec0f3ad1d8e37"
     },
     {
       "source": "SpringMVC_1.md",
       "slug": "springmvc-1-f934641a9acc",
       "language": "ja",
-      "source_hash": "a1b8e16e771c27fb7b45c8b38899387f9d3c1fb17d0476adca7da980f94d0d98",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "90b342982009926c85b420e14c51d7601fa3e8247e2568b529da8c9d5880d813",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -7049,14 +7051,14 @@
         "步骤3修改bookshtml页面": "h-9046d9a91f56",
         "h-9046d9a91f56": "h-9046d9a91f56"
       },
-      "structure_hash": "964c07e8481a20f17a95f63b4e28d43c7aba28eff5ca4169c8c3b2fad9f16f5f"
+      "structure_hash": "00807bc0768c00b471e988ce56b79de1e1f86434eddf536d00fec0f3ad1d8e37"
     },
     {
       "source": "SpringMVC_2.md",
       "slug": "springmvc-2-18402660c0d0",
       "language": "en",
-      "source_hash": "0011b8f3306ba5ce5a12e2248b1398525969c051f87a8ba843eed19ec86fcc66",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "2c0c6ce6cd651fd0972809ca345f40dbb7f8961f9c83eaa6c7c4ed5e49a192a8",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -7360,14 +7362,14 @@
         "步骤2配置拦截器类-1": "h-f263320235c3",
         "h-f263320235c3": "h-f263320235c3"
       },
-      "structure_hash": "7b79cb0441451b21c53a48d4ee72870968b84425a16c9458e88b7908e860ab6a"
+      "structure_hash": "b3b37c37a2836612f2382b53c3778d2da87b7081b5cb119f99ca67da36282e04"
     },
     {
       "source": "SpringMVC_2.md",
       "slug": "springmvc-2-18402660c0d0",
       "language": "ja",
-      "source_hash": "0011b8f3306ba5ce5a12e2248b1398525969c051f87a8ba843eed19ec86fcc66",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "2c0c6ce6cd651fd0972809ca345f40dbb7f8961f9c83eaa6c7c4ed5e49a192a8",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -7671,7 +7673,7 @@
         "步骤2配置拦截器类-1": "h-f263320235c3",
         "h-f263320235c3": "h-f263320235c3"
       },
-      "structure_hash": "7b79cb0441451b21c53a48d4ee72870968b84425a16c9458e88b7908e860ab6a"
+      "structure_hash": "b3b37c37a2836612f2382b53c3778d2da87b7081b5cb119f99ca67da36282e04"
     },
     {
       "source": "SSM.md",
@@ -7837,8 +7839,8 @@
       "source": "SSR与水合原理.md",
       "slug": "ssr-f343fa08f66b",
       "language": "en",
-      "source_hash": "0639af6a43fe8a54ee3445dbf3b140b7de21ecb35d9417500cfa869cc3de6b9c",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "6067e4873274347594ea23f739c802608f0b85cf4307db8a74c6b758266b5d3d",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -7877,14 +7879,14 @@
         "官方参考": "h-38f66550cb07",
         "h-38f66550cb07": "h-38f66550cb07"
       },
-      "structure_hash": "d5edd717b3866ab11345c6b53d5cb0bdf03551618b1b3a4f2575e40117b453d3"
+      "structure_hash": "ab0302a867c40f4e494c3d9c64919add4d987ddcc1e1e66c68dee68ffe2dcac2"
     },
     {
       "source": "SSR与水合原理.md",
       "slug": "ssr-f343fa08f66b",
       "language": "ja",
-      "source_hash": "0639af6a43fe8a54ee3445dbf3b140b7de21ecb35d9417500cfa869cc3de6b9c",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "6067e4873274347594ea23f739c802608f0b85cf4307db8a74c6b758266b5d3d",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -7923,7 +7925,7 @@
         "官方参考": "h-38f66550cb07",
         "h-38f66550cb07": "h-38f66550cb07"
       },
-      "structure_hash": "d5edd717b3866ab11345c6b53d5cb0bdf03551618b1b3a4f2575e40117b453d3"
+      "structure_hash": "ab0302a867c40f4e494c3d9c64919add4d987ddcc1e1e66c68dee68ffe2dcac2"
     },
     {
       "source": "SSR部署与缓存安全.md",
@@ -8021,8 +8023,8 @@
       "source": "TypeScript基础.md",
       "slug": "typescript-d0d50747e461",
       "language": "en",
-      "source_hash": "38c954280787f52b61e89086e32303a03df773f6a5b770eba8024a2bf6f40598",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "d2a596e46586978eee1801897e2ca16f56a8f6216eb262a82ccfee7e9fceff80",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -8239,14 +8241,14 @@
         "索引类型（index-types）": "h-b6f97ad84969",
         "h-b6f97ad84969": "h-b6f97ad84969"
       },
-      "structure_hash": "f70c0f1e7f552ac0dee0d637a1e99e446fc99ac739f49b4effd07d4322560e35"
+      "structure_hash": "1edacdcfd59d10e758e6a3ef514ada2b3d4693a9849ef840d4cf9f5933bd7b79"
     },
     {
       "source": "TypeScript基础.md",
       "slug": "typescript-d0d50747e461",
       "language": "ja",
-      "source_hash": "38c954280787f52b61e89086e32303a03df773f6a5b770eba8024a2bf6f40598",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "d2a596e46586978eee1801897e2ca16f56a8f6216eb262a82ccfee7e9fceff80",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -8463,7 +8465,7 @@
         "索引类型（index-types）": "h-b6f97ad84969",
         "h-b6f97ad84969": "h-b6f97ad84969"
       },
-      "structure_hash": "f70c0f1e7f552ac0dee0d637a1e99e446fc99ac739f49b4effd07d4322560e35"
+      "structure_hash": "1edacdcfd59d10e758e6a3ef514ada2b3d4693a9849ef840d4cf9f5933bd7b79"
     },
     {
       "source": "Vue3工程化开发.md",
@@ -8561,8 +8563,8 @@
       "source": "VUE基础.md",
       "slug": "vue-15dc757fff6d",
       "language": "en",
-      "source_hash": "2938f98507780a98354769640e9453767a7b6ef14564fee7abb613f1cca52796",
-      "source_revision": "f1c2888eea369a61cde224714d9f29e1e5a09b1b",
+      "source_hash": "71d93774b814dea8c45d9ff8c7dfb744345d83322694ae49d45617a0c313fd8d",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -8952,14 +8954,14 @@
         "_413-路由器的两种工作模式": "h-97de4f68c7f0",
         "h-97de4f68c7f0": "h-97de4f68c7f0"
       },
-      "structure_hash": "aeca473983deec4e3e2e692368dd8e51a417159b69a2414af9542d5289c1120d"
+      "structure_hash": "c09a6a8241ea3d541ceb7c701f38e2c5880c1eb9da438b1c37f14eec9bedbfb7"
     },
     {
       "source": "VUE基础.md",
       "slug": "vue-15dc757fff6d",
       "language": "ja",
-      "source_hash": "2938f98507780a98354769640e9453767a7b6ef14564fee7abb613f1cca52796",
-      "source_revision": "f1c2888eea369a61cde224714d9f29e1e5a09b1b",
+      "source_hash": "71d93774b814dea8c45d9ff8c7dfb744345d83322694ae49d45617a0c313fd8d",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -9349,14 +9351,14 @@
         "_413-路由器的两种工作模式": "h-97de4f68c7f0",
         "h-97de4f68c7f0": "h-97de4f68c7f0"
       },
-      "structure_hash": "aeca473983deec4e3e2e692368dd8e51a417159b69a2414af9542d5289c1120d"
+      "structure_hash": "c09a6a8241ea3d541ceb7c701f38e2c5880c1eb9da438b1c37f14eec9bedbfb7"
     },
     {
       "source": "前端基础_HTML&CSS.md",
       "slug": "html-css-9bb9056f4acd",
       "language": "en",
-      "source_hash": "69f34d89e78f8f06407031bf880161bf87ef2a1b26266869846421da8f6b49bf",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "2a27a27b2f95fcaffcae0631545a5bd3f0454d65eed11092ca2739d99e6cbf02",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -9477,14 +9479,14 @@
         "_3-布局": "h-e146896582e1",
         "h-e146896582e1": "h-e146896582e1"
       },
-      "structure_hash": "74027b252b03ab4651584b18fbdf8b0bd7c0ac5116841494184f87cccc72da28"
+      "structure_hash": "b1993b8e7ee43bac8a33be236092925cc66797d54c86fe029db935106b013fb1"
     },
     {
       "source": "前端基础_HTML&CSS.md",
       "slug": "html-css-9bb9056f4acd",
       "language": "ja",
-      "source_hash": "69f34d89e78f8f06407031bf880161bf87ef2a1b26266869846421da8f6b49bf",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "2a27a27b2f95fcaffcae0631545a5bd3f0454d65eed11092ca2739d99e6cbf02",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -9605,14 +9607,14 @@
         "_3-布局": "h-e146896582e1",
         "h-e146896582e1": "h-e146896582e1"
       },
-      "structure_hash": "74027b252b03ab4651584b18fbdf8b0bd7c0ac5116841494184f87cccc72da28"
+      "structure_hash": "b1993b8e7ee43bac8a33be236092925cc66797d54c86fe029db935106b013fb1"
     },
     {
       "source": "前端基础-js.md",
       "slug": "js-98b88684162e",
       "language": "en",
-      "source_hash": "95498637709702725be77d7c370f2c8a52efc44f150aa46e8474ca75f7753180",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "a4fe3237fa0fe38dffe3a800af7b8f3008f74245085a47223f5474944765ca17",
+      "source_revision": "6b02f2b0452f6dfe7d8178eee3e88158824fa2aa",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -9833,14 +9835,14 @@
         "_5-模块化": "h-2672e7960cb8",
         "h-2672e7960cb8": "h-2672e7960cb8"
       },
-      "structure_hash": "259ed6eb24eef51317bd905e9f2e1f5e91b67ce369693339eb4376c797b43188"
+      "structure_hash": "5a7fa64b582343c5df2ed4ecde90d6d00b8deeb56fcb03e746a8c0270f2992c6"
     },
     {
       "source": "前端基础-js.md",
       "slug": "js-98b88684162e",
       "language": "ja",
-      "source_hash": "95498637709702725be77d7c370f2c8a52efc44f150aa46e8474ca75f7753180",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "a4fe3237fa0fe38dffe3a800af7b8f3008f74245085a47223f5474944765ca17",
+      "source_revision": "6b02f2b0452f6dfe7d8178eee3e88158824fa2aa",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -10061,14 +10063,14 @@
         "_5-模块化": "h-2672e7960cb8",
         "h-2672e7960cb8": "h-2672e7960cb8"
       },
-      "structure_hash": "259ed6eb24eef51317bd905e9f2e1f5e91b67ce369693339eb4376c797b43188"
+      "structure_hash": "5a7fa64b582343c5df2ed4ecde90d6d00b8deeb56fcb03e746a8c0270f2992c6"
     },
     {
       "source": "前端基础-vue2.md",
       "slug": "vue2-204902572f39",
       "language": "en",
-      "source_hash": "6de2fbf5191da4eebe1f47a444370d872cf2d9fcf76c03bbc52b7331aeca34e4",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "37f0a14d7956330f0fdcc28d9516df017740a897978907973ad8c48a900f824d",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -10271,14 +10273,14 @@
         "增删改查": "h-cacd74b69195",
         "h-cacd74b69195": "h-cacd74b69195"
       },
-      "structure_hash": "25d7fe1a20e4c095921d495fd977f0f1b24099d588206d8c4c8a1e0007c64b1b"
+      "structure_hash": "ffa6bcd75f4db5d558d8a39f97ad687f55724434f5894eba5c682eaa8cf8eece"
     },
     {
       "source": "前端基础-vue2.md",
       "slug": "vue2-204902572f39",
       "language": "ja",
-      "source_hash": "6de2fbf5191da4eebe1f47a444370d872cf2d9fcf76c03bbc52b7331aeca34e4",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "37f0a14d7956330f0fdcc28d9516df017740a897978907973ad8c48a900f824d",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -10481,14 +10483,14 @@
         "增删改查": "h-cacd74b69195",
         "h-cacd74b69195": "h-cacd74b69195"
       },
-      "structure_hash": "25d7fe1a20e4c095921d495fd977f0f1b24099d588206d8c4c8a1e0007c64b1b"
+      "structure_hash": "ffa6bcd75f4db5d558d8a39f97ad687f55724434f5894eba5c682eaa8cf8eece"
     },
     {
       "source": "前端基础-vue3.md",
       "slug": "vue3-429cf0ebc823",
       "language": "en",
-      "source_hash": "3bc26d349ae2a640be9f7848d4a72417e4a918b88bb215bca1308604131f132b",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "32c87faed6142fcc91c3389dd1c848a6edf136e21fe49171a420cd752445877a",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -10714,14 +10716,14 @@
         "_4-jsx-组件": "h-0832c4b700d8",
         "h-0832c4b700d8": "h-0832c4b700d8"
       },
-      "structure_hash": "b5561a79497c9db0404614cb60181a6168c469098ac2e094e5f6f4bb3c4eb9b0"
+      "structure_hash": "b63b414612f37f9ee12d692010b672103c7c57ff08049a60f65b8b89fb88db2c"
     },
     {
       "source": "前端基础-vue3.md",
       "slug": "vue3-429cf0ebc823",
       "language": "ja",
-      "source_hash": "3bc26d349ae2a640be9f7848d4a72417e4a918b88bb215bca1308604131f132b",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "32c87faed6142fcc91c3389dd1c848a6edf136e21fe49171a420cd752445877a",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -10947,7 +10949,7 @@
         "_4-jsx-组件": "h-0832c4b700d8",
         "h-0832c4b700d8": "h-0832c4b700d8"
       },
-      "structure_hash": "b5561a79497c9db0404614cb60181a6168c469098ac2e094e5f6f4bb3c4eb9b0"
+      "structure_hash": "b63b414612f37f9ee12d692010b672103c7c57ff08049a60f65b8b89fb88db2c"
     },
     {
       "source": "前端自动化测试.md",
@@ -11040,6 +11042,66 @@
         "h-e47684898f28": "h-e47684898f28"
       },
       "structure_hash": "d15e0d2ded2d4e0c92c8a067218fc2114cee926abb6e997b5d91a2f5b7687b06"
+    },
+    {
+      "source": "可观测性入门.md",
+      "slug": "note-f8a3a4ac38db",
+      "language": "en",
+      "human_reviewed": false,
+      "translation_method": "editorial-file-import",
+      "source_hash": "98fb9af53dc8b487c100f5dadf79fdf551b8670a1387ecaecee8db87f2106719",
+      "structure_hash": "2704debd51834c3e47fcc14db61f104a4a84f141ba826bc25c772b65f4d49765",
+      "heading_ids": [
+        "h-3d2ff0f6f025",
+        "h-96e4ee55469a",
+        "h-f1e30ebb2ba3",
+        "h-71eeafbceabf",
+        "h-db5a4dd28c09"
+      ],
+      "anchors": {
+        "可观测性入门一次任务请求发生了什么": "h-3d2ff0f6f025",
+        "可观测性入门：一次任务请求发生了什么": "h-3d2ff0f6f025",
+        "h-3d2ff0f6f025": "h-3d2ff0f6f025",
+        "先观察两个真实请求": "h-96e4ee55469a",
+        "h-96e4ee55469a": "h-96e4ee55469a",
+        "从一个请求到一组请求": "h-f1e30ebb2ba3",
+        "h-f1e30ebb2ba3": "h-f1e30ebb2ba3",
+        "如何把线索连起来": "h-71eeafbceabf",
+        "h-71eeafbceabf": "h-71eeafbceabf",
+        "记录哪些字段": "h-db5a4dd28c09",
+        "h-db5a4dd28c09": "h-db5a4dd28c09"
+      },
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659"
+    },
+    {
+      "source": "可观测性入门.md",
+      "slug": "note-f8a3a4ac38db",
+      "language": "ja",
+      "human_reviewed": false,
+      "translation_method": "editorial-file-import",
+      "source_hash": "98fb9af53dc8b487c100f5dadf79fdf551b8670a1387ecaecee8db87f2106719",
+      "structure_hash": "2704debd51834c3e47fcc14db61f104a4a84f141ba826bc25c772b65f4d49765",
+      "heading_ids": [
+        "h-3d2ff0f6f025",
+        "h-96e4ee55469a",
+        "h-f1e30ebb2ba3",
+        "h-71eeafbceabf",
+        "h-db5a4dd28c09"
+      ],
+      "anchors": {
+        "可观测性入门一次任务请求发生了什么": "h-3d2ff0f6f025",
+        "可观测性入门：一次任务请求发生了什么": "h-3d2ff0f6f025",
+        "h-3d2ff0f6f025": "h-3d2ff0f6f025",
+        "先观察两个真实请求": "h-96e4ee55469a",
+        "h-96e4ee55469a": "h-96e4ee55469a",
+        "从一个请求到一组请求": "h-f1e30ebb2ba3",
+        "h-f1e30ebb2ba3": "h-f1e30ebb2ba3",
+        "如何把线索连起来": "h-71eeafbceabf",
+        "h-71eeafbceabf": "h-71eeafbceabf",
+        "记录哪些字段": "h-db5a4dd28c09",
+        "h-db5a4dd28c09": "h-db5a4dd28c09"
+      },
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659"
     },
     {
       "source": "后端自动化测试.md",
@@ -11137,8 +11199,8 @@
       "source": "常用命名原则和规约.md",
       "slug": "note-c9d0230c2472",
       "language": "en",
-      "source_hash": "513baacc45068adb653d2df4633e89947a80b601ac10cbaa936c20ab6c5e2eff",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "057f29bc8c857490b78d2cb6a48d96e93bbefa4e9041be05ed85cf126f4b2228",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -11261,14 +11323,14 @@
         "_5、mybatisplus-的-iservice-规范命名": "h-8e450b477524",
         "h-8e450b477524": "h-8e450b477524"
       },
-      "structure_hash": "2208415f84ea6773e844d3fd3fc3f203c706d0a371a1468011025156004dcc4e"
+      "structure_hash": "85be39b0cf7cad1e9b733b4001092aa584bb25fc19f952f4f3f0117fdc6386c7"
     },
     {
       "source": "常用命名原则和规约.md",
       "slug": "note-c9d0230c2472",
       "language": "ja",
-      "source_hash": "513baacc45068adb653d2df4633e89947a80b601ac10cbaa936c20ab6c5e2eff",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "057f29bc8c857490b78d2cb6a48d96e93bbefa4e9041be05ed85cf126f4b2228",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -11391,14 +11453,14 @@
         "_5、mybatisplus-的-iservice-规范命名": "h-8e450b477524",
         "h-8e450b477524": "h-8e450b477524"
       },
-      "structure_hash": "2208415f84ea6773e844d3fd3fc3f203c706d0a371a1468011025156004dcc4e"
+      "structure_hash": "85be39b0cf7cad1e9b733b4001092aa584bb25fc19f952f4f3f0117fdc6386c7"
     },
     {
       "source": "数据库索引事务与迁移.md",
       "slug": "note-d84d849bedab",
       "language": "en",
-      "source_hash": "6e83eaa031ea8b19eebd29b533f37017f622302babb0daa59827eb0bb36f5aae",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "a7dbfd885af877c3ec398a74355f706cff466fd2817b31ff1754fde5731e1e0c",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -11446,8 +11508,8 @@
       "source": "数据库索引事务与迁移.md",
       "slug": "note-d84d849bedab",
       "language": "ja",
-      "source_hash": "6e83eaa031ea8b19eebd29b533f37017f622302babb0daa59827eb0bb36f5aae",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "a7dbfd885af877c3ec398a74355f706cff466fd2817b31ff1754fde5731e1e0c",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -11495,8 +11557,8 @@
       "source": "消息队列基础与RabbitMQ实践.md",
       "slug": "rabbitmq-cf168d6a5ac1",
       "language": "en",
-      "source_hash": "4961439b1a57ebcbb399950bb1e35cfb0d4d96a2bed59e84c9431e56f8cb9be7",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "d0f93b35c69b8fc598c06a85e00baacb1bb9813fdbff70687448d57bcd20c84d",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -11540,8 +11602,8 @@
       "source": "消息队列基础与RabbitMQ实践.md",
       "slug": "rabbitmq-cf168d6a5ac1",
       "language": "ja",
-      "source_hash": "4961439b1a57ebcbb399950bb1e35cfb0d4d96a2bed59e84c9431e56f8cb9be7",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "d0f93b35c69b8fc598c06a85e00baacb1bb9813fdbff70687448d57bcd20c84d",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -11679,8 +11741,8 @@
       "source": "现代Java开发.md",
       "slug": "java-16b86f8127dd",
       "language": "en",
-      "source_hash": "5c957ab1219c9227b142c92dbd3014b2fff4b7818ff1125488bbbdbb64503248",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "7767a174d92305ea610c2d9eb9bc068fb41de130263939e40ae9c80100e58c8e",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -11721,14 +11783,14 @@
         "官方参考": "h-cf83046a66af",
         "h-cf83046a66af": "h-cf83046a66af"
       },
-      "structure_hash": "8e3e97451c3faa16fc258dd2939029f7be0905c4669b580927af223341956887"
+      "structure_hash": "76294deb6ebc96727d52c3e2827ffed858ddb083b383f0f580332473f075e7fa"
     },
     {
       "source": "现代Java开发.md",
       "slug": "java-16b86f8127dd",
       "language": "ja",
-      "source_hash": "5c957ab1219c9227b142c92dbd3014b2fff4b7818ff1125488bbbdbb64503248",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "7767a174d92305ea610c2d9eb9bc068fb41de130263939e40ae9c80100e58c8e",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -11769,14 +11831,14 @@
         "官方参考": "h-cf83046a66af",
         "h-cf83046a66af": "h-cf83046a66af"
       },
-      "structure_hash": "8e3e97451c3faa16fc258dd2939029f7be0905c4669b580927af223341956887"
+      "structure_hash": "76294deb6ebc96727d52c3e2827ffed858ddb083b383f0f580332473f075e7fa"
     },
     {
       "source": "登录认证与权限控制.md",
       "slug": "note-92e294d8cca0",
       "language": "en",
-      "source_hash": "eeaff72ea7fcb2fb8b1488b68ce041f5534e3771be499527c04f1941c9661715",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "a9d1f4b404803ab644f2d1379789576206a913496dd87841e810745f0e4a16c4",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -11822,8 +11884,8 @@
       "source": "登录认证与权限控制.md",
       "slug": "note-92e294d8cca0",
       "language": "ja",
-      "source_hash": "eeaff72ea7fcb2fb8b1488b68ce041f5534e3771be499527c04f1941c9661715",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "a9d1f4b404803ab644f2d1379789576206a913496dd87841e810745f0e4a16c4",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -11869,8 +11931,8 @@
       "source": "部署发布与回滚.md",
       "slug": "note-e6a4f50478dc",
       "language": "en",
-      "source_hash": "16caee74b7e7fd9f3d9fd4e3455a1d7909cb9381272b217388e88813373458fe",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "d0b7c9e76290f7f11ea65d6855014d5ff3b22d179a376109512d01916ee92f52",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -11910,14 +11972,14 @@
         "官方参考": "h-d16a562d63a7",
         "h-d16a562d63a7": "h-d16a562d63a7"
       },
-      "structure_hash": "4b8442d1173104d15471393012ac6b1b29e264849e8aff4ee8806f322f9ebd84"
+      "structure_hash": "aa19b7b076073920c0c7198c4fd6444090366e0ad2301acd22184e77972e0c10"
     },
     {
       "source": "部署发布与回滚.md",
       "slug": "note-e6a4f50478dc",
       "language": "ja",
-      "source_hash": "16caee74b7e7fd9f3d9fd4e3455a1d7909cb9381272b217388e88813373458fe",
-      "source_revision": "7801e10a3712525fe6b43bcf65fda3cebdc5eef6",
+      "source_hash": "d0b7c9e76290f7f11ea65d6855014d5ff3b22d179a376109512d01916ee92f52",
+      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -11957,7 +12019,7 @@
         "官方参考": "h-d16a562d63a7",
         "h-d16a562d63a7": "h-d16a562d63a7"
       },
-      "structure_hash": "4b8442d1173104d15471393012ac6b1b29e264849e8aff4ee8806f322f9ebd84"
+      "structure_hash": "aa19b7b076073920c0c7198c4fd6444090366e0ad2301acd22184e77972e0c10"
     }
   ]
 }

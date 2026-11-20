@@ -4,7 +4,7 @@ Learning objectives: know when to choose a document database and learn modeling,
 
 **Scope:** Teaching container: MongoDB 8.0; see uv.lock for the exact PyMongo driver version. The local container is standalone, for single-document exercises only. Multi-document transactions require a suitable replica set or sharded cluster.
 
-[Document index](README.md) · [Running project and instructions](examples/taskboard/README.md)
+[Document index](README.md) · [Taskboard example and setup guide](examples/taskboard/README.md)
 
 **Contents**
 
@@ -43,7 +43,7 @@ MongoDB stores BSON, not raw JSON text. Types such as ObjectId, dates, and Decim
 
 ## Minimal run instructions :id=h-ce4bff5e2113
 
-Start MongoDB from the running project directory:
+Start MongoDB from the taskboard project directory:
 
 ```powershell
 docker compose --env-file .env --profile tools up -d mongo
@@ -73,7 +73,7 @@ notesDb.tasks.find({ done: true }, { title: 1, version: 1 }).sort({ _id: 1 }).li
 notesDb.tasks.find({ externalId: 'notes-demo-1' }).explain('executionStats');
 ```
 
-Compare query predicates and execution plans before choosing compound indexes. Indexes improve some reads but add write and space costs. TTL index deletion runs in the background and is not a second-precise business timer.
+Compare query predicates and execution plans before choosing compound indexes. Indexes improve some reads but add write and space costs. A TTL index causes background deletion of expired documents, not the index itself, and is not a second-precise business timer.
 
 Existing duplicates may prevent unique-index creation. Investigate their cause and plan data repair first; do not simply drop and recreate the database.
 
@@ -100,7 +100,7 @@ Single-document atomicity does not commit multiple documents, Redis, or external
 
 Document databases still require field contracts, version evolution, and necessary database JSON Schema validation. Do not directly use a full client-provided dictionary as a MongoDB query or update; allow only explicit fields and types.
 
-Exercise checks: rerunning creates no second record with the same externalId; consecutive updates with the same old version succeed only once; inspect query plans; disconnected clients fail within bounded time.
+Verify that reruns create no second record with the same externalId, only one update succeeds for the same old version, and query plans are appropriate. The example serverSelectionTimeoutMS=3000 limits server selection, not the whole script or every network operation. For an overall operation deadline, configure timeoutMS or pymongo.timeout() and test disconnects and slow responses.
 
 | Common misconception                   | Correct boundary                                                          |
 | -------------------------------------- | ------------------------------------------------------------------------- |

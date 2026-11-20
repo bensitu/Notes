@@ -4,7 +4,7 @@
 
 **適用範囲：**&#x4E00;貫したサンプルはPython 3.15、FastAPI、Pydantic、SQLAlchemy 2を使用し、バージョンはuv.lockに記載されています。学習用の独立した実装で、既定ではローカルの8081とSQLiteデータベースを使用し、Javaバックエンドとはデータを共有しません。
 
-[ドキュメント一覧](README.md) · [一貫したサンプルプロジェクトと実行手順](examples/taskboard/README.md)
+[ドキュメント一覧](README.md) · [タスク管理サンプルの起動手順](examples/taskboard/README.md)
 
 **目次**
 
@@ -52,7 +52,7 @@ uv run --locked uvicorn task_tools.app:create_app --factory --host 127.0.0.1 --p
 
 ## データモデルとデータベースセッション :id=h-d303df0fc2d7
 
-入力モデルは変更を許可するフィールドのみを受け付け、出力モデルはfrom_attributesでORMオブジェクトから読み取ります。タイトルは前後の空白を除去して長さを検証します。Pydanticは既定で型を変換する場合があるため、厳密な型が必要なら明示的な設定とテストが必要です。
+入力モデルは宣言したフィールドを業務処理へ渡します。この例はextra="forbid"を設定しておらず、未知のフィールドは拒否せず既定で無視します。出力はfrom_attributesでORMから読み取ります。タイトルの前後の空白を除去し、長さを検証します。Pydanticは既定で型を変換することがあるため、厳密な型や余分なフィールドの拒否が必要なら明示的な設定とテストを行います。
 
 各リクエストは依存関係を通じて自身のSessionを取得し、終了時に閉じます。Sessionは任意の並行リクエストで共有できるグローバルオブジェクトではありません。
 
@@ -76,7 +76,7 @@ uv run --locked uvicorn task_tools.app:create_app --factory --host 127.0.0.1 --p
 uv run --locked pytest tests/test_app.py
 ```
 
-テストは独立した一時SQLiteファイルを作成し、TestClientのコンテキストマネージャーでアプリのlifespanを実行します。不正なタイトル、作成、更新、競合、不存在を検証し、ローカルのtasks.dbに依存しません。
+テストは独立した一時SQLiteファイルとTestClientのコンテキストマネージャーでlifespanを実行し、不正タイトル、作成、更新、競合、不存在を検証します。ローカルのtasks.dbには依存しません。現在の固定構成は合格しますが、StarletteはTestClientでのhttpx利用を非推奨とし、今後httpx2へ移行するよう警告します。互換性のある依存関係をまとめて更新して再検証し、警告を全体で抑止しないでください。
 
 SQLiteで成功しても、MySQLやPostgreSQLのSQL方言、ロック、性能が同じとは限りません。データベースを変更する前に、対応するドライバーと実際のデータベースのテストを追加します。
 

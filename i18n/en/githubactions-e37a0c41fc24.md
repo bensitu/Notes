@@ -2,9 +2,9 @@
 
 Learning objectives: automatically run the same checks as locally for each change, blocking merges or releases on failure. First learn Git and each project's test commands.
 
-**Scope:** GitHub Actions hosted Linux runners. Third-party Actions in the template are pinned to full commit SHA values; runtimes pin Java 25, Node 24, Python 3.15, and the uv version.
+**Scope:** The template uses GitHub-hosted Linux runners. Each action is pinned to a full commit SHA and uv to 0.13.7. Java 25, Node 24, and Python 3.15 select release lines, so the patch versions used can change.
 
-[Document index](README.md) · [Running project and instructions](examples/taskboard/README.md)
+[Document index](README.md) · [Taskboard example and setup guide](examples/taskboard/README.md)
 
 **Contents**
 
@@ -32,7 +32,9 @@ See [learning-examples.yml](examples/taskboard/ci/learning-examples.yml) for the
 
 ```powershell
 New-Item -ItemType Directory -Force .github/workflows
-Copy-Item examples/taskboard/ci/learning-examples.yml .github/workflows/learning-examples.yml
+if (-not (Test-Path -LiteralPath .github/workflows/learning-examples.yml)) {
+    Copy-Item examples/taskboard/ci/learning-examples.yml .github/workflows/learning-examples.yml
+}
 ```
 
 Compare an existing workflow with the same name before replacing it. A template under examples does not run automatically. Only after copying it to the standard workflow directory and committing it will push, pull_request, or manual events trigger it.
@@ -41,12 +43,12 @@ Compare an existing workflow with the same name before replacing it. A template 
 
 ## What the template executes :id=h-2728fca57ce1
 
-| job      | Core checks                               | Output                                |
+| Job | Main checks | Where to find the result |
 | -------- | ----------------------------------------- | ------------------------------------- |
 | java     | mvn verify                                | Tested JAR                            |
 | frontend | npm ci, tests, type checks, and build     | dist                                  |
-| python   | Locked installation, Ruff, and pytest     | Test results                          |
-| browser  | Start the real backend and run Playwright | Real login and task-operation results |
+| python | Install from the lockfile and run Ruff and pytest | Job log |
+| browser | Start the Java backend and exercise login and task operations with Playwright | Job log |
 
 To reduce duplicate work, the browser job skips tests when building the JAR used for startup; the separate java job must run all tests. Release gates must depend on all required jobs passing, not only browser.
 
@@ -58,7 +60,7 @@ npm ci checks the lockfile; uv sync --locked fails if dependency declarations an
 
 Caches accelerate downloads; artifacts pass along this build's results. Caches may be invalidated or replaced and must not be the only release source. Record source commit, build number, checksum, and retention period for artifacts.
 
-The template uploads JAR and dist for seven days. Production releases also need image builds, scanning, repository permissions, and environment protection; the template does not pretend to have configured your production server.
+The template uploads the Java JAR and frontend dist directory and retains them for seven days. To publish a container image, add a job to build and push it, then configure deployment permissions, branch restrictions, or approvals for the target environment.
 
 <a id="section-5"></a>
 

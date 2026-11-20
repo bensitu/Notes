@@ -584,7 +584,7 @@ class Animal {
 
 **private を理解する**
 
-private と指定したメンバーは、宣言したクラスの外からアクセスできません。
+private メンバーには、宣言したクラスの外からアクセスできないよう TypeScript の型チェッカーが制限します。これはコンパイル時の制限であり、出力後に JavaScript の実行時プライベートフィールドになるわけではありません。実行時のプライベート性には #フィールドを使います。ブラウザーに送った秘密を private で隠すことはできません。[公式の注意事項](https://www.typescriptlang.org/docs/handbook/2/classes.html#caveats)を参照してください。
 
 ```typescript
 class Animal {
@@ -694,7 +694,7 @@ let john = new Person("John"); // See note 2 below.
 
 #### readonly 修飾子 :id=h-e641756493fc
 
-readonly キーワードで、型チェック時にプロパティを読み取り専用にできます。読み取り専用プロパティは、宣言時またはコンストラクターで初期化する必要があります。
+readonly は型チェック時の書き込みを制限します。クラスの readonly フィールドには、宣言時か宣言元クラスのコンストラクター内で代入できます。初期化が必須かどうかは strictPropertyInitialization とフィールドの型によって別に決まり、任意のフィールドや undefined を許すフィールドでは代入が不要な場合があります。実行時のオブジェクトを凍結する機能ではありません。[公式の初期化検査の説明](https://www.typescriptlang.org/tsconfig/strictPropertyInitialization.html)を参照してください。
 
 ```typescript
 class Octopus {
@@ -1285,15 +1285,15 @@ let zoo: Animal[] = [new Rhino(), new Elephant(), new Snake()];
 
 ```typescript
 window.onmousedown = function(mouseEvent) {
-    console.log(mouseEvent.button);  //<- Error
+    console.log(mouseEvent.kangaroo);  //<- Error
 };
 ```
 
-この例では型エラーになります。TypeScript の型チェッカーは Window\.onmousedown の型を使って右側の関数式の型を推論し、mouseEvent 引数の型も分かります。文脈的型付けがない位置の関数式なら、mouseEvent を any と明示することでエラーを避けられます。
+TypeScript は window.onmousedown の宣言から mouseEvent を MouseEvent と推論します。kangaroo は存在しないためエラーになりますが、button は有効なプロパティです。次の例の any は検査を無効にするだけで、実行時に kangaroo を作りません。実際のコードでは any で問題を隠さず、正しいイベント型と存在するプロパティを使ってください。
 
 ```typescript
 window.onmousedown = function(mouseEvent: any) {
-    console.log(mouseEvent.button);  //<- Now, no error is given
+    console.log(mouseEvent.kangaroo);  //<- Now, no error is given
 };
 ```
 
@@ -1325,7 +1325,7 @@ p = new Person();
 
 #### 型の健全性に関する注意 :id=h-c21af317bb1c
 
-TypeScript の構造的型システムの基本規則では、x が y と互換であるためには、y が少なくとも x と同じプロパティを持つ必要があります。
+次のオブジェクト代入 x = y では、代入元 y に代入先 x の型が要求するすべての必須プロパティがあり、各型が互換である必要があります。代入元に余分なプロパティがあっても構いません。ただし、直接代入するオブジェクトリテラルには過剰プロパティの検査があり、クラスの private/protected メンバーには別の互換規則があります。
 
 ```typescript
 interface Named {
@@ -1375,12 +1375,12 @@ x を y に代入できるかを調べるには、まず引数リストを比較
 
 #### 関数引数の双変性 :id=h-75685a297844
 
-省略……
+strictFunctionTypes を有効にすると、通常の関数型の引数は反変方向で検査されます。広い型を受け取る関数は、狭い型しか渡されない場所で使えますが、逆方向は一般に安全ではありません。メソッド宣言には双変の例外が残り、この設定を無効にしても検査が緩和されます。コンパイルの成功だけで全呼び出しの安全性は保証されません。[公式の設定説明](https://www.typescriptlang.org/tsconfig/strictFunctionTypes.html)を参照してください。
 
 #### 任意引数と残余引数 :id=h-2845db2dba05
 
-関数の互換性を比較するとき、任意引数と必須引数は相互に置き換えられます。代入元に余分な任意引数があっても、代入先の任意引数に対応する引数が代入元になくても、エラーにはなりません。
-型システムとしては健全ではありませんが、実行時には任意引数は通常強制されず、多くの関数では undefined を渡すのと同じです。
+strictNullChecks と strictFunctionTypes が有効な場合、任意引数と必須引数は自由に交換できません。たとえば (x: string) => void は、引数を省略できる (x?: string) => void に代入できません。代入元の関数が呼び出し側の余分な引数を無視したり、余分な任意引数を宣言したりすることは可能ですが、引数の型と呼び出し契約の確認は必要です。
+任意引数は呼び出し側で省略できるため、関数本体で undefined を扱う必要があります。コールバックに引数を無視させるためだけに任意引数にしないでください。次の any[] の残余引数を使う旧例は意図的に検査を緩めており、invokeLater が必要な引数を渡す保証はありません。実際の API では具体的な型やタプルで呼び出し契約を表します。[公式の説明](https://www.typescriptlang.org/docs/handbook/2/functions.html#optional-parameters-in-callbacks)を参照してください。
 
 ```typescript
 function invokeLater(args: any[], callback: (...args: any[]) => void) {

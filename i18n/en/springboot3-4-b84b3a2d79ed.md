@@ -4,7 +4,7 @@ Learning objectives: preserve the original project's observable behavior through
 
 **Scope:** Migrate gradually from a current 3.5.x maintenance release to the target stable 4.x release. This article gives the sequence; the repository does not claim all old tutorials have been automatically migrated.
 
-[Document index](README.md) · [Running project and instructions](examples/taskboard/README.md)
+[Document index](README.md) · [Taskboard example and setup guide](examples/taskboard/README.md)
 
 **Contents**
 

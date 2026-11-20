@@ -4,7 +4,7 @@
 
 **適用範囲：**&#x4D;ySQL 8.4 / InnoDBです。サンプルはFlywayのバージョン管理されたマイグレーションを使います。既定のH2は簡単な実行と一部のテスト専用です。
 
-[ドキュメント一覧](README.md) · [一貫したサンプルプロジェクトと実行手順](examples/taskboard/README.md)
+[ドキュメント一覧](README.md) · [タスク管理サンプルの起動手順](examples/taskboard/README.md)
 
 **目次**
 
@@ -86,7 +86,7 @@ DBのトランザクションはRedis、メッセージキュー、第三者のH
 
 ## Flywayの移行とバックアップからの復元 :id=h-be55ddea06ec
 
-プロジェクトの[V1__create_task.sql](examples/taskboard/backend/src/main/resources/db/migration/V1__create_task.sql)が初期テーブルを作成します。新しい構造変更は新しいV2ファイルに記述し、検証を回避するために適用済み移行を勝手に編集しないでください。
+プロジェクトの[V1__create_task.sql](examples/taskboard/backend/src/main/resources/db/migration/V1__create_task.sql)が初期テーブルを作成します。その後の構造変更はV2、V3など順に新しいバージョンのファイルへ記述します。検証を回避するために適用済みファイルを編集すると、他の環境での再現性が損なわれます。
 
 リリースは「互換性を保って拡張、データ移行、最後に旧構造を削除」の順で行います。1回のデプロイですぐ旧フィールドを削除すると、ロールバックした旧アプリが動かなくなる場合があります。
 

@@ -4,7 +4,7 @@
 
 **適用範囲：**&#x30B5;ンプルではVitest、jsdom、Playwrightをロックファイルで固定し、Node 24で実行します。Playwrightには別途ブラウザーのインストールが必要です。
 
-[ドキュメント一覧](README.md) · [一貫したサンプルプロジェクトと実行手順](examples/taskboard/README.md)
+[ドキュメント一覧](README.md) · [タスク管理サンプルの起動手順](examples/taskboard/README.md)
 
 **目次**
 

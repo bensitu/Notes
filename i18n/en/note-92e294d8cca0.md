@@ -4,7 +4,7 @@ Learning objectives: let legitimate users access permitted resources and underst
 
 **Scope:** The complete example uses Spring Security managed by Spring Boot 4, server-side sessions, and an in-memory demo account. Public deployment requires HTTPS, real user storage, and account lifecycle management.
 
-[Document index](README.md) · [Running project and instructions](examples/taskboard/README.md)
+[Document index](README.md) · [Taskboard example and setup guide](examples/taskboard/README.md)
 
 **Contents**
 
@@ -54,7 +54,7 @@ Tokens may change after login or logout. Do not retain the first token indefinit
 
 ## Passwords, users, and the gap to production :id=h-f0ba523b9983
 
-PasswordEncoder creates password hashes with an algorithm identifier; hashing is not reversible encryption. Use matches for verification instead of re-encoding and comparing strings yourself: random salts produce different encodings for the same password.
+The example uses DelegatingPasswordEncoder. The stored value starts with an algorithm identifier such as {bcrypt}. Pass the entered password and stored value to matches for verification. Because bcrypt generates a random salt for each encoding, the same password can produce different values.
 
 The example creates an in-memory account on every startup. Real systems must persist hashes and support disabling accounts, permission changes, password resets, login rate limits, and necessary auditing. Do not return user passwords alongside task fields.
 
@@ -70,7 +70,7 @@ The current example table lacks owner_id, so this cannot run directly. Multi-use
 
 ## The roles of OAuth2, OIDC, and JWT :id=h-ca53ec5d4f13
 
-OAuth2 handles delegated authorization; OIDC adds an identity layer; JWT is a token format. For single sign-on, integrate a trusted identity provider. Beginners should not write a complete authorization server themselves.
+OAuth 2.0 delegates authorization. An app calls an authorized API with an access token. OpenID Connect (OIDC) adds authentication: the client uses an ID token to verify who signed in. The ID token is intended for the client. API calls use an access token issued for that API. JWT is one token format. An access token can also be opaque to the client.
 
 Even when browsers use authorization code flow with PKCE, verify redirect addresses and binding information such as state. Validating JWT requires more than decoding: verify signature, issuer, audience, expiry, and permitted algorithms according to the contract.
 

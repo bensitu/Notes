@@ -724,7 +724,7 @@ Example explanations:
 ## 1.9 Computed properties :id=h-829c65b71d65
 
 - Definition: derive a needed property from existing properties.
-- Mechanism: uses the getters and setters provided by Objcet.defineProperty.
+- Mechanism: uses the getters and setters provided by Object.defineProperty.
 - When does get run?
   - (1) Once on the first read.
   - (2) Again when dependent data changes.
@@ -1703,7 +1703,7 @@ key identifies a virtual DOM object. When data changes, Vue generates new virtua
 
 - The old virtual DOM has the same key as the new virtual DOM:
   - ① If virtual DOM content is unchanged, reuse the existing real DOM.
-  - ② If virtual DOM content changed, generate new real DOM and replace the previous real DOM on the page.
+  - ② With the same key and compatible node type, Vue reuses existing real DOM where possible, updating attributes, text, or children. Incompatible node types require replacement; a content change does not always rebuild the whole node.
 - The old virtual DOM has no matching key for the new virtual DOM.
   - Create new real DOM and render it on the page.
 
@@ -4023,23 +4023,23 @@ Cookies were the earliest proposed local-storage mechanism. Previously, servers 
 
 **Cookie characteristics:**
 
-- Once a cookie is created successfully, its name cannot be changed
-- Cookies cannot span domain names: cookies for domain a cannot be shared with domain b. This privacy and security property prevents unauthorized retrieval of other sites' cookies.
+- Cookies are identified by name, domain, path, and related scope. Renaming requires deleting the old cookie in its original scope and setting one with the new name.
+- Without Domain, a cookie is host-only. A valid parent-domain Domain attribute can include matching subdomains, but cannot target unrelated domains or public suffixes.
 - Cookie count and size limits depend on the browser; the limit is not universally 20 per domain. A common per-cookie limit is about 4 KiB.
-- There are security risks: intercepting a cookie can give access to all session information. Even encryption does not help against replay; an attacker need not understand the cookie if forwarding it achieves the goal.
-- Cookies are sent whenever a new page is requested
+- A stolen valid session identifier may be replayed to impersonate a user; it does not itself contain all server-side session data. HTTPS, Secure, HttpOnly, SameSite, expiry, and server-side revocation reduce risks together. Encrypting the value alone is insufficient.
+- Cookies accompany only requests meeting domain, path, scheme, SameSite, credentials-mode, and browser-policy rules. Eligible image and API requests can carry cookies too, not just page navigations.
 
 **Cookies in authentication**
 
 On a client's first request, the server sends an authentication cookie in a response header, and the client automatically stores it in the browser.
 
-On subsequent server requests, the browser automatically sends authentication cookies in request headers so the server can identify the client.
+Later eligible requests carry a Cookie header. The server must still validate the session identifier and expiry; receiving a cookie alone does not prove a signed-in identity.
 
 ![Insert image description here](Resources/vue2/e29b7e0bef784bc5b6b8ed50b0d8a509.png)
 
-**Cookies are not secure**
+**Cookie security boundaries**
 
-Cookies reside in the browser, which also provides a cookie read/write API, so they are easy to forge and are not secure. Servers therefore should not send important private data to browsers in cookies.
+Cookies are client input requiring validation. HttpOnly blocks page JavaScript access but does not alone prevent CSRF; Secure restricts transport to secure connections, and SameSite limits some cross-site sending. Authentication commonly stores an unpredictable session identifier while sensitive application data stays server-side, with authentication and authorization checks. See the [cookie reference](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies) and [RFC 6265 security considerations](https://www.rfc-editor.org/rfc/rfc6265.html#section-8).
 
 > Note: never store important private data in cookies, such as user identity information or passwords!
 
@@ -4070,7 +4070,7 @@ LocalStorage was introduced in HTML5. When stored information is too large for c
 **Advantages of LocalStorage:**
 
 - LocalStorage generally offers 5 MB, allowing more information to be stored.
-- LocalStorage is persistent: it survives page closure and remains indefinitely unless explicitly cleared.
+- localStorage normally persists across page closures and browser sessions without built-in expiry. User clearing, browser policies, or the end of private browsing may remove data; it is not a permanent backup. See the [reference](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage).
 - Stored only locally, unlike cookies sent with each HTTP request
 
 **Disadvantages of LocalStorage:**

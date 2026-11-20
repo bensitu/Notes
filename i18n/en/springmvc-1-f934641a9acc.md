@@ -1203,7 +1203,7 @@ Console:
 
 ![1630480536510](Resources/1630480536510.png)
 
-Tomcat versions after 8.5 already handle this encoding issue, but IDEA's Tomcat plugin currently goes only up to Tomcat 7. Modify pom.xml to fix Chinese encoding in GET requests.
+Since Tomcat 8.0, URIEncoding defaults to UTF-8 when strict Servlet compliance is off; still check the actual Connector configuration. This historical POM uses tomcat7-maven-plugin, not an IDEA limitation to Tomcat 7. The following demonstrates encoding configuration for that old plugin. [Tomcat 8 migration notes](https://tomcat.apache.org/migration-8.html).
 
 ```xml
 <build>
@@ -1718,7 +1718,7 @@ Steps for receiving JSON with SpringMVC:
 
 - Usage
   - Later development mainly sends json, so @RequestBody is widely used.
-  - For non-json data, use @RequestParam to receive request parameters.
+  - Filters, sorting, pagination, and form fields typically use @RequestParam. This does not mean every non-JSON request body should use it.
 
 ### 4.5 Passing date parameters :id=h-39e3cd664ea3
 
@@ -2218,13 +2218,13 @@ The REST topics to learn are:
     - `http://localhost/user/1`
     - `http://localhost/user`
 
-Traditionally, one request URL corresponds to one operation. This is cumbersome and insecure: someone who knows programming can read the URL and roughly infer the operation it performs.
+Traditional RPC-style paths often include action names, whereas resource-oriented paths primarily identify resources. Hiding an action in a URL is not a security boundary; APIs still need authentication, authorization, and input validation.
 
 With REST-style URLs, request addresses become simpler, and looking at the request URL alone does not readily reveal the specific function of that URL.
 
 The advantages of REST are:
 
-- Hides the access action: the address alone does not reveal the operation on the resource
+- Resource paths and HTTP methods have separate roles: paths identify resources and methods express request semantics; concealing operations does not provide security
 - Simpler URLs
 
 But if one URL can mean insertion, update, or query, how do we distinguish the requested operation?
@@ -2247,9 +2247,9 @@ Different methods represent different operation types.
 
 However, ==note:==
 
-- These actions are conventions rather than an enforceable specification and can be broken; hence REST style, rather than REST specification.
+- REST is an architectural style, and the CRUD mapping is an introductory simplification. HTTP methods nevertheless have standardized safety and idempotency semantics that must be respected. [HTTP method semantics](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2).
   - REST provides an architectural approach that can reduce development complexity and improve scalability.
-  - REST associates GET/POST/PUT/DELETE with query/insert/update/delete. It is technically possible to implement deletion using GET, however.
+  - GET must retain safe read semantics and must not perform a user-requested deletion. Use DELETE or an appropriate write operation for deletion. PUT generally replaces the target resource; consider PATCH for partial updates.
   - If most people follow this style, departing from it makes your code confusing to others.
 - Module names usually use plurals ending in s to represent a resource type rather than one item, such as users, books, or accounts.
 
@@ -2689,13 +2689,13 @@ public String delete(==@PathVariable== Integer ==id==){
 We have learned three parameter annotations: `@RequestBody`, `@RequestParam`, and `@PathVariable`. How do they differ, and when is each used?
 
 - Differences
-  - @RequestParam receives URL or form parameters.
-  - @RequestBody receives json data.
+  - @RequestParam receives query or form parameters, such as filters, sort order, and page numbers.
+  - @RequestBody reads the request body through an HttpMessageConverter, commonly as JSON; other formats depend on the media type and available converters.
   - @PathVariable receives path parameters, written as {parameterName}.
 - Usage
-  - When sending more than one parameter later, json will be the main format and @RequestBody will be widely used.
-  - For non-json data, use @RequestParam to receive request parameters.
-  - For RESTful development with few parameters, such as one id, use @PathVariable to receive a path variable.
+  - For resource creation or updates, use @RequestBody when the data is in the request body, such as a JSON object. Choose it based on the body representation, not the number of fields.
+  - Filters, sorting, pagination, and form fields typically use @RequestParam. This does not mean every non-JSON request body should use it.
+  - Use @PathVariable for path segments that identify a resource or resource hierarchy, such as /users/{id}. A path can contain multiple variables; the number of parameters does not determine the annotation.
 
 ### 5.3 Rapid development with RESTful :id=h-2fa6e92cfc59
 

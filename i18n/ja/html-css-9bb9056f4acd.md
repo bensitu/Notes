@@ -238,7 +238,7 @@ src には 3 種類の形式があります。
   - application/x-www-form-urlencoded（デフォルト）
   - multipart/form-data
 - フォーム項目は、データを収集するさまざまな方法を提供します。
-  - name 属性を持つフォーム項目のデータだけがサーバーに送られます。
+  - 通常のフォーム部品を送信データに含めるには、原則として空でない name が必要です。無効な部品、未選択のチェックボックスやラジオボタンなどは送信されず、name があるだけで必ず送られるわけではありません。
 
 #### よく使うフォーム項目 :id=h-e8023407856c
 
@@ -293,11 +293,11 @@ src には 3 種類の形式があります。
 
 ### 1）リクエストの構成 :id=h-fb6ce57a7090
 
-リクエストは 3 つの部分から成ります。
+以下は HTTP/1.1 リクエストのテキスト形式です。リクエスト行、ヘッダー、空行の後に任意の本文が続き、すべてのリクエストに本文があるわけではありません。HTTP/2、HTTP/3 の転送フレーム形式は異なります。
 
 1. リクエスト行
 2. リクエストヘッダー
-3. リクエスト本文
+3. 任意のリクエスト本文
 
 telnet プログラムでテストできます。
 
@@ -327,7 +327,7 @@ application/x-www-form-urlencoded 形式の詳細：
 
 - パラメーターは名前と値に分かれ、その間を = で区切ります。
 - 複数のパラメーターは & で区切ります。
-- 「张」などの特殊文字は、encodeURIComponent() で「%E5%BC%A0」にエンコードしてから送信する必要があります。
+- フォームのエンコードでは「张」は %E5%BC%A0、空白は + になります。encodeURIComponent() の結果を手作業で連結するより、ブラウザーのフォーム送信や URLSearchParams で application/x-www-form-urlencoded データを生成してください。[URL 標準](https://url.spec.whatwg.org/#application/x-www-form-urlencoded)を参照してください。
 
 #### JSON リクエストの例 :id=h-f5e06406f056
 
@@ -367,7 +367,7 @@ JSON 配列の形式
 POST /test2 HTTP/1.1
 Host: localhost
 Content-Type: multipart/form-data; boundary=123
-Content-Length: 125
+Content-Length: 126
 
 --123
 Content-Disposition: form-data; name="name"
@@ -380,7 +380,7 @@ Content-Disposition: form-data; name="age"
 --123--
 ```
 
-- boundary=123 は区切り文字列を定義します。
+- boundary=123 は区切りを定義します。HTTP の CRLF 改行を使い、最後の --123-- の後の CRLF も含めると、この本文は 126 バイトです。実際のリクエストではブラウザーや HTTP ライブラリに boundary と Content-Length を生成させてください。
 - 開始区切りは `--分隔符` です。
 - 終了区切りは `--分隔符--` です。
 
@@ -472,19 +472,23 @@ i -->> -Client :
 end
 ```
 
-トークンを生成する
+トークンの生成：以下はリクエスト構造の例で、エンドポイント側に対応する POST と JSON 処理が必要です。実際のログインとトークン転送には HTTPS を使い、パスワードを URL に含めないでください。本文に入れるだけで暗号化されるわけではありません。
 
 ```
-GET /j1?name=zhang&pass=123 HTTP/1.1
+POST /j1 HTTP/1.1
 Host: localhost
+Content-Type: application/json
+Content-Length: 42
+
+{"name":"zhang","pass":"example-password"}
 ```
 
-トークンを検証する
+トークンの検証：`<access-token>` を実際に発行されたアクセストークンに置き換えます。Bearer 形式は [RFC 6750](https://www.rfc-editor.org/rfc/rfc6750.html#section-2.1) を参照してください。サーバーは署名、有効期限、適用される発行者・対象者などの条件を検証し、その後に認可を行います。
 
 ```
 GET /j2 HTTP/1.1
 Host: localhost
-Authorization: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiJ9._1-P_TLlzQPb1_lCyGwplMZaKQ8Mcw_plBbYPZ3OX28
+Authorization: Bearer <access-token>
 ```
 
 <a id="section-6"></a>
@@ -512,4 +516,4 @@ Cascading Style Sheets は Web ページの表現や表示を記述します。
 レイアウトに関係する HTML 要素
 
 - div
-- template
+- template は既定では描画されない内容を保持し、可視のレイアウトボックスにはなりません。JavaScript で内容を複製し挿入できます。ページのレイアウトには通常 div や main、section、nav などの意味を持つ要素を使い、CSS で配置します。[HTML 標準](https://html.spec.whatwg.org/multipage/scripting.html#the-template-element)を参照してください。

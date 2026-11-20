@@ -4,7 +4,7 @@
 
 **適用範囲：**&#x30B5;ンプルはSpring Boot 4.1.2に固定しています。Javaのソースは17向けにコンパイルし、JDK 25でも実行できます。既定のH2インメモリDBは入門用で、mysqlプロファイルはMySQL 8.4を使用します。
 
-[ドキュメント一覧](README.md) · [一貫したサンプルプロジェクトと実行手順](examples/taskboard/README.md)
+[ドキュメント一覧](README.md) · [タスク管理サンプルの起動手順](examples/taskboard/README.md)
 
 **目次**
 

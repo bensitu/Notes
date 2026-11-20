@@ -47,7 +47,7 @@ The first server and browser renders should produce compatible structure, text, 
 
 Next passes the server-calculated time down as server-generated content; the interactive counter starts at a fixed 0. Nuxt uses useState to retain the server's initial value, passing it in the payload for the client to reuse.
 
-window, document, and localStorage exist only in the appropriate browser environment. Read them at client mount time or within an explicit client-component boundary, not during module import.
+window, document, and localStorage belong to the browser environment. Read them in an Effect, onMounted, or a user event after client mount; do not access them directly during module import or the initial render. Next also prerenders Client Components on the server for the initial HTML, so adding use client does not make these APIs available there. See the [official boundary explanation](https://nextjs.org/docs/app/getting-started/server-and-client-components).
 
 <a id="section-4"></a>
 

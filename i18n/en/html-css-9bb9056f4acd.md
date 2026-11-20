@@ -238,7 +238,7 @@ Example explanations:
   - application/x-www-form-urlencoded (default)
   - multipart/form-data
 - Form controls offer various ways to collect data
-  - Only form controls with a name attribute have their data sent to the server
+  - Ordinary controls generally need a nonempty name to enter the submitted data. Disabled controls and unchecked checkboxes/radio buttons are omitted; having a name alone does not guarantee submission.
 
 #### Common form controls :id=h-e8023407856c
 
@@ -293,11 +293,11 @@ File upload
 
 ### 1) Request structure :id=h-fb6ce57a7090
 
-A request consists of three parts
+The following shows the textual format of an HTTP/1.1 request: a request line, headers, a blank line, and an optional body. Not every request has a body. HTTP/2 and HTTP/3 use different framing formats.
 
 1. Request line
 2. Request headers
-3. Request body
+3. Optional request body
 
 You can test with the telnet program
 
@@ -327,7 +327,7 @@ application/x-www-form-urlencoded format details:
 
 - Each parameter has a name and value separated by =
 - Separate multiple parameters with &
-- Special characters such as 张 must be encoded with encodeURIComponent() into %E5%BC%A0 before sending.
+- Form encoding turns 张 into %E5%BC%A0 and spaces into +. Prefer native form submission or URLSearchParams for application/x-www-form-urlencoded data rather than manually joining encodeURIComponent() results. See the [URL Standard](https://url.spec.whatwg.org/#application/x-www-form-urlencoded).
 
 #### JSON request example :id=h-f5e06406f056
 
@@ -367,7 +367,7 @@ JSON array format
 POST /test2 HTTP/1.1
 Host: localhost
 Content-Type: multipart/form-data; boundary=123
-Content-Length: 125
+Content-Length: 126
 
 --123
 Content-Disposition: form-data; name="name"
@@ -380,7 +380,7 @@ Content-Disposition: form-data; name="age"
 --123--
 ```
 
-- boundary=123 defines the delimiter
+- boundary=123 defines the delimiter. With HTTP CRLF line endings, including CRLF after the final --123--, this body is 126 bytes. Let the browser or HTTP library generate the boundary and Content-Length for real requests.
 - The opening delimiter is `--分隔符`
 - The closing delimiter is `--分隔符--`
 
@@ -472,19 +472,23 @@ i -->> -Client :
 end
 ```
 
-Generate a token
+Generate a token: these requests illustrate structure only; the endpoint must implement the shown POST and JSON handling. Use HTTPS for real login and token transport, and keep passwords out of URLs. A request body does not itself encrypt data.
 
 ```
-GET /j1?name=zhang&pass=123 HTTP/1.1
+POST /j1 HTTP/1.1
 Host: localhost
+Content-Type: application/json
+Content-Length: 42
+
+{"name":"zhang","pass":"example-password"}
 ```
 
-Validate a token
+Validate a token: replace `<access-token>` with an issued access token. See [RFC 6750](https://www.rfc-editor.org/rfc/rfc6750.html#section-2.1) for the Bearer format. The server must verify the signature, expiry, and applicable issuer/audience constraints, then authorize the request.
 
 ```
 GET /j2 HTTP/1.1
 Host: localhost
-Authorization: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiJ9._1-P_TLlzQPb1_lCyGwplMZaKQ8Mcw_plBbYPZ3OX28
+Authorization: Bearer <access-token>
 ```
 
 <a id="section-6"></a>
@@ -512,4 +516,4 @@ Cascading Style Sheets describes the presentation and appearance of web pages
 HTML elements related to layout
 
 - div
-- template
+- template holds content that is not rendered by default; it is not a visible layout box. JavaScript can clone and insert its contents. Page layout normally uses div or semantic elements such as main, section, and nav, styled with CSS. See the [HTML Standard](https://html.spec.whatwg.org/multipage/scripting.html#the-template-element).

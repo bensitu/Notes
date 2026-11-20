@@ -45,9 +45,9 @@ Multiline comment: /\* Comment text \*/
 
 - Ensure column names do not conflict with reserved words, system names, or commonly used functions. If you must use them, enclose them in backticks (\`) in SQL.
 
-- Keep column names and types consistent. When naming columns and choosing data types, do not use an integer in one table and a character type for the same data in another.
+- Fields representing the same business concept and compared in joins should use compatible types, with explicit length, signedness, character set, and collation. This does not require every same-named column in all tables to have one type.
 
-- Use lowercase letters or digits in table and column names. Avoid camelCase, do not begin with a digit, and do not put only digits between two underscores.
+- A team may standardize lowercase letters, digits, and underscores for table and column names, avoiding camel case and leading digits, with consistent underscore use. This is a collaboration convention, not the full MySQL identifier grammar.
 
   > Case sensitivity of database and table names depends on the operating system and lower_case_table_names. Column names are usually case-insensitive. Consistent lowercase reduces migration issues; uppercase names are not necessarily syntactically invalid.
   >
@@ -179,7 +179,7 @@ Example explanations:
 > - information_schema is a built-in MySQL database containing MySQL server system information, such as database, table, and column names, access permissions, data directories, and system directories.
 > - performance_schema is a built-in MySQL database for monitoring various MySQL performance metrics.
 > - sys is a built-in MySQL database presenting MySQL server performance metrics in an easier-to-understand form, helping administrators and developers monitor MySQL performance.
-> - The mysql database stores system information required by the running MySQL server, such as data directories, the current character set, and constraint-checking information.
+> - mysql is the system schema for tables such as privileges, accounts, and time zones, and the server transactional data dictionary. Data-directory settings and session character sets should not all be described as table data in this schema.
 
 - Show the database currently in use
 
@@ -258,7 +258,7 @@ Syntax:
 ```sql
 CREATE TABLE 表名称(字段名 数据类型, 字段名 数据类型);
 
-例：
+# Example:
 CREATE TABLE peoples(
 id int,      # See note 1 below.
 name varchar(20), 	# See note 2 below.
@@ -285,7 +285,7 @@ CREATE TABLE [IF NOT EXISTS] 表名(
 
 > IF NOT EXISTS creates the table only if it does not exist in the current database. If it already exists, the create statement is ignored.
 
-When MySQL defines id as int(11), 11 is its display width, whose default is 11. A width can also be specified when creating a table. In MySQL 8.x, specifying an INT display width is no longer recommended, and this syntax may be removed in future versions.
+Older tools may display INT as int(11). The 11 is a display width, not a bound on numeric range or storage bytes; modern MySQL generally omits it. Integer display widths have been deprecated since MySQL 8.0.17; declare new columns as INT.
 
 ### Show the table creation statement :id=h-e07100eb4d75
 
@@ -301,17 +301,16 @@ DESCRIBE or DESC displays the table structure.
 
 ```sql
 DESCRIBE employees;
-或
+# Alternative:
 DESC employees;
 ```
 
-The output fields mean:
 Field: column name.
-Type: column type; barcode and goodsname are text, while price is an integer.
-Null: whether the column accepts NULL.
-Key: indexing information. PRI means part of the primary key; UNI means part of a UNIQUE index; MUL allows a given value to occur multiple times.
-Default: whether the column has a default and its value.
-Extra: additional column information, such as AUTO_INCREMENT.
+Type: the actual column data type in this table.
+Null: whether NULL is permitted.
+Key: PRI marks primary-key columns; UNI and MUL generally mark the first column of unique and nonunique indexes. Composite indexes complicate this summary, so use SHOW INDEX for full index definitions.
+Default: the default value; use SHOW CREATE TABLE for the detailed definition.
+Extra: additional information such as auto_increment or generated-column attributes.
 
 ### Modify a table :id=h-2c0ba8104f59
 
@@ -378,7 +377,7 @@ ALTER TABLE dept80 DROP COLUMN job_id;
 
 ### Delete a table :id=h-80576b5e623b
 
-- In MySQL, a table can be deleted directly when it has no relationships with other tables.
+- DROP TABLE requires appropriate privileges. A table referenced by foreign keys generally cannot be dropped directly. Check dependencies and data-retention plans first rather than disabling foreign-key checks by default.
 - Both data and structure are deleted.
 - An ordinary DROP TABLE implicitly commits the current session's transaction, not all related transactions in other connections. Temporary tables follow different rules.
 - All associated indexes are deleted.
@@ -402,7 +401,7 @@ DROP TABLE IF EXISTS 表名1 [, 表名2, …, 表名n];
 TRUNCATE TABLE:
 
 - Deletes all data in the table
-- Releases the table's storage space
+- Typically rebuilds the table and resets AUTO_INCREMENT; returning space to the operating system depends on the engine and tablespace configuration
 
 ```sql
 TRUNCATE TABLE detail_dept;
@@ -464,9 +463,9 @@ INSERT INTO 目标表名(column1 [, column2, …, columnn])
 VALUES (value1 [,value2, …, valuen]);
 ```
 
-An INSERT targeting specified columns supplies only those values; other columns use defaults defined by the table.
+An INSERT with a column list supplies those columns; omitted columns follow defaults or generation rules. In strict mode, omitting a NOT NULL column without a default is an error.
 
-List columns in any order in INSERT, but the values value1,…,valuen in VALUES must correspond one-to-one with column1,…,columnn. Incompatible types prevent insertion and cause a MySQL error.
+INSERT columns may be listed in any order, but VALUES must match them position by position. Different input types may be converted rather than always rejected. Target types and SQL modes affect whether invalid values are rejected or adjusted.
 
 **Case 3: insert multiple records at once**
 
@@ -492,7 +491,7 @@ VALUES
 (value1 [,value2, …, valuen]);
 ```
 
-One multirow INSERT corresponds to several single-row INSERT statements, but the multirow INSERT is more efficient. MySQL processes multiple rows in a single INSERT faster than several INSERT statements, so prefer a single INSERT when inserting multiple records.
+A multirow INSERT usually reduces round trips and statement overhead, but is not equivalent to independently committed inserts. In InnoDB, failure of an ordinary statement generally rolls back that statement; rollback across separate statements depends on transaction boundaries. Size batches with packet and locking costs in mind.
 
 #### 2. Insert query results into a table :id=h-1c34b607d041
 
@@ -572,7 +571,7 @@ WHERE id = 00001;
 ```
 
 - Multiple records can be updated at once.
-- To roll back data, set the following before DML: set autocommit = FALSE;
+- For rollback of DML, use InnoDB and START TRANSACTION before changes, or disable autocommit in the current session; ROLLBACK must precede commit. Changing autocommit does not make nontransactional tables or implicitly committed DDL rollbackable.
 
 WHERE specifies the rows to update. Without WHERE, every row in the table is updated.
 
@@ -611,7 +610,7 @@ SELECT department_id, location_id
 FROM departments;
 ```
 
-SQL statements in MySQL are case-insensitive, so SELECT and select have the same effect.
+MySQL SQL keywords are case-insensitive, so SELECT and select are equivalent. Database and table name case rules depend on platform and configuration; string comparisons also depend on collation. Do not treat every part of a SQL statement as case-insensitive.
 
 #### Query filtering :id=h-11e8b5797810
 
@@ -623,9 +622,9 @@ FROM 表名
 WHERE 过滤条件
 ```
 
-WHERE filters out rows that do not meet the condition. The WHERE clause follows FROM.
+WHERE retains only rows whose condition is true. It follows the complete FROM / JOIN table references and join conditions, and precedes clauses such as GROUP BY and ORDER BY.
 
-> WHERE must immediately follow FROM.
+> WHERE follows the FROM / JOIN table references; JOIN and its ON condition can appear between FROM and WHERE.
 
 Example:
 
@@ -643,7 +642,7 @@ SELECT employee_id, last_name, job_id, department_id FROM employees WHERE depart
 
 - Rename a column
 - Makes calculations easier
-- Place the alias after the column name, optionally with AS between them. Double quotes allow spaces or special characters and preserve case in the alias.
+- Place the alias after the select expression; AS is optional. Double quotes can enclose spaces when defining an alias. Prefer backticks when referring to it elsewhere so it is not interpreted as a string. Quoting does not make column aliases case-sensitive.
 - AS can be omitted.
 - Prefer short, self-explanatory aliases.
 
@@ -761,16 +760,15 @@ NULL	100	200	300
 
 ## Further table topics :id=h-d4ec4b50a6ae
 
-\[Mandatory] Use lowercase letters or digits in table and column names. Do not begin with digits or put only digits between underscores. Renaming database columns is costly because pre-release deployment is unavailable, so choose names carefully.
+The following are optional team design conventions, not universal MySQL requirements: use consistent lowercase letters, digits, and underscores, avoiding leading digits and unclear combinations. Column renames require application and migration coordination; compatible expansion and staged releases are possible.
 
 - Good: aliyun_admin, rdc_config, level3_name
 
 - Bad: AliyunAdmin, rdcConfig, level_3_name
 
-\[Mandatory] Avoid reserved words such as desc, range, match, and delayed; consult MySQL's official reserved-word list.
-\[Mandatory] Every table has three required columns: id, gmt_create, gmt_modified.
+A team can choose to avoid reserved words; check the target MySQL version list. Many business tables use id, gmt_create, and gmt_modified, but junction tables and logs should choose keys and timestamps for their needs. These three names are not database requirements.
 
-- id must be the primary key, type BIGINT UNSIGNED, auto-incrementing by 1 for a single table. gmt_create and gmt_modified both use DATETIME; the former's present tense indicates active creation, the latter's past participle indicates passive updating.
+- If adopting this business-table convention, id can be a BIGINT UNSIGNED auto-increment primary key, with gmt_create and gmt_modified storing creation and last-update times. Also define DATETIME precision, time-zone conventions, and whether the application or database maintains timestamps.
 
 \[Recommended] Name tables as businessName_tablePurpose.
 
@@ -793,7 +791,7 @@ SHOW variables like 'collation_%';
 
 ### Encoding issues :id=h-f1c848142a34
 
-Edit my.ini under the MySQL data directory.
+Identify the configuration file actually read by the running MySQL service. Windows commonly uses my.ini and other environments may use my.cnf; its location depends on installation and startup options, not necessarily the data directory.
 
 Add to \[client] or \[mysql]; placement does not depend on a fixed line number:
 

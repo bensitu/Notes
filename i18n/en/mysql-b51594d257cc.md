@@ -45,7 +45,7 @@ SELECT department_id, location_id
 FROM departments;
 ```
 
-SQL statements in MySQL are case-insensitive, so SELECT and select have the same effect.
+MySQL SQL keywords are case-insensitive, so SELECT and select are equivalent. Database and table name case rules depend on platform and configuration; string comparisons also depend on collation. Do not treat every part of a SQL statement as case-insensitive.
 
 ### Column aliases :id=h-e6401fa4956b
 
@@ -53,7 +53,7 @@ SQL statements in MySQL are case-insensitive, so SELECT and select have the same
 
 - Rename a column
 - Make calculations easier
-- Place the alias immediately after the column name, optionally inserting AS between them. Use double quotes around the alias to include spaces or special characters and distinguish case.
+- Place the alias after the select expression; AS is optional. Double quotes can enclose spaces when defining an alias. Prefer backticks when referring to it elsewhere so it is not interpreted as a string. Quoting does not make column aliases case-sensitive.
 - AS can be omitted.
 - Use short, meaningful aliases.
 
@@ -142,17 +142,16 @@ Use DESCRIBE or DESC to display a table's structure.
 
 ```sql
 DESCRIBE employees;
-或
+# Alternative:
 DESC employees;
 ```
 
-The fields have the following meanings:
-Field: the column name.
-Type: the column type; here barcode and goodsname are text types, while price is an integer type.
-Null: whether the column can store NULL.
-Key: whether the column is indexed. PRI means it is part of the primary key; UNI means it is part of a UNIQUE index; MUL means a given value can appear more than once.
-Default: whether the column has a default value and, if so, what it is.
-Extra: additional information about the column, such as AUTO_INCREMENT.
+Field: column name.
+Type: the actual column data type in this table.
+Null: whether NULL is permitted.
+Key: PRI marks primary-key columns; UNI and MUL generally mark the first column of unique and nonunique indexes. Composite indexes complicate this summary, so use SHOW INDEX for full index definitions.
+Default: the default value; use SHOW CREATE TABLE for the detailed definition.
+Extra: additional information such as auto_increment or generated-column attributes.
 
 ### Filtering queries :id=h-1ca61c5d832c
 
@@ -164,9 +163,9 @@ FROM 表名
 WHERE 过滤条件
 ```
 
-Use WHERE to filter out rows that do not meet the condition. The WHERE clause follows FROM.
+WHERE retains only rows whose condition is true. It follows the complete FROM / JOIN table references and join conditions, and precedes clauses such as GROUP BY and ORDER BY.
 
-> WHERE must immediately follow FROM.
+> WHERE follows the FROM / JOIN table references; JOIN and its ON condition can appear between FROM and WHERE.
 
 Example:
 
@@ -192,9 +191,7 @@ Sort using ORDER BY:
 SELECT 列名 FROM 目标表名 ORDER BY 列名 (ASC/DESC);
 ```
 
-ASC (ascend): ascending order
-DESC (descend): descending order
-ORDER BY goes at the end of a SELECT statement.
+ASC (ascending) sorts upward; DESC (descending) sorts downward. ORDER BY follows WHERE, GROUP BY, and HAVING, and precedes LIMIT. ASC is the default direction.
 
 ```sql
 SELECT last_name, job_id, department_id, hire_date
@@ -203,7 +200,7 @@ FROM employees ORDER BY hire_date ;
 
 ### Sorting by multiple columns :id=h-e3e4854e97d6
 
-- You can sort by columns that are not in the SELECT list.
+- An ordinary SELECT can sort by columns absent from its select list. DISTINCT and set operations impose additional restrictions, so this rule does not apply universally.
 - When sorting by multiple columns, the second column determines order only among rows with equal values in the first column. If every value in the first column is unique, the second column does not affect the order.
 
 ```sql
@@ -232,11 +229,11 @@ SELECT 列名 FROM 目标表名 LIMIT 位置偏移量, 行数;
 The first, optional offset argument tells MySQL which row to start displaying. If omitted, results start at the first record (offset 0 for the first, 1 for the second, and so on). The second argument, row count, specifies how many records to return.
 
 ```sql
-SELECT * FROM 目标表名 LIMIT 0,10; (返回第1个到第10个)
+SELECT * FROM 目标表名 LIMIT 0,10; -- Returns rows 1 through 10
 
-SELECT * FROM 目标表名 LIMIT 10,10; (返回第11个到第20个)
+SELECT * FROM 目标表名 LIMIT 10,10; -- Returns rows 11 through 20
 
-SELECT * FROM 目标表名 LIMIT 20,10; (返回第21个到第30个)
+SELECT * FROM 目标表名 LIMIT 20,10; -- Returns rows 21 through 30
 ```
 
 Page offset = (current page number - 1) × records per page. Calculate the offset in the application, then bind the offset and row count to SQL; a regular LIMIT clause cannot contain this arithmetic expression directly. The following selects page 3 with 10 records per page.
@@ -245,16 +242,16 @@ Page offset = (current page number - 1) × records per page. Calculate the offse
 SELECT * FROM employees ORDER BY employee_id LIMIT 20, 10;
 ```
 
-- Note: Put LIMIT at the very end of the entire SELECT statement!
-- Benefits of LIMIT: limiting the number of returned rows reduces network traffic and can improve query efficiency. If you know that only 1 record will be returned, use LIMIT 1 to tell SELECT to return one record. This lets SELECT return once it finds a matching record instead of scanning the entire table.
+- Note: LIMIT follows ORDER BY in these ordinary queries. Pagination needs deterministic ordering, for example a unique primary key after nonunique sort columns. Concurrent changes can still cause duplicates or omissions with offset pagination.
+- LIMIT bounds returned rows, reduces network traffic, and may allow early termination. LIMIT 1 does not guarantee scanning only one row or faster execution. Filtering, sorting, grouping, and indexes affect actual work; inspect the execution plan.
 
 <a id="section-6"></a>
 
 ## Further examples :id=h-0f9a32202131
 
-Different DBMSs may use different keywords. MySQL, PostgreSQL, MariaDB, and SQLite use LIMIT, placed at the end of SELECT.
+Row-limiting syntax differs by DBMS. MySQL, PostgreSQL, MariaDB, and SQLite support LIMIT, usually after ORDER BY in ordinary queries. Check product documentation for full clause ordering, including locking clauses and other special cases.
 
-- For SQL Server and Access, use TOP, for example:
+- SQL Server and Access can use TOP, as in this top-five query. SQL Server 2012 and later also support pagination with ORDER BY and OFFSET / FETCH:
 
   ```sql
   SELECT TOP 5 name, hp_max FROM heros ORDER BY hp_max DESC
@@ -302,11 +299,11 @@ WHERE employees.department_id = departments.department_id;
 
 - Aliases can simplify queries.
 - Table-name prefixes or aliases remove ambiguity and improve readability; they do not guarantee faster queries. Performance also depends on indexes, data volume, and execution plans.
-- Joining n tables requires at least n-1 join conditions. For example, joining three tables requires at least two conditions.
+- Connecting all n tables through business relationships typically needs at least n-1 relationships. This is a modeling guideline, not a SQL syntax rule. CROSS JOIN needs no join condition, while a multicolumn relationship may need several conditions.
 
 ### Self-joins :id=h-8d8d2f597ee7
 
-Perform an inner join of a table with itself.
+A self-join references the same table more than once with different aliases. It may be an inner or outer join; the following example is an inner join.
 
 Example:
 
@@ -316,7 +313,7 @@ FROM employees worker, employees manager
 WHERE worker.manager_id = manager.employee_id ;
 ```
 
-- Inner join: combines rows from two or more tables sharing a column. The result excludes rows in either table that have no match in the other.
+- Inner join: returns row combinations satisfying the join condition and excludes unmatched rows. Joined columns need not share a name; multiple matches produce multiple combinations.
 - Outer join: returns matching rows plus unmatched rows from the left (or right) table, called a left (or right) outer join. When there is no matching row, the corresponding result columns contain NULL.
 - For a left outer join, the left table is also called the main table and the right the subordinate table. For a right outer join, the right table is the main table and the left the subordinate table.
 
@@ -416,7 +413,7 @@ WHERE 等其他子句;
 
 - Full outer join result = matching data from both tables + unmatched data from the left table + unmatched data from the right table.
 - SQL99 supports full outer joins using FULL JOIN or FULL OUTER JOIN.
-- Note that **MySQL does not support FULL JOIN**, but you can combine LEFT JOIN UNION RIGHT join instead.
+- Note that **MySQL does not support FULL JOIN**, but it can be emulated with LEFT JOIN plus a RIGHT JOIN restricted to unmatched right rows, combined using UNION ALL. A plain UNION of both full results deduplicates rows and may change intended duplicate semantics.
 
 ```sql
 SELECT last_name,department_name FROM employees e FULL OUTER JOIN departments d ON e.department_id = d.department_id;
@@ -424,7 +421,7 @@ SELECT last_name,department_name FROM employees e FULL OUTER JOIN departments d 
 
 ### Using UNION :id=h-4543aa51bdbf
 
-Use UNION to combine multiple SELECT statements into one result set. The two results must have the same number of columns, with matching data types and corresponding positions. Separate the SELECT statements with UNION or UNION ALL.
+UNION combines multiple SELECT results into one result set. Queries must return the same number of columns, matched by position. Corresponding types may differ; MySQL determines compatible result types, but avoid unintended implicit conversions. Separate queries with UNION or UNION ALL.
 
 Syntax:
 
@@ -548,7 +545,7 @@ When a subquery returns **one row and one column**, compare its result with =, !
 ```sql
 SELECT 字段列表 FROM 表1 WHERE 字段名 = (子查询);
 
-例如：
+# Example:
 SELECT *
 FROM employee
 WHERE employee.salary < (SELECT AVG(salary) FROM employee);
@@ -559,7 +556,7 @@ When a subquery returns **multiple rows and one column**, use keywords such as i
 ```sql
 SELECT 字段列表 FROM 表1 WHERE 字段名 IN (子查询);
 
-例如：
+# Example:
 SELECT *
 FROM employee
 WHERE dept_id
@@ -571,7 +568,7 @@ When a subquery returns **multiple rows and columns**, use it as a virtual table
 ```sql
 SELECT 字段列表 FROM (子查询) WHERE 条件;
 
-例如：
+# Example:
 SELECT e.*
 FROM employees AS e
 JOIN (SELECT department_id FROM departments WHERE location_id = 1700) AS d

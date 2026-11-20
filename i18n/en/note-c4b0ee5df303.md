@@ -2,9 +2,9 @@
 
 Learning objectives: distinguish request mocks from real APIs and cover user-observable success, failure, and waiting states.
 
-**Scope:** The running project pins Vitest, jsdom, and Playwright versions in the lockfile and runs on Node 24. Playwright requires a separate browser installation.
+**Scope:** The taskboard example pins Vitest, jsdom, and Playwright versions in the lockfile and runs on Node 24. Playwright requires a separate browser installation.
 
-[Document index](README.md) · [Running project and instructions](examples/taskboard/README.md)
+[Document index](README.md) · [Taskboard example and setup guide](examples/taskboard/README.md)
 
 **Contents**
 

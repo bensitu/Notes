@@ -4,7 +4,7 @@ Learning objectives: deliver a tested version to users and restore service when 
 
 **Scope:** Begin with single-machine Compose practice and preserve the same verification principles on other platforms. This article contains no real domain, certificate, or production-server credentials.
 
-[Document index](README.md) · [Running project and instructions](examples/taskboard/README.md)
+[Document index](README.md) · [Taskboard example and setup guide](examples/taskboard/README.md)
 
 **Contents**
 
@@ -28,13 +28,15 @@ Rolling back an application does not roll back its database. Data written by the
 
 ## Minimal release rehearsal :id=h-0bf804b8b779
 
-In the running project directory, first run local checks for the backend, frontend, and Python, then execute:
+Open PowerShell at the repository root. Run the local checks for each module in the taskboard guide, then run the commands below. Expect HTTP 200 and UP from the backend health endpoint and HTML from the homepage.
 
 ```powershell
+Set-Location examples/taskboard
+if (-not (Test-Path -LiteralPath .env)) { Copy-Item .env.example .env }
 docker compose --env-file .env config --quiet
 docker compose --env-file .env up -d --build
 docker compose ps
-curl.exe --fail http://127.0.0.1:8080/actuator/health
+curl.exe --fail --retry 12 --retry-connrefused --retry-delay 2 --max-time 3 http://127.0.0.1:8080/actuator/health
 curl.exe --fail http://127.0.0.1:8088/
 ```
 

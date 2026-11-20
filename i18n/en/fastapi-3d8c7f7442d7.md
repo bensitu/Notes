@@ -2,9 +2,9 @@
 
 Learning objectives: provide verifiable HTTP APIs with Python, and understand synchronous databases, request validation, and application lifecycle.
 
-**Scope:** The running project uses Python 3.15, FastAPI, Pydantic, and SQLAlchemy 2; see uv.lock for versions. This is an independent learning implementation, defaulting to local port 8081 and a SQLite database, without sharing data with the Java backend.
+**Scope:** The taskboard example uses Python 3.15, FastAPI, Pydantic, and SQLAlchemy 2; see uv.lock for versions. This is an independent learning implementation, defaulting to local port 8081 and a SQLite database, without sharing data with the Java backend.
 
-[Document index](README.md) · [Running project and instructions](examples/taskboard/README.md)
+[Document index](README.md) · [Taskboard example and setup guide](examples/taskboard/README.md)
 
 **Contents**
 
@@ -52,7 +52,7 @@ The first update changes version to 1; submitting the old version again returns 
 
 ## Data models and database sessions :id=h-d303df0fc2d7
 
-Input models accept only fields permitted to change; output models read from ORM objects using from_attributes. Titles are trimmed and length-validated. Pydantic may coerce types by default; strict types require explicit configuration and tests.
+Input models pass declared fields to business logic. This example does not set extra="forbid", so unknown fields are ignored by default rather than rejected. Output models read ORM objects using from_attributes. Titles are trimmed and length-validated. Pydantic may coerce types by default; explicitly configure and test strict types or rejection of extra fields when required.
 
 Each request obtains its own Session through a dependency and closes it when the request ends. A Session is not a global object to share across arbitrary concurrent requests.
 
@@ -76,7 +76,7 @@ Database commits, external HTTP requests, and message delivery do not form an au
 uv run --locked pytest tests/test_app.py
 ```
 
-Tests create isolated temporary SQLite files and use the TestClient context manager to execute application lifespan. They cover invalid titles, creation, updates, conflicts, and missing records without depending on local tasks.db.
+Tests create isolated temporary SQLite files and use the TestClient context manager to run application lifespan. They cover invalid titles, creation, updates, conflicts, and missing records without local tasks.db. This locked combination still passes, but Starlette warns that TestClient use of httpx is deprecated in favor of httpx2. Upgrade compatible framework dependencies together and retest rather than suppressing warnings globally.
 
 Success with SQLite does not establish identical SQL dialects, locks, or performance for MySQL and PostgreSQL. Before changing databases, add the corresponding driver and real-database tests.
 

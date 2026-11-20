@@ -1326,7 +1326,7 @@ class Springboot08MybatisApplicationTests {
 ```yml
 spring:
   datasource:
-    driver-class-name: com.mysql.jdbc.Driver
+    driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3306/ssm_db
     username: root
     password: root
@@ -1352,7 +1352,7 @@ public interface BookDao {
 
 > 注意：
 >
-> `SpringBoot` が 2.4.3 未満で、Mysql ドライバーが 8.0 より新しい場合は、接続 URL にタイムゾーンを設定する（`jdbc:mysql://localhost:3306/ssm_db?serverTimezone=UTC`）か、MySQL データベース側で設定して、この問題を解決する必要があります。
+> 明示的なタイムゾーン設定の必要性は、Connector/J、DB セッションのゾーン、アプリの時間の扱いによって決まり、Boot 2.4.3 だけを境界にはできません。実際のゾーンを確認し、データの意味に合う場合に connectionTimeZone（旧名 serverTimezone）を設定します。エラーを消すためだけに UTC を強制しないでください。[時点の扱い](https://dev.mysql.com/doc/connector-j/en/connector-j-time-instants.html)。
 
 #### 4.2.7 Druid データソースの使用 :id=h-4e3c61594e6f
 
@@ -1398,7 +1398,7 @@ public interface BookDao {
 
 3. 設定クラス
 
-   すべて削除
+   設定を個別に移行し、Spring Boot の自動設定で置き換えられる重複設定だけを削除します。必要な業務 Bean や独自設定は残します。
 
 4. dao
 
@@ -1477,7 +1477,7 @@ spring:
   datasource:
     type: com.alibaba.druid.pool.DruidDataSource
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/ssm_db #?servierTimezone=UTC
+    url: jdbc:mysql://localhost:3306/ssm_db
     username: root
     password: root
 ```

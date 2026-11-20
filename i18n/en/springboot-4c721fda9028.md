@@ -1326,7 +1326,7 @@ Add the following configuration to `application.yml`:
 ```yml
 spring:
   datasource:
-    driver-class-name: com.mysql.jdbc.Driver
+    driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3306/ssm_db
     username: root
     password: root
@@ -1352,7 +1352,7 @@ public interface BookDao {
 
 > Note:
 >
-> When `SpringBoot` is earlier than 2.4.3 (exclusive) and the Mysql driver version is greater than 8.0, configure the time zone in the connection URL, `jdbc:mysql://localhost:3306/ssm_db?serverTimezone=UTC`, or configure it on the MySQL database server to resolve this issue.
+> Explicit time-zone configuration depends on Connector/J, the database session zone, and application time semantics, not a single Boot 2.4.3 version boundary. Diagnose the actual zones first. Set connectionTimeZone (formerly serverTimezone) only to match the intended data semantics; do not force UTC merely to suppress an error. [Time-instant handling](https://dev.mysql.com/doc/connector-j/en/connector-j-time-instants.html).
 
 #### 4.2.7 Using a Druid data source :id=h-4e3c61594e6f
 
@@ -1398,7 +1398,7 @@ We have now finished learning `SpringBoot`. Next, reimplement the three-framewor
 
 3. Configuration classes
 
-   Delete all
+   Migrate each configuration in turn. Remove only redundant configuration replaced by Spring Boot auto-configuration; retain required application beans and custom settings.
 
 4. dao
 
@@ -1477,7 +1477,7 @@ spring:
   datasource:
     type: com.alibaba.druid.pool.DruidDataSource
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/ssm_db #?servierTimezone=UTC
+    url: jdbc:mysql://localhost:3306/ssm_db
     username: root
     password: root
 ```

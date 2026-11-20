@@ -270,7 +270,7 @@ Choose the required version, exclude an unwanted transitive dependency with excl
 - Maven Helper for IDEA
 - Maven Enforcer plugin
 
-**Run the Enforcer plugin with: mvn clean package enforcer:enforce**
+**Configure the rules bound to validate below, then run mvn validate or mvn clean verify. To invoke that execution directly, use mvn enforcer:enforce@check-dependencies; enforcer:enforce alone does not automatically use rules inside that execution.**
 
 ```xml
 <build>

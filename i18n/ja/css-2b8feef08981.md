@@ -4,7 +4,7 @@
 
 **適用範囲：**&#x73FE;代のブラウザーを対象に、広く対応済みのFlex、Grid、メディアクエリー、意味に沿ったHTMLを使用します。完全なスタイルはサンプルプロジェクトを参照してください。
 
-[ドキュメント一覧](README.md) · [一貫したサンプルプロジェクトと実行手順](examples/taskboard/README.md)
+[ドキュメント一覧](README.md) · [タスク管理サンプルの起動手順](examples/taskboard/README.md)
 
 **目次**
 

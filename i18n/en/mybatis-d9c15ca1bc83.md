@@ -2,13 +2,13 @@
 
 Learn parameter binding, result mapping, dynamic SQL, and caching through Mapper interfaces.
 
-**Prerequisites and versions:** Learn SQL and JDBC first. This article uses MyBatis 3 concepts and retains historical POM files and screenshots; old dependencies are only for maintenance reference. The parameter-binding examples are not a complete login system. Real login must not compare plaintext passwords using SQL.
+**Prerequisites and versions:** Learn SQL and JDBC first. This article uses MyBatis 3 concepts and retains historical POM files and screenshots; old dependencies are only for maintenance reference. The parameter-binding examples are not a complete login system. Real login must not compare plaintext passwords using SQL. Log4j 1.x reached end of life in 2015 and is unsuitable for new projects. Retain these dependencies only to recognize old configurations; use a supported logging implementation for new code. [Log4j 1.x status](https://logging.apache.org/log4j/1.x/).
 
 **About screenshots:** Images retain the procedures from the original teaching environment. If an older approach in a screenshot differs from the text, follow the revised text and the official documentation for your chosen version.
 
 **Using the examples:** Unless a project explicitly lists all files and execution steps, code blocks are independent snippets for each section. Fill in omissions and placeholder names; lines marked as incorrect illustrate problems. Do not combine alternative implementations in the same section.
 
-[Documentation index](README.md) · [Official references](https://mybatis.org/mybatis-3/zh/index.html)
+[Documentation index](README.md) · [Official references](https://mybatis.org/mybatis-3/zh_CN/index.html)
 
 **Contents**
 
@@ -409,7 +409,7 @@ Example notes:
 5. Set default aliases for every type in a package: each alias is its class name and is case-insensitive.
 6. environments: Defines multiple database connection environments. Attribute: default specifies the id of the default environment.
 7. environment: Defines a specific database connection environment. Attribute: id uniquely identifies it. Set that id in the environments default attribute to use it by default.
-8. transactionManager: Configures transaction management. Attribute: type specifies the transaction management approach, type="JDBC|MANAGED". type="JDBC" requires manual management of the environment's transaction. type="MANAGED" delegates management of transaction, for example to Spring's AOP.
+8. transactionManager: type="JDBC" uses the connection commit/rollback methods; openSession determines auto-commit, so manual commit is not always required. type="MANAGED" leaves commit and rollback to an external container. Spring integration uses MyBatis-Spring transaction management; MANAGED is not synonymous with Spring AOP. [Environment and transaction configuration](https://mybatis.org/mybatis-3/configuration.html#environments).
 9. dataSource: Configures the data source. Attribute: type specifies the type, type="POOLED|UNPOOLED|JNDI". type="POOLED" uses a connection pool, caching connections for reuse without recreating them. type="UNPOOLED" does not use a pool and creates a connection each time. type="JNDI" obtains a data source from the context.
 10. Set the driver's fully qualified class name
 11. Set the database connection URL
@@ -1766,7 +1766,7 @@ User select(@Param("username") String username,@Param("password") String passwor
 
 Mybatis wraps multiple interface parameters in a Map. Values are the parameter values; without `@Param`, keys follow these naming rules:
 
-- arg prefix: the first parameter is arg0, the second arg1, and so on. For example:
+- This example omits -parameters and uses useActualParamName=true, so reflection exposes arg0 and arg1. With -parameters, actual parameter names are used; disabling useActualParamName uses another numbering rule. Do not assume arg0 exists in every project. For example:
 
   > map.put("arg0", parameterValue1);
   >
@@ -1884,7 +1884,7 @@ When an interface parameter has `@Param`, Mybatis replaces its `arg` key with th
   >
   > map.put("collection", collection;
 
-  \==Use `@Param` to replace the map's default arg key name.==
+  \==After adding `@Param` to a single collection or array, use the annotated name as foreach collection; do not assume collection, list, or array aliases remain. Without the annotation, arg0 is also not guaranteed across compiler settings.==
 
 - List collection type
 
@@ -1896,7 +1896,7 @@ When an interface parameter has `@Param`, Mybatis replaces its `arg` key with th
   >
   > map.put("list", list);
 
-  \==Use `@Param` to replace the map's default arg key name.==
+  \==After adding `@Param` to a single collection or array, use the annotated name as foreach collection; do not assume collection, list, or array aliases remain. Without the annotation, arg0 is also not guaranteed across compiler settings.==
 
 - Array type
 
@@ -1906,7 +1906,7 @@ When an interface parameter has `@Param`, Mybatis replaces its `arg` key with th
   >
   > map.put("array", array);
 
-  \==Use `@Param` to replace the map's default arg key name.==
+  \==After adding `@Param` to a single collection or array, use the annotated name as foreach collection; do not assume collection, list, or array aliases remain. Without the annotation, arg0 is also not guaranteed across compiler settings.==
 
 - Other types
 
@@ -1968,7 +1968,7 @@ This mixes Java code with SQL, greatly reducing readability.
 
 - MyBatis obtains parameter values through ${} and #{}.
 - ${} performs string concatenation; #{} binds a value to a placeholder.
-- ${} builds SQL by concatenating strings, so values for string or date fields need manually added single quotes. #{} uses parameter placeholders, so string or date values are handled automatically without manually adding single quotes.
+- ${} inserts text directly into SQL, so string and date literals require explicit quoting and unvalidated user input is unsafe. #{} creates a ? placeholder and binds the value through a TypeHandler and JDBC; it does not add quotes to the SQL text. Do not write '#{name}'. Prefer #{} for ordinary data values.
   <a id="section-19"></a>
 
 ## A single literal-type parameter :id=h-2fb02fd1ec44
@@ -1995,10 +1995,10 @@ This mixes Java code with SQL, greatly reducing readability.
 
 - For multiple mapper parameters, MyBatis automatically places them in a map.
 
-  1. Keys arg0, arg1, ... map to parameter values;
+  1. In this example, with actual parameter names omitted and useActualParamName enabled, keys are arg0, arg1, ...; compiler or configuration changes can alter those names;
   2. Keys param1, param2, ... map to parameter values;
 - Access those map keys with ${} or #{} to obtain the corresponding values. ${} requires manual single quotes.
-- Either arg or param works; arg starts at arg0, while param starts at param1.
+- param1 and param2 are generic aliases for multiple ordinary parameters. Availability of arg0 and arg1 depends on compiler options and useActualParamName. Annotate each parameter with @Param in applications to avoid these differences. [Parameter name configuration](https://mybatis.org/mybatis-3/configuration.html#settings).
 
 ```xml
 <!--User checkLogin(String username,String password);-->
@@ -2402,7 +2402,7 @@ Example notes:
     - Child-element attributes:
       - property: the entity property name in the mapping
       - column: the table column name in the mapping
-- If column names differ from entity property names, use resultMap for custom mappings. In this example, map every property, including those whose names already match.
+- Use resultMap to explicitly map columns whose names differ from properties. Listing every property is not mandatory: for simple results, default PARTIAL auto-mapping still handles unmapped columns with matching names. Check nested mappings and autoMapping=false separately. [Auto-mapping reference](https://mybatis.org/mybatis-3/sqlmap-xml.html#Auto-mapping).
 
 ```xml
 <resultMap id="empResultMap" type="Emp">
@@ -2653,10 +2653,10 @@ Example notes:
 
 ## Lazy loading :id=h-556efc5e5ef2
 
-- An advantage of nested queries is lazy loading, but global settings must be configured in the core configuration file:
-  - lazyLoadingEnabled: the global lazy-loading switch; enabling it defers loading of associated objects
+- A nested select in a mapping can be deferred until related data is accessed. These settings control the default behavior.
+  - lazyLoadingEnabled controls whether nested selects are lazy by default.
   - aggressiveLazyLoading: when enabled, calling any method loads all the object's properties; otherwise, each property loads on demand
-- This enables on-demand loading: only the SQL for the requested data executes. Set fetchType on association or collection to choose lazy loading for the current nested query, fetchType="lazy (deferred loading)|eager (immediate loading)".
+- Set fetchType="lazy" or fetchType="eager" on an individual association or collection to override the global setting. Reading an association for every item in a list can issue many additional queries. The SQL log shows how many actually ran.
 
 ```xml
 <settings>

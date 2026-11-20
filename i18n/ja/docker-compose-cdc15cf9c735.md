@@ -4,7 +4,7 @@
 
 **適用範囲：**&#x4C;inuxコンテナーを実行できるDocker Engine / Docker DesktopとCompose v2以降が必要です。WindowsではDocker DesktopのWSL2バックエンドを推奨します。イメージタグは学習用の基準で、ComposeとDockerfileでは今回確認したdigestも固定しています。更新時は再検証して更新してください。
 
-[ドキュメント一覧](README.md) · [一貫したサンプルプロジェクトと実行手順](examples/taskboard/README.md)
+[ドキュメント一覧](README.md) · [タスク管理サンプルの起動手順](examples/taskboard/README.md)
 
 **目次**
 
@@ -37,7 +37,7 @@ Dockerがインストールされ、Linuxコンテナーを実行できる前提
 
 ```powershell
 Set-Location examples/taskboard
-Copy-Item .env.example .env
+if (-not (Test-Path -LiteralPath .env)) { Copy-Item .env.example .env }
 docker compose --env-file .env --profile tools config --quiet
 docker compose --env-file .env up -d --build
 docker compose ps
@@ -67,9 +67,9 @@ docker compose --env-file .env --profile tools up -d redis rabbit mongo
 docker compose --env-file .env --profile tools ps
 ```
 
-これらのサービスは各独立したPython練習用で、JavaのタスクAPIにはまだ接続されていません。起動してもタスクデータが3つのデータベースに同時に保存されるわけではありません。
+Redis はキャッシュ、RabbitMQ はメッセージの受け渡し、MongoDB はドキュメントの保存に使います。それぞれ独立した Python の練習用です。この Compose 構成で Java のタスク API がタスクを書き込む先は MySQL だけです。
 
-MySQLのhealthcheckは実際に練習用データベースへ接続し、SELECT 1を実行します。depends_onは宣言された条件を待つだけで、アプリ実行中の接続復旧やタイムアウト処理の代わりにはなりません。
+backend は MySQL のヘルスチェックで SELECT 1 が成功してから起動します。web が待つのは backend コンテナーの起動までです。Java アプリが初期化中で 502 が返ったら、backend のログを確認して再試行してください。起動後に接続が切れた場合はアプリ側で対処します。
 
 <a id="section-5"></a>
 

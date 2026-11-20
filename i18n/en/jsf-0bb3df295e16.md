@@ -78,11 +78,13 @@ Renders as the following HTML markup.
 
 ### `<h:inputFile>` :id=h-280d17440439
 
-JSF renders it as an HTML element of type file, accepting a file as input. In an HTML form, it allows the user to upload files.
+JSF 2.2+ h:inputFile uses Servlet multipart upload and must be inside h:form with enctype="multipart/form-data". Below, user.file must be a javax.servlet.http.Part property with getter/setter, not a String filename property. [Tag reference](https://docs.oracle.com/javaee/7/javaserver-faces-2-2/vdldocs-facelets/h/inputFile.html).
 
 ```html
-<h:inputFile id="file-id" value="#{user.fileName}" required="true"
-requiredMessage="Please upload a file" alt="upload file"></h:inputFile>
+<h:form enctype="multipart/form-data">
+    <h:inputFile id="file-id" value="#{user.file}" required="true"
+                 requiredMessage="Please upload a file"/>
+</h:form>
 ```
 
 ### `<h:outputText>` :id=h-eb40c75d04a3
@@ -1323,7 +1325,7 @@ JSF provides converters to convert data in its UI components into objects used i
 
 For example, you can convert text to a date object and validate the input format.
 
-To use converter tags, add the following URI namespace to the `html` node.
+The converter tags below use the f prefix. Declaring its namespace on the `html` element makes the prefix available to its descendants.
 
 ```html
 <html
@@ -1614,7 +1616,7 @@ public class URLConverter implements Converter {
 
 JSF has built-in validators for its UI components. Validator tags can validate field lengths and input types, including those of custom objects.
 
-To include validator tags, add the following URI namespace to the `html` node.
+These validators also use the f prefix. If an ancestor already declares the same namespace, the tags can use it directly. This example declares it on the `html` element.
 
 ```html
 <html

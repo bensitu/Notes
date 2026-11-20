@@ -2,9 +2,9 @@
 
 Learning objectives: build pages usable on phones, with keyboards, and with assistive tools. First learn HTML elements and selectors.
 
-**Scope:** Modern browsers, using widely supported Flex, Grid, media queries, and semantic HTML. See the running project for complete styles.
+**Scope:** Modern browsers, using widely supported Flex, Grid, media queries, and semantic HTML. See the taskboard example for complete styles.
 
-[Document index](README.md) · [Running project and instructions](examples/taskboard/README.md)
+[Document index](README.md) · [Taskboard example and setup guide](examples/taskboard/README.md)
 
 **Contents**
 

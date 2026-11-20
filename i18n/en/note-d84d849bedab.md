@@ -2,9 +2,9 @@
 
 Learning objectives: move from “SQL runs” to explainable queries, manageable concurrency, evolvable schemas, and recoverable data. First learn SQL and JDBC.
 
-**Scope:** MySQL 8.4 / InnoDB; the running project uses Flyway versioned migrations. Default H2 is only for quick runs and some tests.
+**Scope:** MySQL 8.4 / InnoDB; the taskboard example uses Flyway versioned migrations. Default H2 is only for quick runs and some tests.
 
-[Document index](README.md) · [Running project and instructions](examples/taskboard/README.md)
+[Document index](README.md) · [Taskboard example and setup guide](examples/taskboard/README.md)
 
 **Contents**
 
@@ -86,7 +86,7 @@ Database transactions do not automatically cover Redis, message queues, or third
 
 ## Flyway migrations and backup recovery :id=h-be55ddea06ec
 
-The project's [V1__create_task.sql](examples/taskboard/backend/src/main/resources/db/migration/V1__create_task.sql) creates the initial table. Put new schema changes in new V2 files; do not casually edit applied migrations to bypass validation.
+The project's [V1__create_task.sql](examples/taskboard/backend/src/main/resources/db/migration/V1__create_task.sql) creates the initial table. Add later schema changes in successive versioned files such as V2 and V3. Do not edit applied migrations to bypass validation; changing published migrations harms reproducibility across environments.
 
 Release by compatible expansion first, data migration next, and old-structure removal last. Immediately deleting old fields in one deployment may prevent the old application from running after rollback.
 

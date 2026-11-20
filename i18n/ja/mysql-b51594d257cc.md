@@ -45,7 +45,7 @@ SELECT department_id, location_id
 FROM departments;
 ```
 
-MySQL の SQL 文では大文字と小文字を区別しないため、SELECT と select は同じ働きをします。
+MySQLのSQLキーワードは大文字と小文字を区別しないため、SELECTとselectは同じです。データベース名やテーブル名の規則は環境と設定に、文字列の比較は照合順序にも依存し、SQL全体が大文字と小文字を区別しないわけではありません。
 
 ### カラムの別名 :id=h-e6401fa4956b
 
@@ -53,7 +53,7 @@ MySQL の SQL 文では大文字と小文字を区別しないため、SELECT �
 
 - カラムの名前を変更する
 - 計算を扱いやすくする
-- 別名はカラム名の直後に置き、間に AS キーワードを入れることもできます。空白や特殊文字を含め、大文字と小文字を区別するには、別名を二重引用符で囲みます。
+- 別名は選択式の直後に置き、ASは省略できます。定義時は二重引用符で空白を含められますが、別の場所で参照するときは文字列と解釈されないようバッククォートを優先します。引用しても列別名が大文字と小文字を区別するようにはなりません。
 - AS は省略できます。
 - 別名は短く、意味の分かるものにすることを推奨します。
 
@@ -142,17 +142,16 @@ DESCRIBE または DESC コマンドで、テーブル構造を表示します�
 
 ```sql
 DESCRIBE employees;
-或
+# Alternative:
 DESC employees;
 ```
 
-各項目の意味は次のとおりです。
-Field：カラム名。
-Type：カラムの型。ここでは barcode と goodsname は文字列型で、price は整数型です。
-Null：そのカラムに NULL を保存できるか。
-Key：そのカラムに索引があるか。PRI は主キーの一部、UNI は UNIQUE 索引の一部であることを表します。MUL は、同じ値が複数回現れることを許可します。
-Default：既定値があるか、ある場合はその値。
-Extra：AUTO_INCREMENT など、そのカラムに関する追加情報。
+Field：列名。
+Type：その表で実際に定義されたデータ型。
+Null：NULLを許可するか。
+Key：PRIは主キー列、UNIやMULは通常、一意または非一意インデックスの先頭列を示します。複合インデックスでは表示が複雑になるため、全定義はSHOW INDEXで確認します。
+Default：既定値。詳細はSHOW CREATE TABLEで確認します。
+Extra：auto_incrementや生成列などの追加情報。
 
 ### 検索結果の絞り込み :id=h-1ca61c5d832c
 
@@ -164,9 +163,9 @@ FROM 表名
 WHERE 过滤条件
 ```
 
-WHERE 句で、条件を満たさない行を除外します。WHERE 句は FROM 句の直後に置きます。
+WHEREは条件が真の行だけを残します。FROM / JOINのテーブル参照と結合条件の後、GROUP BYやORDER BYなどの前に置きます。
 
-> WHERE は FROM の直後に置く必要があります。
+> WHEREはFROM / JOINのテーブル参照の後です。FROMとWHEREの間にJOINやON条件が入る場合があります。
 
 例：
 
@@ -192,9 +191,7 @@ ORDER BY 句で並べ替えます。
 SELECT 列名 FROM 目标表名 ORDER BY 列名 (ASC/DESC);
 ```
 
-ASC（ascend）：昇順
-DESC（descend）：降順
-ORDER BY 句は SELECT 文の末尾に置きます。
+ASC（ascending）は昇順、DESC（descending）は降順です。ORDER BYはWHERE、GROUP BY、HAVINGの後、LIMITの前に置きます。既定はASCです。
 
 ```sql
 SELECT last_name, job_id, department_id, hire_date
@@ -203,7 +200,7 @@ FROM employees ORDER BY hire_date ;
 
 ### 複数のカラムでの並べ替え :id=h-e3e4854e97d6
 
-- SELECT リストに含まれないカラムでも並べ替えられます。
+- 通常のSELECTは選択リストにない列でも並べ替えられます。ただしDISTINCTや集合演算には追加の制約があり、一律には適用できません。
 - 複数のカラムで並べ替える場合、最初のカラムの値が同じ行の間でだけ、2番目のカラムの順序が使われます。最初のカラムの値がすべて一意なら、2番目のカラムでの並べ替えは行われません。
 
 ```sql
@@ -232,11 +229,11 @@ SELECT 列名 FROM 目标表名 LIMIT 位置偏移量, 行数;
 最初の「オフセット」引数は、MySQL がどの行から表示するかを指定する任意の引数です。省略すると最初のレコードから始まります（最初はオフセット0、2件目は1、という順です）。2つ目の「行数」引数は、返すレコード数を指定します。
 
 ```sql
-SELECT * FROM 目标表名 LIMIT 0,10; (返回第1个到第10个)
+SELECT * FROM 目标表名 LIMIT 0,10; -- Returns rows 1 through 10
 
-SELECT * FROM 目标表名 LIMIT 10,10; (返回第11个到第20个)
+SELECT * FROM 目标表名 LIMIT 10,10; -- Returns rows 11 through 20
 
-SELECT * FROM 目标表名 LIMIT 20,10; (返回第21个到第30个)
+SELECT * FROM 目标表名 LIMIT 20,10; -- Returns rows 21 through 30
 ```
 
 ページのオフセット =（現在のページ番号 - 1）× 1ページの件数です。先にプログラムで計算してから、オフセットと件数を SQL にバインドします。通常の LIMIT に、この算術式を直接記述することはできません。次の例は1ページ10件の3ページ目を表します。
@@ -245,16 +242,16 @@ SELECT * FROM 目标表名 LIMIT 20,10; (返回第21个到第30个)
 SELECT * FROM employees ORDER BY employee_id LIMIT 20, 10;
 ```
 
-- 注意：LIMIT 句は SELECT 文全体の最後に置きます。
-- LIMIT の利点：返す結果数を制限すると、ネットワーク転送量を減らし、検索効率も高められます。結果が1件だけだと分かっているなら LIMIT 1 を使い、SELECT に1件だけ返すように指定します。これにより、SELECT はテーブル全体を走査せず、条件に合う1件が見つかった時点で返せます。
+- 注意：この節の通常のクエリではLIMITをORDER BYの後に置きます。ページングには、同値になり得るソート列の後に一意な主キーを加えるなど、確定的な順序が必要です。同時更新でオフセット方式に重複や欠落が生じる場合はあります。
+- LIMITは返す行数と転送量を抑え、早期終了できる場合があります。ただしLIMIT 1でも1行だけの走査や高速化は保証されません。絞り込み、ソート、グループ化、インデックスによる実際の作業量を実行計画で確認します。
 
 <a id="section-6"></a>
 
 ## 補足 :id=h-0f9a32202131
 
-DBMS によってキーワードが異なる場合があります。MySQL、PostgreSQL、MariaDB、SQLite では、SELECT 文の最後に LIMIT を置きます。
+行数制限の構文はDBMSごとに異なります。MySQL、PostgreSQL、MariaDB、SQLiteはLIMITに対応し、通常はORDER BYの後に置きます。ロック句などの特殊な場合を含む完全な順序は各製品の文書で確認します。
 
-- SQL Server と Access では TOP を使います。例：
+- SQL ServerとAccessでは、次の上位5行の例のようにTOPを使えます。SQL Server 2012以降はORDER BYとOFFSET / FETCHによるページングにも対応します。
 
   ```sql
   SELECT TOP 5 name, hp_max FROM heros ORDER BY hp_max DESC
@@ -302,11 +299,11 @@ WHERE employees.department_id = departments.department_id;
 
 - 別名を使うと検索文を簡略化できます。
 - テーブル名の接頭辞や別名は、カラム名の曖昧さをなくし、読みやすくするためのものです。それだけで検索が速くなるとは限りません。性能は索引、データ量、実行計画にも依存します。
-- n 個のテーブルを結合するには、少なくとも n-1 個の結合条件が必要です。例えば3つのテーブルなら、少なくとも2つの条件が必要です。
+- n個のテーブルを業務上の関係でつなぐには、通常少なくともn-1個の関係が必要です。これは設計の考え方で、SQL構文上の要件ではありません。CROSS JOINには条件が不要で、複数列の関連では複数条件が必要になる場合があります。
 
 ### 自己結合 :id=h-8d8d2f597ee7
 
-同じテーブル同士を内部結合します。
+自己結合は同じテーブルを異なる別名で複数回参照します。内部結合にも外部結合にもでき、以下は内部結合の例です。
 
 例：
 
@@ -316,7 +313,7 @@ FROM employees worker, employees manager
 WHERE worker.manager_id = manager.employee_id ;
 ```
 
-- 内部結合：共通するカラムを持つ2つ以上のテーブルの行を結び付けます。一方のテーブルに対応する行がないデータは、結果に含みません。
+- 内部結合：結合条件を満たす行の組を返し、一致しない行は含めません。列名が同じである必要はなく、複数の一致があれば複数の組が返ります。
 - 外部結合：結合条件を満たす行に加え、左（または右）のテーブルで条件を満たさない行も返します。これを左（または右）外部結合と呼びます。一致する行がない場合、結果の対応するカラムは NULL になります。
 - 左外部結合では、左側を主テーブル、右側を従テーブルとも呼びます。右外部結合では、右側が主テーブル、左側が従テーブルです。
 
@@ -416,7 +413,7 @@ WHERE 等其他子句;
 
 - 完全外部結合の結果 = 左右のテーブルで一致するデータ + 左側の一致しないデータ + 右側の一致しないデータ。
 - SQL99 は、FULL JOIN または FULL OUTER JOIN による完全外部結合をサポートします。
-- **MySQL は FULL JOIN** に対応していませんが、LEFT JOIN UNION RIGHT join の組み合わせで代用できます。
+- **MySQL は FULL JOIN** に対応していませんが、LEFT JOINと未一致の右行だけを返すRIGHT JOINをUNION ALLで組み合わせて再現できます。両側の全結果を単にUNIONすると重複が消え、本来残すべき重複行の意味が変わる場合があります。
 
 ```sql
 SELECT last_name,department_name FROM employees e FULL OUTER JOIN departments d ON e.department_id = d.department_id;
@@ -424,7 +421,7 @@ SELECT last_name,department_name FROM employees e FULL OUTER JOIN departments d 
 
 ### UNION の使用 :id=h-4543aa51bdbf
 
-UNION キーワードで複数の SELECT 文の結果を1つの結果セットにまとめられます。両者のカラム数とデータ型を同じにし、位置も相互に対応させる必要があります。各 SELECT 文は UNION または UNION ALL で区切ります。
+UNIONは複数のSELECT結果を1つにまとめます。列数を同じにし、位置で対応付けます。型は異なっていてもMySQLが互換性のある結果型を決めますが、意図しない暗黙変換に依存しないでください。各SELECTはUNIONまたはUNION ALLで区切ります。
 
 構文：
 
@@ -548,7 +545,7 @@ WHERE e.department_id IS NULL;
 ```sql
 SELECT 字段列表 FROM 表1 WHERE 字段名 = (子查询);
 
-例如：
+# Example:
 SELECT *
 FROM employee
 WHERE employee.salary < (SELECT AVG(salary) FROM employee);
@@ -559,7 +556,7 @@ WHERE employee.salary < (SELECT AVG(salary) FROM employee);
 ```sql
 SELECT 字段列表 FROM 表1 WHERE 字段名 IN (子查询);
 
-例如：
+# Example:
 SELECT *
 FROM employee
 WHERE dept_id
@@ -571,7 +568,7 @@ IN (SELECT id FROM department WHERE name IN ('财务部', '市场部'));
 ```sql
 SELECT 字段列表 FROM (子查询) WHERE 条件;
 
-例如：
+# Example:
 SELECT e.*
 FROM employees AS e
 JOIN (SELECT department_id FROM departments WHERE location_id = 1700) AS d

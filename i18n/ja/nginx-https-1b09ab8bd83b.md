@@ -4,7 +4,7 @@
 
 **適用範囲：**&#x4E00;貫したサンプルはNginx公式のstable-alpineイメージを使用し、ローカルの入口はHTTP 8088です。HTTPS設定はドメインと有効な証明書を用意してから有効にする拡張です。
 
-[ドキュメント一覧](README.md) · [一貫したサンプルプロジェクトと実行手順](examples/taskboard/README.md)
+[ドキュメント一覧](README.md) · [タスク管理サンプルの起動手順](examples/taskboard/README.md)
 
 **目次**
 
@@ -30,8 +30,10 @@ Nginxは業務上の権限検証の代わりにはなりません。フロント
 
 ```powershell
 Set-Location examples/taskboard
+if (-not (Test-Path -LiteralPath .env)) { Copy-Item .env.example .env }
 docker compose --env-file .env up -d --build
 docker compose exec web nginx -t
+curl.exe --fail --retry 12 --retry-connrefused --retry-delay 2 --max-time 3 http://127.0.0.1:8080/actuator/health
 curl.exe -i http://127.0.0.1:8088/
 curl.exe -i http://127.0.0.1:8088/api/tasks
 ```
@@ -50,7 +52,7 @@ location /api/ {
 }
 ```
 
-/api/tasksの転送では/api/tasksを保持します。URI付きのproxy_pass [http://backend:8080/にすると、一致した](http://backend:8080/，匹配的) /api/の接頭辞が置換され、バックエンドが受け取るパスは/tasksになる場合があります。
+上の前方一致の設定では、バックエンドが受け取るパスは `/api/tasks` です。指示を `proxy_pass http://backend:8080/;` に変えると、末尾のスラッシュが転送先の URI `/` を表します。一致した `/api/` が置き換わるため、同じリクエストでもバックエンドが受け取るパスは `/tasks` になります。
 
 パスマッピングの変更後は、設定構文だけでなく実際のURLで検証します。
 
@@ -89,7 +91,7 @@ server {
 
 静的ページ、80から443への明示的なリダイレクト、証明書更新、正常性の検証も設定します。バックエンドは既知のプロキシの転送ヘッダーだけを信頼し、HTTPSの経路でSecureなセッションCookieを設定します。ヘッダーを追加するだけで元のプロトコルが正しく認識されるわけではありません。
 
-秘密鍵をイメージやリポジトリに入れないでください。HSTSはドメイン全体と関連サブドメインが長期間HTTPSを使用できることを確認してから有効にし、includeSubDomainsを安易に適用しないでください。
+秘密鍵はサーバーに安全にマウントします。HSTS は指定期間中、対象ホストへ HTTPS で接続するようブラウザーに指示します。配下のサブドメインまで対象にするには includeSubDomains を指定します。この指定を加える前に、すべての対象サブドメインが有効な HTTPS を継続して提供できるか確認します。
 
 <a id="section-6"></a>
 

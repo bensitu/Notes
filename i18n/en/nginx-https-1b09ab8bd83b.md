@@ -2,9 +2,9 @@
 
 Learning objectives: let browsers access pages and API through one entry point, and understand paths, forwarded headers, timeouts, caching, and certificates.
 
-**Scope:** The running project uses the official Nginx stable-alpine image; its local entry point is HTTP 8088. The HTTPS configuration is an extension requiring a domain and valid certificate before activation.
+**Scope:** The taskboard example uses the official Nginx stable-alpine image; its local entry point is HTTP 8088. The HTTPS configuration is an extension requiring a domain and valid certificate before activation.
 
-[Document index](README.md) · [Running project and instructions](examples/taskboard/README.md)
+[Document index](README.md) · [Taskboard example and setup guide](examples/taskboard/README.md)
 
 **Contents**
 
@@ -30,8 +30,10 @@ Nginx does not replace business authorization checks. Accessible frontend pages 
 
 ```powershell
 Set-Location examples/taskboard
+if (-not (Test-Path -LiteralPath .env)) { Copy-Item .env.example .env }
 docker compose --env-file .env up -d --build
 docker compose exec web nginx -t
+curl.exe --fail --retry 12 --retry-connrefused --retry-delay 2 --max-time 3 http://127.0.0.1:8080/actuator/health
 curl.exe -i http://127.0.0.1:8088/
 curl.exe -i http://127.0.0.1:8088/api/tasks
 ```
@@ -50,7 +52,7 @@ location /api/ {
 }
 ```
 
-Forwarding /api/tasks preserves /api/tasks. If instead written as proxy_pass [http://backend:8080/ with a URI, the matched ](http://backend:8080/，匹配的) /api/ prefix is replaced, so the backend may receive /tasks.
+With the prefix location shown above, the backend receives `/api/tasks`. If you change the directive to `proxy_pass http://backend:8080/;`, the trailing slash specifies `/` as the upstream URI. It replaces the matching `/api/` prefix, so the backend receives `/tasks` for the same request.
 
 After changing path mappings, verify with real URL rather than only checking configuration syntax.
 
@@ -89,7 +91,7 @@ server {
 
 Also configure static pages, explicit redirection from 80 to 443, certificate renewal, and health verification. The backend must trust forwarded headers only from known proxies and set Secure session cookies on the HTTPS path. Adding headers alone does not mean the backend correctly recognizes the original protocol.
 
-Do not put private keys in images or repositories. Enable HSTS only after confirming the whole domain and relevant subdomains can use HTTPS long term; do not casually apply includeSubDomains.
+Mount the private key securely on the server. HSTS tells browsers to use HTTPS for the current host for the specified duration. The policy covers its subdomains only if includeSubDomains is set. Before enabling that option, verify that every affected subdomain can continue to serve valid HTTPS.
 
 <a id="section-6"></a>
 

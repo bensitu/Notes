@@ -4,7 +4,7 @@ Learning objectives: progress from syntax to small programs that handle files, e
 
 **Scope:** The teaching interpreter is CPython 3.15; the project declares a minimum of 3.11 and avoids depending on newer syntax. Actual verification uses the version managed by the project's .python-version and uv. See the verification record for exact interpreter and dependency versions.
 
-[Document index](README.md) · [Running project and instructions](examples/taskboard/README.md)
+[Document index](README.md) · [Taskboard example and setup guide](examples/taskboard/README.md)
 
 **Contents**
 

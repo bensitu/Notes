@@ -270,7 +270,7 @@ dependencyManagement は依存バージョンをまとめて管理するもの�
 - IDEA 用の Maven Helper
 - Maven Enforcer プラグイン
 
-**Enforcer プラグインの実行コマンド：mvn clean package enforcer:enforce**
+**まず以下の validate フェーズに結び付けた規則を設定し、mvn validate または mvn clean verify を実行します。直接呼ぶ場合は mvn enforcer:enforce@check-dependencies を使います。enforcer:enforce だけでは、その execution 内の規則は自動で使われません。**
 
 ```xml
 <build>

@@ -47,7 +47,7 @@ JavaScriptを有効にしたらdata-hydrated=trueを待ち、カウンターを�
 
 Nextはサーバーで計算した時刻をサーバー生成のコンテンツとして渡し、操作可能なカウンターの初期値は0に固定します。NuxtはuseStateでサーバーの初期値を保持し、payloadを通じてクライアントでも同じ値を使用します。
 
-window、document、localStorageは対応するブラウザー環境にのみ存在します。読み取りはクライアントのマウント段階か、明示したクライアントコンポーネントの境界内で行い、モジュールのインポート時にはアクセスしないでください。
+window、document、localStorage はブラウザー環境の API です。クライアントのマウント後の Effect、onMounted、ユーザーイベントなどで読み取り、モジュールのインポート時や初回レンダリング時に直接参照しないでください。Next の Client Component も初期 HTML のサーバープリレンダリングに使われるため、use client を付けるだけではサーバー上でこれらの API は使えません。[公式の境界の説明](https://nextjs.org/docs/app/getting-started/server-and-client-components)を参照してください。
 
 <a id="section-4"></a>
 

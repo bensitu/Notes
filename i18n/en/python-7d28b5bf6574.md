@@ -2,9 +2,9 @@
 
 Learning objectives: enable another machine to install, check, and run the same project. First learn basic syntax and the command line.
 
-**Scope:** The running project uses Python 3.15, uv 0.13.7, pyproject.toml, uv.lock, Ruff, and pytest. Package versions are locked; readers need not manually assemble the latest dependencies.
+**Scope:** The taskboard example uses Python 3.15, uv 0.13.7, pyproject.toml, uv.lock, Ruff, and pytest. Package versions are locked; readers need not manually assemble the latest dependencies.
 
-[Document index](README.md) · [Running project and instructions](examples/taskboard/README.md)
+[Document index](README.md) · [Taskboard example and setup guide](examples/taskboard/README.md)
 
 **Contents**
 

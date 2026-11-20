@@ -4,7 +4,7 @@
 
 **適用範囲：**&#x307E;ず単一マシンのComposeで練習し、他のプラットフォームでも同じ検証原則を守ります。実際のドメイン、証明書、本番サーバーの認証情報は含みません。
 
-[ドキュメント一覧](README.md) · [一貫したサンプルプロジェクトと実行手順](examples/taskboard/README.md)
+[ドキュメント一覧](README.md) · [タスク管理サンプルの起動手順](examples/taskboard/README.md)
 
 **目次**
 
@@ -28,13 +28,15 @@
 
 ## 最小限のリリース練習 :id=h-0bf804b8b779
 
-一貫したサンプルプロジェクトのディレクトリで、先にバックエンド、フロントエンド、Pythonのローカル検証を実行し、その後次を実行します。
+リポジトリのルートで PowerShell を開きます。タスク管理サンプルの手順に従って各モジュールのローカルチェックを済ませてから、以下を実行します。バックエンドのヘルスチェックは HTTP 200 と UP、トップページは HTML が返れば成功です。
 
 ```powershell
+Set-Location examples/taskboard
+if (-not (Test-Path -LiteralPath .env)) { Copy-Item .env.example .env }
 docker compose --env-file .env config --quiet
 docker compose --env-file .env up -d --build
 docker compose ps
-curl.exe --fail http://127.0.0.1:8080/actuator/health
+curl.exe --fail --retry 12 --retry-connrefused --retry-delay 2 --max-time 3 http://127.0.0.1:8080/actuator/health
 curl.exe --fail http://127.0.0.1:8088/
 ```
 

@@ -4,7 +4,7 @@ Learning objectives: understand cache hits, expiration, eviction, failures, and 
 
 **Scope:** The server teaching baseline is Redis 8.2; the Python client is pinned in the project lockfile. Complete Docker and Python project engineering first. The current Java API does not enable caching.
 
-[Document index](README.md) · [Running project and instructions](examples/taskboard/README.md)
+[Document index](README.md) · [Taskboard example and setup guide](examples/taskboard/README.md)
 
 **Contents**
 
@@ -25,7 +25,7 @@ A cache stores data that can be obtained again to reduce repeated access costs. 
 | Concept     | Meaning                                                                                     |
 | ----------- | ------------------------------------------------------------------------------------------- |
 | Hit / miss  | Cached data was found / a reliable data source must be read                                 |
-| TTL         | Time to live; after expiration, the old value must no longer be treated as valid cache data |
+| TTL         | Time to live; TTL returns remaining seconds, -1 for no expiry, and -2 for a missing key. Expired values are not valid cache data |
 | Eviction    | Removing data according to policy after memory reaches its limit                            |
 | Persistence | Redis's mechanism for saving data; not equivalent to a business database backup             |
 | Hotspot     | Many requests concentrate on a few keys                                                     |
@@ -34,7 +34,7 @@ A cache stores data that can be obtained again to reduce repeated access costs. 
 
 ## Minimal run instructions :id=h-d90e8a470430
 
-First start Redis in the running project directory:
+First start Redis in the taskboard project directory:
 
 ```powershell
 docker compose --env-file .env --profile tools up -d redis

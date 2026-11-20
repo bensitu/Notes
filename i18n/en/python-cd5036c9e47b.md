@@ -4,7 +4,7 @@ Learning objectives: write small tools with clear inputs, diagnosable errors, an
 
 **Scope:** The complete example is the project's task-tools CSV summary tool, using the Python 3.15 teaching environment. Run file-operation, HTTP, and subprocess examples in the context of each section.
 
-[Document index](README.md) · [Running project and instructions](examples/taskboard/README.md)
+[Document index](README.md) · [Taskboard example and setup guide](examples/taskboard/README.md)
 
 **Contents**
 

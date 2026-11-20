@@ -78,11 +78,13 @@ h:inputHidden タグは、タイプが hidden の HTML input 要素を描画し�
 
 ### `<h:inputFile>` :id=h-280d17440439
 
-JSF はこれを file タイプの HTML 要素として描画し、ファイルを入力として受け付けます。HTML フォーム内で、ユーザーがファイルをアップロードできます。
+JSF 2.2 以降の h:inputFile は Servlet の multipart アップロードを使い、enctype="multipart/form-data" を指定した h:form 内に置きます。以下の user.file は getter/setter を持つ javax.servlet.http.Part 型のプロパティとし、String 型のファイル名では受け取れません。[タグの説明](https://docs.oracle.com/javaee/7/javaserver-faces-2-2/vdldocs-facelets/h/inputFile.html)。
 
 ```html
-<h:inputFile id="file-id" value="#{user.fileName}" required="true"
-requiredMessage="Please upload a file" alt="upload file"></h:inputFile>
+<h:form enctype="multipart/form-data">
+    <h:inputFile id="file-id" value="#{user.file}" required="true"
+                 requiredMessage="Please upload a file"/>
+</h:form>
 ```
 
 ### `<h:outputText>` :id=h-eb40c75d04a3
@@ -1323,7 +1325,7 @@ JSF は、UI コンポーネントのデータをマネージド bean で使用�
 
 例えば、テキストを日付オブジェクトに変換し、入力形式を検証できます。
 
-コンバータータグを使うには、`html` ノードに次の URI 名前空間を指定する必要があります。
+以下のコンバータータグは f 接頭辞を使います。`html` 要素で名前空間を宣言すると、子孫の要素でもその接頭辞を使えます。
 
 ```html
 <html
@@ -1614,7 +1616,7 @@ public class URLConverter implements Converter {
 
 JSF は UI コンポーネント向けの組み込みバリデーターを提供します。バリデータータグは、独自のオブジェクトを含むフィールドの長さや入力型を検証できます。
 
-バリデータータグを含めるには、`html` ノードに次の URI 名前空間を指定する必要があります。
+これらのバリデーターも f 接頭辞を使います。祖先要素ですでに同じ名前空間を宣言していれば、そのまま使えます。以下は `html` 要素で宣言する例です。
 
 ```html
 <html

@@ -4,7 +4,7 @@ Learning objectives: diagnose server process, port, configuration, and log issue
 
 **Scope:** Server commands use common Linux examples labeled bash; Windows equivalents use PowerShell. Do not mix package-installation commands from different distributions.
 
-[Document index](README.md) · [Running project and instructions](examples/taskboard/README.md)
+[Document index](README.md) · [Taskboard example and setup guide](examples/taskboard/README.md)
 
 **Contents**
 
@@ -20,7 +20,7 @@ Learning objectives: diagnose server process, port, configuration, and log issue
 
 ## Where a request travels :id=h-a7b9b122d5e2
 
-Browser → DNS resolution → server port → Nginx → backend process → database. Identify the failing segment before changing its configuration.
+In the taskboard example, a request to a hostname first resolves it to an IP address and then connects to a port. Nginx serves static pages directly. A request for the task list continues to the backend and database. Using 127.0.0.1 bypasses hostname lookup and reaches the loopback interface where the request originates.
 
 File paths are case-sensitive; / is the root directory and \~ is usually the current user's home. Relative paths start at the current directory. Do not assume Windows path and case rules transfer directly.
 

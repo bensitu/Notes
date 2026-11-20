@@ -4,7 +4,7 @@
 
 **適用範囲：**&#x5B8C;全なサンプルは、プロジェクト内のtask-tools CSV集計ツールです。Python 3.15の学習環境を使用します。ファイル操作、HTTP、子プロセスの例は、各節の文脈に従って実行してください。
 
-[ドキュメント一覧](README.md) · [一貫したサンプルプロジェクトと実行手順](examples/taskboard/README.md)
+[ドキュメント一覧](README.md) · [タスク管理サンプルの起動手順](examples/taskboard/README.md)
 
 **目次**
 

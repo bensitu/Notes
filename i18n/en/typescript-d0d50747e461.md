@@ -584,7 +584,7 @@ class Animal {
 
 **Understanding private**
 
-A private member cannot be accessed outside the class declaring it.
+The TypeScript checker prevents access to a private member outside its declaring class. This is a compile-time restriction; compilation does not automatically turn it into a JavaScript runtime-private field. Use #fields for runtime privacy. private cannot hide secrets shipped to a browser. See the [official caveats](https://www.typescriptlang.org/docs/handbook/2/classes.html#caveats).
 
 ```typescript
 class Animal {
@@ -694,7 +694,7 @@ Example explanations:
 
 #### readonly modifier :id=h-e641756493fc
 
-Use readonly to make a property readonly during type checking. Initialize it either at declaration or in the constructor.
+readonly restricts writes during type checking. A readonly class field can be assigned at its declaration or in its declaring class constructor. Whether initialization is required also depends on strictPropertyInitialization and the field type; optional fields or fields allowing undefined need not always be assigned. It does not freeze the runtime object. See the [official initialization-checking option](https://www.typescriptlang.org/tsconfig/strictPropertyInitialization.html).
 
 ```typescript
 class Octopus {
@@ -1285,15 +1285,15 @@ If no best common type is found, the result is an array of union types: (Rhino |
 
 ```typescript
 window.onmousedown = function(mouseEvent) {
-    console.log(mouseEvent.button);  //<- Error
+    console.log(mouseEvent.kangaroo);  //<- Error
 };
 ```
 
-This example produces a type error. The TypeScript checker uses the type of Window\.onmousedown to infer the function expression on the right and thus the mouseEvent parameter. Outside a contextually typed position, explicitly annotating mouseEvent as any avoids the error.
+TypeScript infers mouseEvent as MouseEvent from window.onmousedown. kangaroo does not exist, so it reports an error; button is a valid property. Explicit any in the next example merely disables this check and does not create kangaroo at runtime. Use the correct event type and an existing property in real code instead of hiding errors with any.
 
 ```typescript
 window.onmousedown = function(mouseEvent: any) {
-    console.log(mouseEvent.button);  //<- Now, no error is given
+    console.log(mouseEvent.kangaroo);  //<- Now, no error is given
 };
 ```
 
@@ -1325,7 +1325,7 @@ p = new Person();
 
 #### A note on soundness :id=h-c21af317bb1c
 
-The basic rule in TypeScript structural typing is that for x to be compatible with y, y must have at least the same properties as x.
+For the object assignment x = y below, the source y must contain every required property of the target type x, with compatible property types; the source may have extra properties. Directly assigned object literals also undergo excess-property checking, and class private/protected members have additional compatibility rules.
 
 ```typescript
 interface Named {
@@ -1375,12 +1375,12 @@ The second assignment fails because y requires a second parameter that x does no
 
 #### Function parameter bivariance :id=h-75685a297844
 
-Omitted…
+With strictFunctionTypes enabled, ordinary function-type parameters are checked contravariantly: a function accepting a broader type can serve where callers only pass a narrower type, while the reverse is generally unsafe. Method declarations retain a bivariance exception, and disabling the option also relaxes checks. Compilation alone does not guarantee every call is safe. See the [official option](https://www.typescriptlang.org/tsconfig/strictFunctionTypes.html).
 
 #### Optional and rest parameters :id=h-2845db2dba05
 
-When comparing function compatibility, optional and required parameters are interchangeable. Extra optional parameters in the source are not errors, nor are target optional parameters without source counterparts.
-This is unsound from the type-system perspective, but at runtime optional parameters are generally not enforced, since for most functions this amounts to passing undefined.
+With strictNullChecks and strictFunctionTypes enabled, optional and required parameters are not freely interchangeable. For example, (x: string) => void cannot be assigned to (x?: string) => void because the latter permits omitting the argument. A source function may ignore extra arguments supplied by callers or declare extra optional parameters, but parameter types and the calling contract still matter.
+An optional parameter allows callers to omit it, so the body must handle undefined. Do not mark a callback parameter optional merely to let the callback ignore it. The legacy any[] rest-parameter example below deliberately weakens checking and cannot guarantee that invokeLater supplies the required arguments. Real APIs should describe the callback contract with concrete types or tuples. See the [official guidance](https://www.typescriptlang.org/docs/handbook/2/functions.html#optional-parameters-in-callbacks).
 
 ```typescript
 function invokeLater(args: any[], callback: (...args: any[]) => void) {

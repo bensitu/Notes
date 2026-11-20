@@ -2,9 +2,9 @@
 
 Learning objectives: progress from a startup class to an API with validation, transaction support, error responses, and security controls. First learn Java, Maven, HTTP, and JDBC.
 
-**Scope:** The running project pins Spring Boot 4.1.2. Java source compiles for 17 and can run on JDK 25. The default H2 in-memory database is introductory; the mysql profile uses MySQL 8.4.
+**Scope:** The taskboard example pins Spring Boot 4.1.2. Java source compiles for 17 and can run on JDK 25. The default H2 in-memory database is introductory; the mysql profile uses MySQL 8.4.
 
-[Document index](README.md) · [Running project and instructions](examples/taskboard/README.md)
+[Document index](README.md) · [Taskboard example and setup guide](examples/taskboard/README.md)
 
 **Contents**
 
@@ -45,7 +45,7 @@ Access from another terminal:
 curl.exe -i http://127.0.0.1:8080/actuator/health
 ```
 
-Expect HTTP 200 and UP. Task APIs require login; use the running project's frontend to log in and operate. Default H2 data disappears when the process ends; it is for practice, not production storage.
+Expect HTTP 200 and UP. Task APIs require login; use the taskboard example's frontend to log in and operate. Default H2 data disappears when the process ends; it is for practice, not production storage.
 
 <a id="section-3"></a>
 

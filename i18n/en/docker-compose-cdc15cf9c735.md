@@ -4,7 +4,7 @@ Learning objectives: distinguish images, containers, networks, and volumes, and 
 
 **Scope:** Requires Docker Engine / Docker Desktop capable of Linux containers and Compose v2+. On Windows, the WSL2 backend of Docker Desktop is recommended. Image tags are teaching baselines; Compose and Dockerfile also pin the verified digests. Reverify and update when upgrading.
 
-[Document index](README.md) · [Running project and instructions](examples/taskboard/README.md)
+[Document index](README.md) · [Taskboard example and setup guide](examples/taskboard/README.md)
 
 **Contents**
 
@@ -37,7 +37,7 @@ Run from the repository root, assuming Docker is installed and can run Linux con
 
 ```powershell
 Set-Location examples/taskboard
-Copy-Item .env.example .env
+if (-not (Test-Path -LiteralPath .env)) { Copy-Item .env.example .env }
 docker compose --env-file .env --profile tools config --quiet
 docker compose --env-file .env up -d --build
 docker compose ps
@@ -67,9 +67,9 @@ docker compose --env-file .env --profile tools up -d redis rabbit mongo
 docker compose --env-file .env --profile tools ps
 ```
 
-These services support their separate Python exercises and are not yet integrated into the Java task API. Starting them does not mean task data is written to three databases simultaneously.
+Redis provides a cache, RabbitMQ carries messages, and MongoDB stores documents. Each service has its own Python exercise. In this Compose setup the Java task API writes tasks only to MySQL.
 
-The healthcheck for MySQL actually connects to the practice database and executes SELECT 1. depends_on waits only for declared conditions; it does not replace application reconnection and timeout handling during operation.
+The backend starts after the MySQL health check successfully runs SELECT 1. The web service only waits for the backend container to start, so Java may still be initializing. If you see a 502, check the backend logs and retry. The application must still handle lost connections at runtime.
 
 <a id="section-5"></a>
 

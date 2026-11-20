@@ -54,13 +54,15 @@ import javax.servlet.*;
 import java.io.IOException;
 
 public class ServletDemo1 implements Servlet {
+    private ServletConfig config;
 
             @Override
             public void init(ServletConfig servletConfig) throws ServletException {
+                this.config = servletConfig;
             }
             @Override
             public ServletConfig getServletConfig() {
-                        return null;
+                        return config;
             }
             // See note 1 below.
             @Override
@@ -210,10 +212,12 @@ import jakarta.servlet.annotation.WebServlet;
 
 @WebServlet(urlPatterns="/index", loadOnStartup=-1) // See note 1 below.
 public class ServletLifeCycle implements Servlet {
+    private ServletConfig config;
 
     /* See note 2 below. */
     @Override
     public void init(ServletConfig config) throws ServletException {
+        this.config = config;
         // See note 3 below.
         System.out.println("我被初始化了......");
     }
@@ -235,7 +239,7 @@ public class ServletLifeCycle implements Servlet {
     @Override
     public ServletConfig getServletConfig() {
         // TODO Auto-generated method stub
-        return null;
+        return config;
     }
 
 
@@ -255,27 +259,25 @@ Example explanations:
 3. Add event handling
 4. Service method service: called whenever the Servlet is accessed; can run many times
 5. Add event handling
-6. Destruction method destroy: called once when memory is released or the server shuts down
+6. destroy: the container calls it once when taking the instance out of service during application shutdown, redeployment, or normal server shutdown. It is not a garbage-collection callback and is not guaranteed after forced process termination.
 7. Add event handling
 
 ### Servlet class hierarchy :id=h-3880c81ef225
 
-```
-Servlet -- 接口
+```text
+Servlet -- interface
         |
-GenericServlet -- 抽象类
+GenericServlet -- abstract class
         |
-HttpServlet  -- 抽象类
+HttpServlet -- abstract class
 
-GenericServlet：将Servlet接口中其他的方法做了默认空实现，只将service()方法作为抽象
-                        将来定义Servlet类时，可以继承GenericServlet，实现service()方法即可
-                        注：也可以对其他方法进行实现，默认只用复写service()方法
+GenericServlet stores ServletConfig and supplies lifecycle helpers.
+Only service(ServletRequest, ServletResponse) is abstract.
+Override init() for initialization, or call super.init(config) when
+overriding init(ServletConfig), so the configuration is retained.
 
-HttpServlet：对http协议的一种封装，简化操作
-                          若有HTTP的相关操作，可继承HttpServlet并复写doGet/doPost方法即可
-                    HttpServlet的使用：
-                                1. 定义类继承HttpServlet
-                                2. 复写doGet/doPost方法(不用复写service()方法)
+HttpServlet implements HTTP dispatch through service().
+Override doGet/doPost or other doXxx methods for the required methods.
 ```
 
 HttpServlet example:

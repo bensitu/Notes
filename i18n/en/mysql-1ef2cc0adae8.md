@@ -31,7 +31,7 @@ FROM dual;
 - Adding or subtracting an integer to or from an integer value produces another integer;
 - The result type depends on the operands. Exact decimal literals such as 35.5 are normally calculated as DECIMAL. Scientific notation literals such as 1e0 are approximate numbers; not all decimals are floating-point numbers;
 - Addition and subtraction have the same precedence and are evaluated from left to right. Parentheses can change the order. For example, 10 - 3 + 2 is 9, while 10 - (3 + 2) is 5;
-- In Java, + concatenates strings if either side is a string. In MySQL, however, + only performs numeric addition. For a nonnumeric type, conversion to a number is attempted first; if conversion fails, it is treated as 0. (In MySQL, use the string function CONCAT() for string concatenation.)
+- Java + can concatenate strings; MySQL + performs numeric addition. Strings undergo numeric conversion: in SELECT a string without a numeric prefix may become 0 with a warning, while numeric prefixes may be used. Strict modes also affect writes. Do not rely on this coercion; use CONCAT() for strings.
 
 ### Multiplication and division operators :id=h-b5ad3afef2d6
 
@@ -134,7 +134,7 @@ For integer or floating-point arguments, GREATEST returns the largest value. For
 
 ### BETWEEN AND operator :id=h-f45e18711dbd
 
-The BETWEEN operator is commonly used as SELECT D FROM TABLE WHERE C BETWEEN A AND B. The result is 1 when C is greater than or equal to A and less than or equal to B; otherwise it is 0.
+C BETWEEN A AND B tests an inclusive range. With matching types it is equivalent to A <= C AND C <= B. Results can be 1, 0, or NULL; account for NULL and type-conversion rules.
 
 ```sql
 SELECT 1 BETWEEN 0 AND 1, 10 BETWEEN 11 AND 12, 'b' BETWEEN 'a' AND 'c';
@@ -264,7 +264,7 @@ SELECT 1 XOR -1, 1 XOR 0,0 XOR 0, 1 XOR NULL, 1 XOR 1 XOR  1, 0  XOR 0 XOR 0;
 
 ## Bitwise operators :id=h-9d2d2dc6b19c
 
-Bitwise operators calculate using binary numbers. They first convert operands to binary, perform bitwise operations, then convert the result back to decimal.
+Bit operations work on binary bits. These integer examples generally use unsigned 64-bit evaluation and discard bits outside that width. MySQL 8.x also supports binary-string evaluation for certain binary-string operands, so results are not always decimal numbers.
 
 ### Bitwise AND operator :id=h-3f163d070321
 
