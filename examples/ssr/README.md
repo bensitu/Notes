@@ -25,6 +25,8 @@ npm start
 
 访问 <http://127.0.0.1:3001>。首页按请求渲染，/static 预渲染；构建日志会显示对应策略。演示没有开启 Cache Components，不能套用不同配置下的默认缓存结论。
 
+如果构建时看到 “Next.js inferred your workspace root”，先看日志中列出的路径。本仓库的站点和示例各有自己的 package-lock.json，Next.js 可能推断外层目录为根目录。保留各项目的锁文件，并检查构建末尾是否输出了路由表。若部署时需要精确限定构建或文件追踪范围，可分别核对 [Turbopack 根目录](https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory)和[部署文件追踪配置](https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats)。
+
 ## 构建 Nuxt
 
 另一个终端从仓库根目录开始：

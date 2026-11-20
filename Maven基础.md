@@ -287,7 +287,7 @@ dependencyManagement 统一管理依赖版本，不会自动引入库。optional
 - IDEA 的 Maven Helper
 - Maven 的 enforcer 插件
 
-**执行 enforcer 插件的命令：mvn clean package enforcer:enforce**
+**先配置下面绑定 validate 阶段的规则，再运行 mvn validate 或 mvn clean verify。直接调用特定 execution 时使用 mvn enforcer:enforce@check-dependencies；只写 enforcer:enforce 不会自动使用该 execution 内的规则。**
 
 ```xml
 <build>

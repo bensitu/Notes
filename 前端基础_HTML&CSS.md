@@ -249,7 +249,7 @@ src 格式有 3 种
   * application/x-www-form-urlencoded（默认）
   * multipart/form-data
 * 其中表单项提供多种收集数据的方式
-  * 有 name 属性的表单项数据，才会被发送给服务器
+  * 普通表单控件通常需要非空 name 才进入提交数据；禁用控件、未选中的复选框或单选框等不会提交。并非每个带 name 的控件都会发送。
 
 
 #### 常见的表单项
@@ -306,11 +306,11 @@ src 格式有 3 种
 
 ### 1) 请求组成
 
-请求由三部分组成
+下面展示 HTTP/1.1 请求的文本格式；请求行、请求头和空行之后可有请求体，并非每个请求都包含请求体。HTTP/2、HTTP/3 使用不同的传输帧格式。
 
 1. 请求行
 2. 请求头
-3. 请求体
+3. 可选的请求体
 
 可以用 telnet 程序测试
 
@@ -340,7 +340,7 @@ application/x-www-form-urlencoded 格式细节：
 
 * 参数分成名字和值，中间用 = 分隔
 * 多个参数使用 & 进行分隔
-* 【张】等特殊字符需要用 encodeURIComponent() 编码为 【%E5%BC%A0】后才能发送
+* 表单编码会把【张】编码为 %E5%BC%A0，并把空格编码为 +；不要仅靠手动拼接 encodeURIComponent() 的结果。优先使用浏览器原生表单或 URLSearchParams 生成 application/x-www-form-urlencoded 数据。[URL 标准](https://url.spec.whatwg.org/#application/x-www-form-urlencoded)。
 
 
 #### json 请求示例
@@ -383,7 +383,7 @@ json 数组格式
 POST /test2 HTTP/1.1
 Host: localhost
 Content-Type: multipart/form-data; boundary=123
-Content-Length: 125
+Content-Length: 126
 
 --123
 Content-Disposition: form-data; name="name"
@@ -396,7 +396,7 @@ Content-Disposition: form-data; name="age"
 --123--
 ```
 
-* boundary=123 用来定义分隔符
+* boundary=123 定义分隔符；上述请求体按 HTTP 的 CRLF 换行计算，包含末尾 --123-- 后的 CRLF，共 126 字节。实际请求让浏览器或 HTTP 库自动生成 boundary 和 Content-Length。
 * 起始分隔符是 `--分隔符`
 * 结束分隔符是 `--分隔符--`
 
@@ -492,18 +492,22 @@ i -->> -Client :
 end
 ```
 
-生成 token
+生成 token：下面只示意请求结构，接口需实现对应 POST 和 JSON 处理。真实登录及令牌传输必须使用 HTTPS，密码不放在 URL 中；请求体本身并不提供加密。
 
 ```
-GET /j1?name=zhang&pass=123 HTTP/1.1
+POST /j1 HTTP/1.1
 Host: localhost
+Content-Type: application/json
+Content-Length: 42
+
+{"name":"zhang","pass":"example-password"}
 ```
-校验 token
+校验 token：用实际签发的访问令牌替换 `<access-token>`。Bearer 格式参见 [RFC 6750](https://www.rfc-editor.org/rfc/rfc6750.html#section-2.1)；服务端须验证签名、有效期及适用的签发者、受众等约束，再进行授权。
 
 ```
 GET /j2 HTTP/1.1
 Host: localhost
-Authorization: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiJ9._1-P_TLlzQPb1_lCyGwplMZaKQ8Mcw_plBbYPZ3OX28
+Authorization: Bearer <access-token>
 ```
 
 
@@ -531,4 +535,4 @@ Authorization: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiJ9._1-P_TLlzQPb1_lCyGwplMZ
 与布局相关的 html 元素
 
 * div
-* template
+* template 保存默认不渲染的模板内容，不是可见的布局盒子；需要通过 JavaScript 克隆并插入其内容。页面布局通常使用 div 或 main、section、nav 等语义元素，再由 CSS 控制。[HTML 标准](https://html.spec.whatwg.org/multipage/scripting.html#the-template-element)。

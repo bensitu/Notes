@@ -37,7 +37,7 @@ uv run --locked notes-kafka consume --limit 1
 
 在没有其他待处理记录的练习 topic 中，第一次效果为 True，重复事件效果为 False；同一 eventId 对应不同内容会失败。
 
-SQLite 文件 kafka-effects.db 保存本地效果与去重信息。它不是 broker 数据卷，也不自动在多个消费者机器间共享。分布式业务需要共同的可靠去重 / 业务存储，不能给每台机器一个 SQLite 就宣称全局去重。
+示例未启用 Kafka 事务或 read_committed；数据库提交后再提交消费位移，因此崩溃后可能重放。SQLite 文件 kafka-effects.db 保存本地效果与去重信息。它不是 broker 数据卷，也不自动在多个消费者机器间共享。分布式业务需要共同的可靠去重 / 业务存储，不能给每台机器一个 SQLite 就宣称全局去重。
 
 consume 最多处理 limit 条，或无消息达到 idle-seconds 后退出；这个空闲阈值不等于所有连接和提交操作的整体截止时间。
 
@@ -48,7 +48,7 @@ uv run --locked notes-kafka consume --group replay-demo --limit 10
 docker compose exec kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server 127.0.0.1:9092 --describe --group notes-demo
 ```
 
-换组读取当前保留范围，不自动清空本地去重信息。消费成功不会立即删除 topic 中的记录；此示例设置 24 小时日志保留。
+换组读取当前保留范围，不自动清空本地去重信息。消费成功不会立即删除 topic 中的记录；此示例配置 24 小时日志保留阈值。清理按日志分段并由后台检查触发，不代表每条记录恰好在 24 小时后删除，也不是永久重放保证。
 
 所有样例记录使用 task-1 时会集中到同一分区。需要观察消费者分工，使用多个不同 task-id，并注意散列不保证少量键均匀分布。
 

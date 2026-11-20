@@ -672,7 +672,7 @@ export default defineConfig({
 })
 ```
 
-* 文档地址：[配置 Vite {#configuring-vite} | Vite中文网 (vitejs.cn)](https://vitejs.cn/config/#server-port)
+* 文档地址：[Vite 官方 server.port](https://vite.dev/config/server-options.html#server-port)
 
 
 #### 配置代理
@@ -698,7 +698,7 @@ export default defineConfig({
 })
 ```
 
-* 文档地址：[配置 Vite {#configuring-vite} | Vite中文网 (vitejs.cn)](https://vitejs.cn/config/#server-proxy)
+* 文档地址：[Vite 官方 server.proxy](https://vite.dev/config/server-options.html#server-proxy)
 
 
 #### 项目结构
@@ -868,7 +868,7 @@ test()
 </template>
 ```
 
-* 在 template 模板中使用 ref 包装的数据，直接写【变量名】就可以了
+* 模板渲染上下文顶层的 ref 通常会自动解包，可直接写变量名；嵌套在普通对象中的 ref 参与表达式运算时不会自动解包，响应式数组和 Map 中的 ref 也需显式访问 .value。文本插值最终值是 ref 时还有自动解包的便利规则，详见[官方说明](https://vuejs.org/guide/essentials/reactivity-fundamentals.html#additional-ref-unwrapping-details)。
 * 但在代码中要使用 ref 包装的数据，必须用【变量名.value】才能访问到
 * reactive 包装的数据，在模板中和代码中都是一致的
 
@@ -980,7 +980,7 @@ function saveUser() {
 * 用 v-model 实现双向绑定，即
   * javascript 数据可以同步到表单标签
   * 反过来用户在表单标签输入的新值也会同步到 javascript 这边
-* 双向绑定只适用于表单这种带【输入】功能的标签，其它标签的数据绑定，单向就足够了
+* 原生元素的 v-model 用于 input、textarea、select 等表单控件；自定义组件也可按 prop 与事件约定实现 v-model。Vue 3 默认约定为 modelValue prop 与 update:modelValue 事件，不能把双向绑定限定为原生表单标签。
 * 复选框这种标签，双向绑定的 javascript 数据类型一般用数组
 
 
@@ -1121,7 +1121,7 @@ try {
 
 ##### 基本用法
 
-axios 就是对 xhr api 的封装，手法与前面例子类似
+Axios 提供统一的 Promise 请求接口。在这里的浏览器 XHR 适配器下，封装思路与前例类似；它也支持按版本、环境和配置选择 Node HTTP 或 Fetch 适配器，并不只封装 XHR。[官方适配器说明](https://github.com/axios/axios#fetch-adapter)。
 
 安装
 
@@ -1471,7 +1471,7 @@ onMounted(() => getStudents());
 
 
 * 加入泛型是为了更好的提示
-* v-if 与 v-else 不能和 v-for 处于同一标签
+* 不推荐把 v-if 与 v-for 放在同一标签：Vue 3 中 v-if 优先，因此它不能访问该 v-for 声明的迭代变量。这里用外层 template 放条件、内层元素放循环；这与“语法完全禁止同标签”不同。[官方说明](https://vuejs.org/guide/essentials/list.html#v-for-with-v-if)。
 * template 标签还有一个用途，就是用它少生成一层真正 html 代码
 * 可以看到将结果封装为响应式数据还是比较繁琐的，后面会使用 useRequest 改进
 
@@ -1542,7 +1542,7 @@ const name = useStorage("name", "")
 
 #### useRequest
 
-响应式的 axios 封装，官网地址 [一个 Vue 请求库 | VueRequest (attojs.org)](https://next.cn.attojs.org/)
+VueRequest 为返回 Promise 的服务函数管理 data、loading、error 等响应式状态，可配合 Axios、Fetch 或其他 Promise 服务使用，并不依赖 Axios。[官方数据请求说明](https://en.attojs.com/guide/documentation/dataFetching.html)。
 
 首先安装 vue-request
 

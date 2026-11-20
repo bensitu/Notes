@@ -1,10 +1,10 @@
 # Playground：在浏览器里边改边看
 
-Playground 是站内的交互练习页。打开网站后，点击顶部导航或左侧导航中的 Playground；HTML/CSS/JavaScript、React、Vue 和 SSR 相关文章开头也有入口。首页的 Playground 链接始终保留，文章数量和原有文章地址不受影响。
+打开网站，点击导航中的 Playground，就能直接在浏览器里修改并运行示例。HTML/CSS/JavaScript、React、Vue 和 SSR 相关文章的开头也有对应练习的入口。
 
 ## 第一次使用
 
-本地需要 Node.js 24。在仓库根目录执行：
+使用已发布的网站时，打开 Playground 就能开始练习。要在自己的电脑上预览整个站点，请安装 Node.js 24，然后在仓库根目录执行以下命令。
 
 ```powershell
 npm ci --ignore-scripts
@@ -12,7 +12,7 @@ npm run build:site
 npm run serve:site
 ```
 
-打开 <http://127.0.0.1:4173/Notes/#/playground>。这只是你自己电脑上的预览地址；部署后使用网站自己的域名和路径，不需要访问读者电脑的 3001 或 3002 端口。原文中的这些地址仍保留，它们用于运行完整的本地项目。
+本地预览启动后，打开 <http://127.0.0.1:4173/Notes/#/playground>。教程中的 3001 和 3002 端口用于分别启动 Next.js 和 Nuxt 的完整示例，这两个服务与站内练习各自独立。
 
 1. 在“选择示例”中选一个练习，页面会先运行原始示例。
 2. 点击文件名切换编辑内容，例如 HTML 示例的 index.html、style.css 和 script.js。修改后点击“运行”，或在编辑器中按 Ctrl+Enter；macOS 使用 ⌘+Enter。

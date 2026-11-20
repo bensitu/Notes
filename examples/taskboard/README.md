@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | Java API | Boot 4.1.2，源码 release 17 | Maven parent/BOM；本机 JDK 17 验证，CI / 镜像选 JDK 25 |
 | 前端 | Node 24、Vue 3、Router 5、Pinia 4、Vite 8 | package.json 精确版本与 package-lock.json |
-| 类型检查 | TypeScript 5.9.3、vue-tsc 3.3.14 | 已验证的组合；TypeScript 7 与该工具的内部路径不兼容 |
+| 类型检查 | TypeScript 5.9.3、vue-tsc 3.3.14 | 版本组合见前端锁文件。调整其中任一包后，用 npm run build 同时验证类型检查和构建 |
 | Python | CPython 3.15，uv 0.13.7 | .python-version、pyproject.toml 与 uv.lock |
 | 服务镜像 | MySQL 8.4、Redis 8.2、RabbitMQ 4.2、MongoDB 8.0、Nginx stable | 教学版本标签与已核对的 manifest digest 一起固定 |
 
@@ -53,7 +53,7 @@ npm run dev
 
 ```powershell
 Set-Location examples/taskboard
-Copy-Item .env.example .env
+if (-not (Test-Path -LiteralPath .env)) { Copy-Item .env.example .env }
 docker compose --env-file .env --profile tools config --quiet
 docker compose --env-file .env up -d --build
 docker compose ps

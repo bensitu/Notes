@@ -189,6 +189,7 @@ JSF 是一个简单的静态依赖注入(DI)框架。 @ManagedProperty 注释标
 
 ```java
 @ManagedBean(eager=true)
+@ApplicationScoped
 ```
 
 
@@ -362,8 +363,8 @@ JSF Web 资源是在 Web 应用程序中正确呈现所需的资源。它包括�
 
 JSF 提供了一种存储 Web 资源的标准方式。 您可以使用以下任何一种来存储资源。
 
-- 它必须存储在 Web 应用程序根目录资源目录的子目录中：`resources/resource-identifier`，如：`resources/js`,`resources/css`等等。
-- 打包在Web应用程序的类路径中的资源必须位于Web应用程序中的`META-INF/resources`目录的子目录中：`META-INF/resources/resource-identifier`。 您可以使用此文件结构在 Web 应用程序中捆绑的 JAR 文件中打包资源。
+- Web 应用的资源放在根目录的 `resources/` 下。文件可直接放在这里，也可以按库名分到 `resources/js`、`resources/css` 等目录。
+- 如果用 JAR 随应用分发资源，放在 JAR 内的 `META-INF/resources` 下。例如样式文件可以放在 `META-INF/resources/css/test.css`。
 
 JSF(JavaServer Faces) 运行时将以该顺序查找前面列出的目录位置中的资源。
 
@@ -426,7 +427,7 @@ JSF提供`<h:graphicImage />`标签来访问Web应用程序中的图片文件。
 
 ## 访问 CSS 文件
 
-`<h:outputStylesheet>`标签用于访问Web应用程序中的CSS资源。 您必须在资源文件夹内创建一个子目录。
+本例给 `<h:outputStylesheet>` 指定了名为 css 的资源库，所以它会查找 resources/css/test.css。若将文件直接放在 resources/test.css，可省略 library 属性并保留相同的 name。
 
 在以下示例中，访问网页中的`test.css`文件。文件： *index.xhtml* 的代码如下所示-
 

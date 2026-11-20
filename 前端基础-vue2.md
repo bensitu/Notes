@@ -312,7 +312,7 @@ export default options;
 * 用 v-model 实现双向绑定，即
   * javascript 数据可以同步到表单标签
   * 反过来用户在表单标签输入的新值也会同步到 javascript 这边
-* 双向绑定只适用于表单这种带【输入】功能的标签，其它标签的数据绑定，单向就足够了
+* 原生元素的 v-model 用于 input、textarea、select 等表单控件；自定义组件也可按 prop 与事件约定实现 v-model。Vue 2 默认约定为 value prop 与 input 事件，不能把双向绑定限定为原生表单标签。
 * 复选框这种标签，双向绑定的 javascript 数据类型一般用数组
 
 
@@ -356,7 +356,7 @@ export default options;
 
 #### axios
 
-axios 它的底层是用了 XMLHttpRequest（xhr）方式发送请求和接收响应，xhr 相对于之前讲过的 fetch api 来说，功能更强大，但由于是比较老的 api，不支持 Promise，axios 对 xhr 进行了封装，使之支持 Promise，并提供了对请求、响应的统一拦截功能
+Axios 提供基于 Promise 的 HTTP 客户端和请求、响应拦截器。本篇旧版浏览器示例使用 XMLHttpRequest（XHR）适配器；Axios 1.x 还可按版本、环境和配置使用 Node HTTP 或 Fetch 适配器，Fetch 适配器自 1.7.0 引入。原生 XHR 使用事件回调，Fetch 原生返回 Promise，不能笼统地说 XHR 功能更强。[官方适配器说明](https://github.com/axios/axios#fetch-adapter)。
 
 安装
 

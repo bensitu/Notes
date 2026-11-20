@@ -30,8 +30,10 @@ Nginx 不负责替代业务权限检查。前端页面可访问，不代表任�
 
 ```powershell
 Set-Location examples/taskboard
+if (-not (Test-Path -LiteralPath .env)) { Copy-Item .env.example .env }
 docker compose --env-file .env up -d --build
 docker compose exec web nginx -t
+curl.exe --fail --retry 12 --retry-connrefused --retry-delay 2 --max-time 3 http://127.0.0.1:8080/actuator/health
 curl.exe -i http://127.0.0.1:8088/
 curl.exe -i http://127.0.0.1:8088/api/tasks
 ```
@@ -50,7 +52,7 @@ location /api/ {
 }
 ```
 
-请求 /api/tasks 转发时保留 /api/tasks。若写成带 URI 的 proxy_pass http://backend:8080/，匹配的 /api/ 前缀会被替换，后端收到的路径可能变成 /tasks。
+在上面的前缀匹配规则下，后端收到的路径是 `/api/tasks`。若把指令改成 `proxy_pass http://backend:8080/;`，末尾的斜杠表示上游 URI 为 `/`。它会替换匹配到的 `/api/` 前缀，所以同一请求到达后端时路径变为 `/tasks`。
 
 修改路径映射后，用真实 URL 验证，而不是只检查配置语法。
 
@@ -89,7 +91,7 @@ server {
 
 还要配置静态页面、80 到 443 的明确重定向、证书续期和健康验证。后端应只信任已知代理的转发头，并在 HTTPS 路线设置 Secure 会话 Cookie。仅添加请求头不代表后端已经正确识别原始协议。
 
-私钥不进入镜像或仓库。HSTS 应在确认整个域名与相关子域都能长期使用 HTTPS 后再启用，不能随意套用 includeSubDomains。
+私钥应安全挂载到服务端。HSTS 告诉浏览器在指定期限内只通过 HTTPS 访问当前主机。只有显式加上 includeSubDomains，策略才覆盖其子域。启用该选项前，先确认所有受影响的子域都能持续提供有效的 HTTPS 服务。
 
 <a id="section-6"></a>
 

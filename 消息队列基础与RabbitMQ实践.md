@@ -62,7 +62,7 @@ uv run --locked python -m task_tools.mq_demo consume
 
 生产者开启 confirm，消息使用持久化标记，并要求可路由。消费者先把 eventId 与业务效果一起写入本地 SQLite 事务，提交后才 ack。
 
-同一 eventId 再次到达时，数据库唯一键阻止重复插入。演示的“业务效果”就是数据库中的一条记录；它没有发送邮件，也没有声称数据库与外部邮件服务可以一起原子提交。
+同一 eventId 再次到达时，数据库唯一键阻止重复插入。当前实现只按 ID 去重，同一 ID 携带不同内容也会被忽略；真实系统应检测这种冲突。去重效果只在复用同一 SQLite 文件时共享，不能把各消费者机器的独立文件当作全局去重。演示效果是一条数据库记录，不包含邮件，也不保证数据库与外部服务原子提交。
 
 在干净练习队列中，用相同 eventId 再 publish / consume 一次，预期输出 Committed new effect: False。观察 handled-events.db，而不是只看队列变空。
 

@@ -47,7 +47,7 @@ FROM departments;
 ```
 
 
-MySQL 中的 SQL 语句是不区分大小写的，因此 SELECT 和 select 的作用是相同的。
+MySQL 的 SQL 关键字不区分大小写，因此 SELECT 和 select 等效；数据库名、表名的大小写规则受平台和配置影响，字符串比较还取决于字符排序规则，不能把整条 SQL 都视为不区分大小写。
 
 
 ### 列的别名
@@ -56,7 +56,7 @@ MySQL 中的 SQL 语句是不区分大小写的，因此 SELECT 和 select 的�
 
 - 重命名一个列
 - 便于计算
-- 紧跟列名，也可以在列名和别名之间加入关键字AS，别名使用双引号，以便在别名中包含空格或特殊的字符并区分大小写。
+- 别名紧跟列表达式，AS 可以省略。定义别名时，可用双引号包含空格；引用该别名时优先用反引号，避免被当成字符串。加引号不会让列别名变成区分大小写。
 - AS 可以省略
 - 建议别名简短，见名知意
 
@@ -150,17 +150,16 @@ FROM employees;
 
 ```sql
 DESCRIBE employees;
-或
+# Alternative:
 DESC employees;
 ```
 
-其中，各个字段的含义分别解释如下：
-Field：表示字段名称。
-Type：表示字段类型，这里 barcode、goodsname 是文本型的，price 是整数类型的。
-Null：表示该列是否可以存储NULL值。
-Key：表示该列是否已编制索引。PRI表示该列是表主键的一部分；UNI表示该列是UNIQUE索引的一部分；MUL表示在列中某个给定值允许出现多次。
-Default：表示该列是否有默认值，如果有，那么值是多少。
-Extra：表示可以获取的与给定列有关的附加信息，例如AUTO_INCREMENT等。
+Field：列名。
+Type：列的数据类型，以当前表的实际定义为准。
+Null：是否允许 NULL。
+Key：PRI 表示主键列；UNI、MUL 通常标记唯一或非唯一索引的首列，复合索引可能使显示更复杂，不能只凭此项还原全部索引，应结合 SHOW INDEX。
+Default：列的默认值；详细定义可查看 SHOW CREATE TABLE。
+Extra：附加信息，例如 auto_increment 或生成列信息。
 
 
 ### 查询过滤
@@ -173,9 +172,9 @@ FROM 表名
 WHERE 过滤条件
 ```
 
-使用WHERE 子句，将不满足条件的行过滤掉WHERE子句紧随 FROM子句。
+WHERE 子句只保留条件为真的行，放在完整的 FROM / JOIN 表引用及连接条件之后、GROUP BY 和 ORDER BY 等子句之前。
 
-> WHERE 必须紧跟在FROM的后面
+> WHERE 位于 FROM / JOIN 的表引用之后；FROM 与 WHERE 之间可以有 JOIN 及其 ON 条件。
 
 举例:
 
@@ -202,9 +201,7 @@ SELECT employee_id, last_name, job_id, department_id FROM employees WHERE depart
 SELECT 列名 FROM 目标表名 ORDER BY 列名 (ASC/DESC);
 ```
 
-ASC（ascend）: 升序
-DESC（descend）:降序
-ORDER BY 子句在SELECT语句的结尾。
+ASC（ascending）：升序；DESC（descending）：降序。ORDER BY 放在 WHERE、GROUP BY、HAVING 之后，LIMIT 之前；ASC 是默认方向。
 
 ```sql
 SELECT last_name, job_id, department_id, hire_date
@@ -214,7 +211,7 @@ FROM employees ORDER BY hire_date ;
 
 ### 多次排序
 
-- 可以使用不在SELECT列表中的列排序。
+- 普通 SELECT 可以按未选出的列排序；使用 DISTINCT 或集合运算时有额外限制，不能直接套用。
 - 在对多列进行排序的时候，首先排序的第一列必须有相同的列值，才会对第二列进行排序。如果第一列数据中所有值都是唯一的，将不再对第二列进行排序。
 
 ```sql
@@ -244,11 +241,11 @@ SELECT 列名 FROM 目标表名 LIMIT 位置偏移量, 行数;
 第一个“位置偏移量”参数指示MySQL从哪一行开始显示，是一个可选参数，如果不指定“位置偏移量”，将会从表中的第一条记录开始（第一条记录的位置偏移量是0，第二条记录的位置偏移量是1，以此类推）；第二个参数“行数”指示返回的记录条数。
 
 ```sql
-SELECT * FROM 目标表名 LIMIT 0,10; (返回第1个到第10个)
+SELECT * FROM 目标表名 LIMIT 0,10; -- Returns rows 1 through 10
 
-SELECT * FROM 目标表名 LIMIT 10,10; (返回第11个到第20个)
+SELECT * FROM 目标表名 LIMIT 10,10; -- Returns rows 11 through 20
 
-SELECT * FROM 目标表名 LIMIT 20,10; (返回第21个到第30个)
+SELECT * FROM 目标表名 LIMIT 20,10; -- Returns rows 21 through 30
 ```
 
 
@@ -258,17 +255,17 @@ SELECT * FROM 目标表名 LIMIT 20,10; (返回第21个到第30个)
 SELECT * FROM employees ORDER BY employee_id LIMIT 20, 10;
 ```
 
-- 注意：LIMIT 子句必须放在整个SELECT语句的最后！
-- 使用 LIMIT 的好处: 约束返回结果的数量可以 减少数据表的网络传输量 ，也可以 提升查询效率 。如果我们知道返回结果只有1 条，就可以使用 LIMIT 1 ，告诉 SELECT 语句只需要返回一条记录即可。这样的好处就是 SELECT 不需要扫描完整的表，只需要检索到一条符合条件的记录即可返回。
+- 注意：本节普通查询的 LIMIT 放在 ORDER BY 之后。分页必须使用确定的排序，例如在非唯一排序列后追加唯一主键；并发修改仍可能使偏移分页重复或漏行。
+- LIMIT 约束返回行数，减少网络传输，并可能让执行提前结束；但 LIMIT 1 不保证只扫描一行，也不保证一定更快。过滤、排序、分组和索引都会影响实际工作量，应检查执行计划。
 
 
 <a id="section-6"></a>
 
 ## 拓展
 
-在不同的 DBMS 中使用的关键字可能不同。在 MySQL、PostgreSQL、MariaDB 和 SQLite 中使用 LIMIT 关键字，而且需要放到 SELECT 语句的最后面。
+不同 DBMS 的行数限制语法可能不同。MySQL、PostgreSQL、MariaDB 和 SQLite 支持 LIMIT，普通查询中通常位于 ORDER BY 之后；锁定子句等特殊情况的完整顺序应查对应产品文档。
 
-- 如果是 SQL Server 和 Access，需要使用 TOP 关键字，比如：
+- SQL Server 和 Access 可以使用 TOP，例如下面的前 5 行查询；SQL Server 2012 起也支持 ORDER BY 配合 OFFSET / FETCH 进行分页：
 
   ```sql
   SELECT TOP 5 name, hp_max FROM heros ORDER BY hp_max DESC
@@ -319,12 +316,12 @@ WHERE employees.department_id = departments.department_id;
 
 - 使用别名可以简化查询。
 - 表名前缀或表别名用于消除列名歧义、提高可读性，不能据此保证查询更快。性能还取决于索引、数据量和执行计划。
-- 连接 n个表,至少需要n-1个连接条件。比如，连接三个表，至少需要两个连接条件。
+- 若希望 n 张表都通过业务关系连通，通常至少需要 n-1 条连接关系；这是建模思路，不是 SQL 语法要求。CROSS JOIN 可以不写连接条件，多列关联也可能需要多个条件。
 
 
 ### 自连接
 
-使用同一张表进行内链。
+同一张表使用不同别名参与多次连接，可以是内连接，也可以是外连接；下面的例子是内连接。
 
 例：
 
@@ -334,7 +331,7 @@ FROM employees worker, employees manager
 WHERE worker.manager_id = manager.employee_id ;
 ```
 
-- 内连接：合并具有同一列的两个以上的表的行, 结果集中不包含一个表与另一个表不匹配的行
+- 内连接：返回满足连接条件的行组合，不包含没有匹配的行。连接列不要求同名；一行有多个匹配时，会返回多个组合。
 - 外连接：两个表在连接过程中除了返回满足连接条件的行以外还返回左（或右）表中不满足条件的行 ，这种连接称为左（或右）外连接。没有匹配的行时, 结果表中相应的列为空(NULL)。
 - 如果是左外连接，则连接条件中左边的表也称为 主表 ，右边的表称为 从表 。 如果是右外连接，则连接条件中右边的表也称为 主表 ，左边的表称为 从表 。
 
@@ -441,7 +438,7 @@ WHERE 等其他子句;
 
 - 满外连接的结果 = 左右表匹配的数据 + 左表没有匹配到的数据 + 右表没有匹配到的数据。
 - SQL99是支持满外连接的。使用FULL JOIN 或 FULL OUTER JOIN来实现。
-- 需要注意的是，**MySQL不支持FULL JOIN**，但是可以用 LEFT JOIN UNION RIGHT join代替。
+- 需要注意的是，**MySQL不支持FULL JOIN**，可用 LEFT JOIN 与仅返回未匹配右行的 RIGHT JOIN，再用 UNION ALL 组合来模拟。直接 UNION 两边全部结果会去重，可能改变原本应保留的重复行。
 
 ```sql
 SELECT last_name,department_name FROM employees e FULL OUTER JOIN departments d ON e.department_id = d.department_id;
@@ -450,7 +447,7 @@ SELECT last_name,department_name FROM employees e FULL OUTER JOIN departments d 
 
 ### UNION 的使用
 
-合并查询结果利用 UNION 关键字，可以给出多条 SELECT 语句，并将它们的结果组合成单个结果集。合并时，两个表对应的列数和数据类型必须相同，并且相互对应。各个 SELECT 语句之间使用 UNION 或 UNION ALL 关键字分隔。
+UNION 将多条 SELECT 的结果组合成一个结果集。各查询的列数必须相同，列按位置对应；对应类型可以不同，MySQL 会确定兼容的结果类型，但应避免依赖意外的隐式转换。各 SELECT 之间使用 UNION 或 UNION ALL。
 
 语法：
 
@@ -576,7 +573,7 @@ WHERE e.department_id IS NULL;
 ```sql
 SELECT 字段列表 FROM 表1 WHERE 字段名 = (子查询);
 
-例如：
+# Example:
 SELECT *
 FROM employee
 WHERE employee.salary < (SELECT AVG(salary) FROM employee);
@@ -588,7 +585,7 @@ WHERE employee.salary < (SELECT AVG(salary) FROM employee);
 ```sql
 SELECT 字段列表 FROM 表1 WHERE 字段名 IN (子查询);
 
-例如：
+# Example:
 SELECT *
 FROM employee
 WHERE dept_id
@@ -601,7 +598,7 @@ IN (SELECT id FROM department WHERE name IN ('财务部', '市场部'));
 ```sql
 SELECT 字段列表 FROM (子查询) WHERE 条件;
 
-例如：
+# Example:
 SELECT e.*
 FROM employees AS e
 JOIN (SELECT department_id FROM departments WHERE location_id = 1700) AS d

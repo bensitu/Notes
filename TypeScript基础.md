@@ -555,7 +555,7 @@ class Animal {
 
 **理解 private**
 
-当成员被标记成 private时，它就不能在声明它的类的外部访问
+当成员标记为 private 时，TypeScript 类型检查器禁止在声明它的类外访问。这是编译期访问限制，编译后不会自动变成 JavaScript 的运行时私有字段；需要运行时私有性时使用 #字段。private 不能用来隐藏发送到浏览器的秘密。[官方说明](https://www.typescriptlang.org/docs/handbook/2/classes.html#caveats)。
 ```typescript
 class Animal {
     private name: string;
@@ -663,7 +663,7 @@ let john = new Person("John"); // See note 2 below.
 
 
 #### readonly修饰符
-你可以使用 readonly 关键字在类型检查阶段将属性设置为只读的。 只读属性必须在声明时或构造函数里被初始化。
+readonly 限制类型检查阶段对属性的写入；类的 readonly 字段允许在声明处或所属类的构造函数中赋值。是否必须完成字段初始化，另由 strictPropertyInitialization 和字段类型决定；可选字段或允许 undefined 的字段不一定需要赋值。它不会冻结运行时对象。[官方初始化检查说明](https://www.typescriptlang.org/tsconfig/strictPropertyInitialization.html)。
 ```typescript
 class Octopus {
     readonly name: string;
@@ -1188,13 +1188,13 @@ let zoo: Animal[] = [new Rhino(), new Elephant(), new Snake()];
 #### 上下文类型
 ```typescript
 window.onmousedown = function(mouseEvent) {
-    console.log(mouseEvent.button);  //<- Error
+    console.log(mouseEvent.kangaroo);  //<- Error
 };
 ```
-这个例子会得到一个类型错误，TypeScript类型检查器使用Window.onmousedown函数的类型来推断右边函数表达式的类型。 因此，就能推断出 mouseEvent参数的类型了。 如果函数表达式不是在上下文类型的位置， mouseEvent参数的类型需要指定为any，这样也不会报错了。
+TypeScript 根据 window.onmousedown 的声明推断 mouseEvent 为 MouseEvent；kangaroo 不存在，因此报错，button 则是合法属性。下例显式标注 any 只会关闭这项检查，不会在运行时创建 kangaroo 属性。实际代码应使用正确的事件类型和已存在的属性，而不是用 any 掩盖错误。
 ```typescript
 window.onmousedown = function(mouseEvent: any) {
-    console.log(mouseEvent.button);  //<- Now, no error is given
+    console.log(mouseEvent.kangaroo);  //<- Now, no error is given
 };
 ```
 
@@ -1224,7 +1224,7 @@ p = new Person();
 
 
 #### 关于可靠性的注意事项
-TypeScript结构化类型系统的基本规则是，如果x要兼容y，那么y至少具有与x相同的属性。
+对下面的对象赋值 x = y，源值 y 必须具有目标类型 x 要求的所有必需属性，且相应属性的类型兼容；源值可以有额外属性。直接赋值的对象字面量还会受到额外属性检查，类的 private/protected 成员另有兼容规则。
 ```typescript
 interface Named {
     name: string
@@ -1267,11 +1267,11 @@ x=y;
 第二个赋值错误，因为y有个必需的第二个参数，但是x并没有，所以不允许赋值。
 
 #### 函数参数双向协变
-略。。。。。。。
+开启 strictFunctionTypes 时，普通函数类型的参数按逆变方向检查：接收更广类型的函数可以用于只会传入较窄类型的位置，反向赋值通常不安全。方法声明保留双变检查的例外，关闭该选项也会放宽检查；通过编译不代表所有调用都安全。参见[官方选项说明](https://www.typescriptlang.org/tsconfig/strictFunctionTypes.html)。
 
 #### 可选参数及剩余参数
-比较函数兼容性的时候，可选参数与必须参数是可互换的。 源类型上有额外的可选参数不是错误，目标类型的可选参数在源类型里没有对应的参数也不是错误。
-这对于类型系统来说是不稳定的，但从运行时的角度来看，可选参数一般来说是不强制的，因为对于大多数函数来说相当于传递了一些undefinded。
+在 strictNullChecks 与 strictFunctionTypes 开启时，可选参数与必需参数不能任意互换。例如 (x: string) => void 不能赋给 (x?: string) => void，因为后者允许不传参数。源函数可以忽略调用者提供的额外参数，也可以声明额外的可选参数；判断时仍要检查参数类型和调用约定。
+可选参数表示调用者可以省略该参数，函数体应处理 undefined。不要仅为了允许回调忽略参数而把参数写成可选。下面 any[] 剩余参数的旧示例故意放宽类型检查，不能保证 invokeLater 实际传入所需的参数；真实 API 应用具体类型或元组描述回调约定。[官方说明](https://www.typescriptlang.org/docs/handbook/2/functions.html#optional-parameters-in-callbacks)。
 
 ```typescript
 function invokeLater(args: any[], callback: (...args: any[]) => void) {

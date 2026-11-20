@@ -2,13 +2,13 @@
 
 从 Mapper 接口学习参数绑定、结果映射、动态 SQL 与缓存。
 
-**学习前提与版本：** 先学 SQL 与 JDBC。本文采用 MyBatis 3 的概念，保留历史 POM 与截图；旧依赖仅供维护对照。参数绑定示例不是完整登录系统，实际登录不能用明文密码 SQL 比对。
+**学习前提与版本：** 先学 SQL 与 JDBC。本文采用 MyBatis 3 的概念，保留历史 POM 与截图；旧依赖仅供维护对照。参数绑定示例不是完整登录系统，实际登录不能用明文密码 SQL 比对。 文中 Log4j 1.x 已于 2015 年结束维护，不应用于新项目；历史依赖仅用于识别旧配置，新代码选择受支持的日志实现。[Log4j 1.x 状态](https://logging.apache.org/log4j/1.x/)。
 
 **截图说明：** 图片保留原教学环境的操作过程；若截图中的旧写法与正文不同，以修订后的正文和所选版本的官方文档为准。
 
 **示例使用：** 除明确列出全部文件和运行步骤的项目外，代码块是各小节的独立片段。省略号、占位名称需要补齐；标明错误的行用于说明问题。同节替代写法不要合并。
 
-[文档目录](README.md) · [官方参考](https://mybatis.org/mybatis-3/zh/index.html)
+[文档目录](README.md) · [官方参考](https://mybatis.org/mybatis-3/zh_CN/index.html)
 
 **内容导航**
 
@@ -392,7 +392,7 @@ properties、settings、typeAliases、typeHandlers、objectFactory、objectWrapp
 5. 以包为单位，设置改包下所有的类型都拥有默认的别名，即类名且不区分大小写
 6. environments：设置多个连接数据库的环境；    属性：；	    default：设置默认使用的环境的id
 7. environment：设置具体的连接数据库的环境信息；        属性：；	        id：设置环境的唯一标识，可通过environments标签中的default设置某一个环境的id，表示默认使用的环境
-8. transactionManager：设置事务管理方式；            属性：；	            type：设置事务管理方式，type="JDBC|MANAGED"；	            type="JDBC"：设置当前环境的事务管理都必须手动处理；	            type="MANAGED"：设置事务被管理，例如spring中的AOP
+8. transactionManager：type="JDBC" 直接使用连接的 commit/rollback；是否自动提交由 openSession 的设置决定，不是一律手动提交。type="MANAGED" 不主动提交或回滚，交给外部容器。Spring 整合使用 MyBatis-Spring 的事务管理，不要把 MANAGED 等同于 Spring AOP。[环境与事务配置](https://mybatis.org/mybatis-3/configuration.html#environments)。
 9. dataSource：设置数据源；            属性：；	            type：设置数据源的类型，type="POOLED|UNPOOLED|JNDI"；	            type="POOLED"：使用数据库连接池，即会将创建的连接进行缓存，下次使用可以从缓存中直接获取，不需要重新创建；	            type="UNPOOLED"：不使用数据库连接池，即每次使用连接都需要重新创建；	            type="JNDI"：调用上下文中的数据源
 10. 设置驱动类的全类名
 11. 设置连接数据库的连接地址
@@ -1774,7 +1774,7 @@ User select(@Param("username") String username,@Param("password") String passwor
 
 我们在接口方法中定义多个参数，Mybatis 会将这些参数封装成 Map 集合对象，值就是参数值，而键在没有使用 `@Param` 注解时有以下命名规则：
 
-* 以 arg 开头  ：第一个参数就叫 arg0，第二个参数就叫 arg1，以此类推。如：
+* 本例未使用 -parameters，且 useActualParamName=true，因此反射名为 arg0、arg1；启用 -parameters 时会使用实际形参名，关闭 useActualParamName 时又有不同编号规则。不要把 arg0 当作所有项目的固定键名。如：
 
   > map.put("arg0"，参数值1);
   >
@@ -1892,7 +1892,7 @@ User select(@Param("username") String username,@Param("password") String passwor
   >
   > map.put("collection"，collection集合;
 
-  ==可以使用 `@Param` 注解替换map集合中默认的 arg 键名。==
+  ==单个集合/数组使用 `@Param` 后，foreach 的 collection 应使用注解指定的名字；不要继续假定 collection、list 或 array 别名存在。未加注解时，arg0 也不是跨编译配置保证的键。==
 
 * List 集合类型
 
@@ -1904,7 +1904,7 @@ User select(@Param("username") String username,@Param("password") String passwor
   >
   > map.put("list"，list集合);
 
-  ==可以使用 `@Param` 注解替换map集合中默认的 arg 键名。==
+  ==单个集合/数组使用 `@Param` 后，foreach 的 collection 应使用注解指定的名字；不要继续假定 collection、list 或 array 别名存在。未加注解时，arg0 也不是跨编译配置保证的键。==
 
 * Array 类型
 
@@ -1914,7 +1914,7 @@ User select(@Param("username") String username,@Param("password") String passwor
   >
   > map.put("array"，数组);
 
-  ==可以使用 `@Param` 注解替换map集合中默认的 arg 键名。==
+  ==单个集合/数组使用 `@Param` 后，foreach 的 collection 应使用注解指定的名字；不要继续假定 collection、list 或 array 别名存在。未加注解时，arg0 也不是跨编译配置保证的键。==
 
 * 其他类型
 
@@ -1977,7 +1977,7 @@ Mybatis 针对 CURD 操作都提供了对应的注解，已经做到见名知意
 
 - MyBatis获取参数值的两种方式：${}和#{}
 - ${}的本质就是字符串拼接，#{}的本质就是占位符赋值
-- ${}使用字符串拼接的方式拼接sql，若为字符串类型或日期类型的字段进行赋值时，需要手动加单引号；但是#{}使用占位符赋值的方式拼接sql，此时为字符串类型或日期类型的字段进行赋值时，可以自动添加单引号
+- ${} 将文本直接拼进 SQL，字符串或日期字面量需要自己处理引号，不能接收未经校验的用户输入。#{} 生成 ? 占位符，由 TypeHandler 和 JDBC 绑定值，并不是给 SQL 字符串自动添加单引号；不要写成 '#{name}'。普通数据值应优先使用 #{}。
 <a id="section-19"></a>
 
 ## 单个字面量类型的参数
@@ -1999,10 +1999,10 @@ Mybatis 针对 CURD 操作都提供了对应的注解，已经做到见名知意
 ## 多个字面量类型的参数
 - 若mapper接口中的方法参数为多个时，此时MyBatis会自动将这些参数放在一个map集合中
 
-    1. 以arg0,arg1...为键，以参数为值；
+    1. 本节未保留实际参数名且启用 useActualParamName 时，以 arg0、arg1... 为键；编译或配置变化时这些名字会改变；
     2. 以param1,param2...为键，以参数为值；
 - 因此只需要通过\${}和#{}访问map集合的键就可以获取相对应的值，注意${}需要手动加单引号。
-- 使用arg或者param都行，要注意的是，arg是从arg0开始的，param是从param1开始的
+- param1、param2 是多个普通参数的通用别名；arg0、arg1 是否存在取决于编译参数和 useActualParamName。实际项目对每个参数显式使用 @Param，避免依赖这些环境差异。[参数名配置](https://mybatis.org/mybatis-3/configuration.html#settings)。
 ```xml
 <!--User checkLogin(String username,String password);-->
 <select id="checkLogin" resultType="User">
@@ -2373,7 +2373,7 @@ public void insertUser() {
         - 子标签属性：
             - property：设置映射关系中实体类中的属性名
             - column：设置映射关系中表中的字段名
-- 若字段名和实体类中的属性名不一致，则可以通过resultMap设置自定义映射，即使字段名和属性名一致的属性也要映射，也就是全部属性都要列出来
+- 字段名和属性名不一致时，可用 resultMap 显式映射这些列。并非必须列出全部属性：简单结果在默认 PARTIAL 自动映射下，会继续映射尚未显式配置且名称匹配的列；嵌套映射或 autoMapping=false 需另行检查。[自动映射说明](https://mybatis.org/mybatis-3/sqlmap-xml.html#Auto-mapping)。
 ```xml
 <resultMap id="empResultMap" type="Emp">
     <id property="eid" column="eid"></id>
@@ -2597,10 +2597,10 @@ List<Emp> getDeptAndEmpByStepTwo(@Param("did") Integer did);
 <a id="section-40"></a>
 
 ## 延迟加载
-- 分步查询的优点：可以实现延迟加载，但是必须在核心配置文件中设置全局配置信息：
-    - lazyLoadingEnabled：延迟加载的全局开关。当开启时，所有关联对象都会延迟加载
+- 映射中的嵌套查询可以推迟到读取关联数据时再执行。下面两项控制默认行为。
+    - lazyLoadingEnabled 决定嵌套查询是否默认延迟加载。
     - aggressiveLazyLoading：当开启时，任何方法的调用都会加载该对象的所有属性。 否则，每个属性会按需加载
-- 此时就可以实现按需加载，获取的数据是什么，就只会执行相应的sql。此时可通过association和collection中的fetchType属性设置当前的分步查询是否使用延迟加载，fetchType="lazy(延迟加载)|eager(立即加载)"
+- 单个 association 或 collection 可用 fetchType="lazy" 或 fetchType="eager" 覆盖全局设置。遍历列表时逐条访问关联属性可能产生许多额外查询，适合通过 SQL 日志观察实际执行次数。
 ```xml
 <settings>
     <!-- See note 1 below. -->

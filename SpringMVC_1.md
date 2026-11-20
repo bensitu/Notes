@@ -1206,7 +1206,7 @@ public class UserController {
 
 ![1630480536510](Resources/1630480536510.png)
 
-出现乱码的原因相信大家都清楚，Tomcat8.5以后的版本已经处理了中文乱码的问题，但是IDEA中的Tomcat插件目前只到Tomcat7，所以需要修改pom.xml来解决GET请求中文乱码问题
+Tomcat 8.0 起，在未开启严格 Servlet 兼容模式时，URIEncoding 默认 UTF-8；仍要核对实际 Connector 配置。本节历史 POM 使用 tomcat7-maven-plugin，并非 IDEA 只能运行 Tomcat 7；下面仅展示旧插件的编码设置。[Tomcat 8 迁移说明](https://tomcat.apache.org/migration-8.html)。
 
 ```xml
 <build>
@@ -1733,7 +1733,7 @@ SpringMVC接收JSON数据的实现步骤为:
 
 * 应用
   * 后期开发中，发送json格式数据为主，@RequestBody应用较广
-  * 如果发送非json格式数据，选用@RequestParam接收请求参数
+  * 查询条件、排序、分页及表单字段通常使用@RequestParam；并非所有非JSON请求体都应使用该注解
 
 ### 4.5 日期类型参数传递
 
@@ -2239,13 +2239,13 @@ public class UserController {
     * `http://localhost/user/1`
     * `http://localhost/user`
 
-传统方式一般是一个请求url对应一种操作，这样做不仅麻烦，也不安全，因为会程序的人读取了你的请求url地址，就大概知道该url实现的是一个什么样的操作。
+传统 RPC 式路径常把动作写在 URL 中，资源式路径则主要标识资源。路径是否暴露动作不是安全边界；接口仍需认证、授权和输入校验。
 
 查看REST风格的描述，你会发现请求地址变的简单了，并且光看请求URL并不是很能猜出来该URL的具体功能
 
 所以REST的优点有:
 
-- 隐藏资源的访问行为，无法通过地址得知对资源是何种操作
+- 资源路径与 HTTP 方法分工：路径标识资源，方法表达请求语义，不以隐藏操作保障安全
 - 书写简化
 
 但是我们的问题也随之而来了，一个相同的url地址即可以是新增也可以是修改或者查询，那么到底我们该如何区分该请求到底是什么操作呢?
@@ -2268,9 +2268,9 @@ public class UserController {
 
 但是==注意==:
 
-* 上述行为是约定方式，约定不是规范，可以打破，所以称REST风格，而不是REST规范
+* REST 是架构风格，CRUD 对应只是入门简化；但 HTTP 方法的安全性和幂等性有标准语义，不能任意打破。[HTTP 方法语义](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2)。
   * REST提供了对应的架构方式，按照这种架构设计项目可以降低开发的复杂性，提高系统的可伸缩性
-  * REST中规定GET/POST/PUT/DELETE针对的是查询/新增/修改/删除，但是我们如果非要用GET请求做删除，这点在程序上运行是可以实现的
+  * GET 必须保持安全的读取语义，不能触发用户请求的删除。删除应使用 DELETE 或合适的写操作；PUT 通常表示替换目标资源，局部更新可考虑 PATCH。
   * 但是如果绝大多数人都遵循这种风格，你写的代码让别人读起来就有点莫名其妙了。
 * 描述模块的名称通常使用复数，也就是加s的格式描述，表示此类资源，而非单个资源，例如:users、books、accounts......
 
@@ -2719,13 +2719,13 @@ public String delete(==@PathVariable== Integer ==id==){
 关于接收参数，我们学过三个注解`@RequestBody`、`@RequestParam`、`@PathVariable`,这三个注解之间的区别和应用分别是什么?
 
 * 区别
-  * @RequestParam用于接收url地址传参或表单传参
-  * @RequestBody用于接收json数据
+  * @RequestParam用于接收查询参数或表单参数，例如筛选条件、排序方式和页码
+  * @RequestBody通过HttpMessageConverter读取请求体，常用于JSON，也可按媒体类型和转换器支持处理其他格式
   * @PathVariable用于接收路径参数，使用{参数名称}描述路径参数
 * 应用
-  * 后期开发中，发送请求参数超过1个时，以json格式为主，@RequestBody应用较广
-  * 如果发送非json格式数据，选用@RequestParam接收请求参数
-  * 采用RESTful进行开发，当参数数量较少时，例如1个，可以采用@PathVariable接收请求路径变量，通常用于传递id值
+  * 创建或更新资源时，若数据放在请求体中（如JSON对象），使用@RequestBody；选择依据是请求体的表示方式，不是字段数量
+  * 查询条件、排序、分页及表单字段通常使用@RequestParam；并非所有非JSON请求体都应使用该注解
+  * 用于标识资源或资源层级的路径片段使用@PathVariable，例如/users/{id}；一个路径可以包含多个变量，不能按参数个数选择注解
 
 ### 5.3 RESTful快速开发
 

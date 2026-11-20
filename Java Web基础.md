@@ -57,13 +57,15 @@ import javax.servlet.*;
 import java.io.IOException;
 
 public class ServletDemo1 implements Servlet {
+    private ServletConfig config;
 
             @Override
             public void init(ServletConfig servletConfig) throws ServletException {
+                this.config = servletConfig;
             }
             @Override
             public ServletConfig getServletConfig() {
-                        return null;
+                        return config;
             }
             // See note 1 below.
             @Override
@@ -213,10 +215,12 @@ import jakarta.servlet.annotation.WebServlet;
 
 @WebServlet(urlPatterns="/index", loadOnStartup=-1) // See note 1 below.
 public class ServletLifeCycle implements Servlet {
+    private ServletConfig config;
 
     /* See note 2 below. */
     @Override
     public void init(ServletConfig config) throws ServletException {
+        this.config = config;
         // See note 3 below.
         System.out.println("我被初始化了......");
     }
@@ -238,7 +242,7 @@ public class ServletLifeCycle implements Servlet {
     @Override
     public ServletConfig getServletConfig() {
         // TODO Auto-generated method stub
-        return null;
+        return config;
     }
 
 
@@ -258,28 +262,26 @@ public class ServletLifeCycle implements Servlet {
 3. 添加事件
 4. 提供服务 service；每次Servlet被访问时调用，可调用多次
 5. 添加事件
-6. 销毁方法 destroy；内存释放或者服务器关闭时会调用，调用一次
+6. destroy：容器停止应用、重新部署或正常关闭时，在实例退出服务前调用一次；不是垃圾回收触发的回调，进程强制终止时也不保证执行。
 7. 添加事件
 
 
 ### Servlet 体系结构
 
-```
-Servlet -- 接口
+```text
+Servlet -- interface
         |
-GenericServlet -- 抽象类
+GenericServlet -- abstract class
         |
-HttpServlet  -- 抽象类
+HttpServlet -- abstract class
 
-GenericServlet：将Servlet接口中其他的方法做了默认空实现，只将service()方法作为抽象
-                        将来定义Servlet类时，可以继承GenericServlet，实现service()方法即可
-                        注：也可以对其他方法进行实现，默认只用复写service()方法
+GenericServlet stores ServletConfig and supplies lifecycle helpers.
+Only service(ServletRequest, ServletResponse) is abstract.
+Override init() for initialization, or call super.init(config) when
+overriding init(ServletConfig), so the configuration is retained.
 
-HttpServlet：对http协议的一种封装，简化操作
-                          若有HTTP的相关操作，可继承HttpServlet并复写doGet/doPost方法即可
-                    HttpServlet的使用：
-                                1. 定义类继承HttpServlet
-                                2. 复写doGet/doPost方法(不用复写service()方法)
+HttpServlet implements HTTP dispatch through service().
+Override doGet/doPost or other doXxx methods for the required methods.
 ```
 
 HttpServlet 例子：

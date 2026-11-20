@@ -2,7 +2,7 @@
 
 学习目标：让每次修改自动执行与本机相同的验证，失败时阻止合并或发布。先掌握 Git 和各项目的测试命令。
 
-**适用范围：** GitHub Actions 托管 Linux runner；模板中的第三方 Action 固定完整提交 SHA，运行时固定 Java 25、Node 24、Python 3.15 和 uv 版本。
+**适用范围：** 模板在 GitHub 托管的 Linux runner 上运行。各 Action 固定到完整提交 SHA，uv 固定到 0.13.7。Java 25、Node 24、Python 3.15 指定的是版本系列，该系列内实际使用的补丁版本可以变化。
 
 [文档目录](README.md) · [贯穿项目与运行说明](examples/taskboard/README.md)
 
@@ -32,7 +32,9 @@ CI 是频繁集成修改并自动检查；持续交付要求软件保持可发�
 
 ```powershell
 New-Item -ItemType Directory -Force .github/workflows
-Copy-Item examples/taskboard/ci/learning-examples.yml .github/workflows/learning-examples.yml
+if (-not (Test-Path -LiteralPath .github/workflows/learning-examples.yml)) {
+    Copy-Item examples/taskboard/ci/learning-examples.yml .github/workflows/learning-examples.yml
+}
 ```
 
 已有同名工作流时先比较内容，不要直接覆盖。模板放在 examples 中时不会自动运行；复制到标准工作流目录并提交后，才会按 push、pull_request 或手动事件触发。
@@ -41,12 +43,12 @@ Copy-Item examples/taskboard/ci/learning-examples.yml .github/workflows/learning
 
 ## 模板执行了什么
 
-| job | 核心检查 | 产物 |
+| job | 核心检查 | 在哪里查看结果 |
 | --- | --- | --- |
 | java | mvn verify | 已测试的 JAR |
 | frontend | npm ci、测试、类型检查与构建 | dist |
-| python | 锁定安装、Ruff、pytest | 测试结果 |
-| browser | 启动真实后端，运行 Playwright | 真实登录与任务操作结果 |
+| python | 按锁文件安装、运行 Ruff 和 pytest | job 日志 |
+| browser | 启动 Java 后端，用 Playwright 测试登录和任务操作 | job 日志 |
 
 浏览器 job 为缩短重复工作，用跳过测试的方式构建启动用 JAR；独立 java job 必须运行完整测试。发布门禁必须依赖所有必需 job 成功，不能只依赖 browser。
 
@@ -58,7 +60,7 @@ npm ci 检查锁文件；uv sync --locked 在依赖声明与锁不一致时失�
 
 缓存用于加速下载，制品用于传递这次构建的结果。缓存可能被失效或替换，不应作为唯一发布来源。制品记录来源提交、构建号、校验和与保留时间。
 
-模板上传 JAR 与 dist，保留七天。正式发布还需要镜像构建、扫描、仓库权限和环境保护；模板没有假装已配置你的生产服务器。
+模板只上传 Java 的 JAR 和前端的 dist，保留七天。若要把它扩展为容器发布流程，可增加构建和推送镜像的 job，并在部署环境中配置发布权限、分支限制或审批。
 
 <a id="section-5"></a>
 

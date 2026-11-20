@@ -89,7 +89,7 @@ try (var executor = java.util.concurrent.Executors.newVirtualThreadPerTaskExecut
 
 虚拟线程适合大量会阻塞等待的任务，不会让 CPU 密集计算自动变快。线程数量便宜不代表数据库连接、外部接口或内存无限。
 
-get 超时不会自动取消任务；根据业务调用 cancel，并让任务正确响应中断。不要吞掉 InterruptedException；无法继续时保留中断状态或按方法约定向上传播。
+get 超时不会自动取消任务；根据业务调用 cancel，并让任务正确响应中断。try-with-resources 结束时 ExecutorService.close 仍会等待任务完成，所以 get 的 2 秒不是整个代码块的硬超时。不要吞掉 InterruptedException；无法继续时保留中断状态或向上传播。[close 语义](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ExecutorService.html#close())。
 
 <a id="section-5"></a>
 

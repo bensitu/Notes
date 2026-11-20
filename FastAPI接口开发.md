@@ -52,7 +52,7 @@ uv run --locked uvicorn task_tools.app:create_app --factory --host 127.0.0.1 --p
 
 ## 数据模型与数据库会话
 
-输入模型只接收允许修改的字段，输出模型使用 from_attributes 从 ORM 对象读取。标题会去掉两端空白并校验长度；Pydantic 默认可能做类型转换，要求严格类型时需显式配置和测试。
+输入模型只把声明的字段交给业务逻辑；本例没有设置 extra="forbid"，未知字段默认被忽略而不是拒绝。输出模型使用 from_attributes 从 ORM 对象读取。标题会去除两端空白并校验长度；Pydantic 默认可能转换类型，要求严格类型或拒绝多余字段时需显式配置和测试。
 
 每个请求通过依赖获得自己的 Session，请求结束关闭。Session 不是可在任意并发请求之间共享的全局对象。
 
@@ -76,7 +76,7 @@ uv run --locked uvicorn task_tools.app:create_app --factory --host 127.0.0.1 --p
 uv run --locked pytest tests/test_app.py
 ```
 
-测试创建独立临时 SQLite 文件，使用 TestClient 的上下文管理器执行应用 lifespan。覆盖非法标题、创建、更新、冲突和不存在，不依赖本机 tasks.db。
+测试创建独立临时 SQLite 文件，使用 TestClient 上下文管理器执行应用 lifespan，覆盖非法标题、创建、更新、冲突和不存在，不依赖本机 tasks.db。当前锁定组合仍能通过测试，但 Starlette 会提示 TestClient 使用 httpx 的方式已弃用、后续改用 httpx2；应按框架兼容性一起升级并复测，不全局屏蔽警告。
 
 SQLite 成功不能证明 MySQL、PostgreSQL 的 SQL 方言、锁或性能相同。更换数据库前加入对应驱动与真实数据库测试。
 

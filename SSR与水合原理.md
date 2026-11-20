@@ -48,7 +48,7 @@ Next 示例在 examples/next-ssr，Nuxt 示例在 examples/nuxt-ssr。完整命�
 
 Next 把服务器计算出的时间作为服务器生成的内容传下去；交互计数器初始值固定为 0。Nuxt 使用 useState 保存服务器初始值，通过 payload 让客户端沿用。
 
-window、document、localStorage 只存在于相应浏览器环境。把读取放到客户端挂载阶段或明确的客户端组件边界；不要在模块导入时就访问它们。
+window、document、localStorage 属于浏览器环境。把读取放到客户端挂载后的 Effect、onMounted 或用户事件中；不要在模块导入或首次渲染时直接访问。Next 的 Client Component 也会参与初始 HTML 的服务端预渲染，仅添加 use client 并不能让这些 API 在服务器上可用。[官方边界说明](https://nextjs.org/docs/app/getting-started/server-and-client-components)。
 
 <a id="section-4"></a>
 

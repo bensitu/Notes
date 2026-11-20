@@ -2,7 +2,7 @@
 
 学习目标：知道文件目前处于哪个状态，能提交小范围修改、处理冲突，并安全撤销已经发布的错误。
 
-**适用范围：** Git 2.x；命令在 PowerShell、Bash 中均可使用。练习应在自己的分支完成。
+**适用范围：** 示例中的 git switch 和 git restore 从 Git 2.23 开始提供。可以先用 git --version 查看版本。以下命令适用于 PowerShell 和 Bash，请在自己的分支上练习。
 
 [文档目录](README.md) · [贯穿项目与运行说明](examples/taskboard/README.md)
 
@@ -79,7 +79,7 @@ git push -u origin feature/update-taskboard-guide
 | 暂存了错误文件 | git restore --staged -- 文件名 | 取消暂存，保留工作区内容 |
 | 上一次本地提交漏了文件 | 补暂存后 git commit --amend | 会改变提交 ID，不用于随意改共享历史 |
 | 已发布提交引入问题 | git revert 提交ID | 新建一个反向提交，再检查与测试 |
-| 想丢弃工作区修改 | 先看 diff，再决定是否 git restore -- 文件名 | 会覆盖该文件未提交的内容 |
+| 想丢弃已跟踪文件中尚未暂存的修改 | 先用 git diff -- 文件名 查看，再决定是否执行 git restore -- 文件名 | 默认用暂存区的版本覆盖工作区文件，已暂存的修改会保留 |
 
 不要把 reset --hard 或强制推送当作通用修复办法。误操作后先停止继续改写历史，再检查 git reflog；未提交、未备份的数据不保证能恢复。
 

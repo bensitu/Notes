@@ -83,11 +83,13 @@ h:inputHidden标签渲染类型为“hidden"的HTML输入元素。
 
 ### `<h:inputFile>`
 
-JSF 将其呈现为文件类型的 HTML 元素，它用于获取文件作为输入。 在 HTML 表单中，它允许用户上传文件。
+JSF 2.2+ 的 h:inputFile 使用 Servlet multipart 上传；必须放在 enctype="multipart/form-data" 的 h:form 内。下面的 user.file 应为 javax.servlet.http.Part 属性，并提供 getter/setter，不能用 String 文件名属性接收上传内容。[标签参考](https://docs.oracle.com/javaee/7/javaserver-faces-2-2/vdldocs-facelets/h/inputFile.html)。
 
 ```html
-<h:inputFile id="file-id" value="#{user.fileName}" required="true"
-requiredMessage="Please upload a file" alt="upload file"></h:inputFile>
+<h:form enctype="multipart/form-data">
+    <h:inputFile id="file-id" value="#{user.file}" required="true"
+                 requiredMessage="Please upload a file"/>
+</h:form>
 ```
 
 
@@ -1354,7 +1356,7 @@ JSF 有转换器将其 UI 组件的数据转换为托管 bean 中使用的对象
 
 例如，我们可以将文本转换为日期对象，并且可以验证输入的格式。
 
-要使用转换器标签，我们必须在 `html` 节点中使用 URI 的以下命名空间。
+此处用 f 前缀引用转换器。示例在 `html` 元素上声明命名空间，使其子元素也能使用 f 前缀。
 
 ```html
 <html
@@ -1650,7 +1652,7 @@ public class URLConverter implements Converter {
 
 JSF 有内置的验证器验证其 UI 组件。验证器标签可以验证可以是自定义对象的字段长度，输入类型。
 
-我们必须在`html`节点中使用 URI 的以下命名空间来包含验证器标签。
+这些校验器也使用 f 前缀。若已在祖先元素上声明相同命名空间，可直接使用。下面演示在 `html` 元素上声明的写法。
 
 ```html
 <html

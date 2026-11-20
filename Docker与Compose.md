@@ -37,7 +37,7 @@
 
 ```powershell
 Set-Location examples/taskboard
-Copy-Item .env.example .env
+if (-not (Test-Path -LiteralPath .env)) { Copy-Item .env.example .env }
 docker compose --env-file .env --profile tools config --quiet
 docker compose --env-file .env up -d --build
 docker compose ps
@@ -67,9 +67,9 @@ docker compose --env-file .env --profile tools up -d redis rabbit mongo
 docker compose --env-file .env --profile tools ps
 ```
 
-这些服务用于各自的独立 Python 练习，尚未被接入 Java 任务 API。它们启动了不代表任务数据已经同时写入三个数据库。
+Redis 提供缓存，RabbitMQ 传递消息，MongoDB 保存文档。三个服务分别供独立的 Python 示例使用。Java 任务 API 在这套 Compose 配置中只把任务写入 MySQL。
 
-MySQL 的 healthcheck 会实际连接练习数据库执行 SELECT 1。depends_on 只按声明的条件等待，不替代应用运行中的断线恢复和超时处理。
+backend 会等到 MySQL 的健康检查成功执行 SELECT 1 再启动。web 只等 backend 容器启动，此时 Java 应用可能还在初始化。遇到 502 时先查看 backend 的日志，再重试。运行中的连接断开仍需由应用处理。
 
 <a id="section-5"></a>
 

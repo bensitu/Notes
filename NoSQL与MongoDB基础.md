@@ -73,7 +73,7 @@ notesDb.tasks.find({ done: true }, { title: 1, version: 1 }).sort({ _id: 1 }).li
 notesDb.tasks.find({ externalId: 'notes-demo-1' }).explain('executionStats');
 ```
 
-对照查询条件与执行计划，再决定复合索引。索引提高部分读取效率，也增加写入与空间成本。TTL 索引的删除由后台机制执行，不能作为精确到秒的业务定时器。
+对照查询条件与执行计划，再决定复合索引。索引提高部分读取效率，也增加写入与空间成本。TTL 索引由后台机制删除过期文档，并非删除索引本身，也不能作为精确到秒的业务定时器。
 
 唯一索引创建前，已有重复数据可能导致创建失败。应先核对重复原因与数据修复方案，不直接删库重建。
 
@@ -100,7 +100,7 @@ result = collection.update_one(
 
 文档数据库仍需要字段约定、版本演进和必要的数据库 JSON Schema 校验。不要把来自客户端的完整字典直接当作 MongoDB 查询条件或更新操作；只允许明确字段和类型。
 
-练习验证：重复运行不产生相同 externalId 的第二条记录；相同旧 version 连续更新只能先成功一次；检查查询计划；断开服务时客户端应在有限时间内失败。
+练习验证：重复运行不产生相同 externalId 的第二条记录，相同旧 version 连续更新只能先成功一次，并检查查询计划。示例的 serverSelectionTimeoutMS=3000 限制服务器选择等待，不是整段脚本或每个网络操作的总期限；需要总体操作期限时，配置 timeoutMS 或 pymongo.timeout() 并测试断网与慢响应。
 
 | 常见误区 | 正确边界 |
 | --- | --- |

@@ -759,7 +759,7 @@ Vue中常用的按键别名：
 ## 1.9 计算属性
 
 * 定义：要用的属性不存在，要通过已有属性计算得来
-* 原理：底层借助了Objcet.defineProperty方法提供的getter和setter
+* 原理：底层借助了Object.defineProperty方法提供的getter和setter
 * get函数什么时候执行？
   * (1).初次读取时会执行一次
   * (2).当依赖的数据发生改变时会被再次调用
@@ -1775,7 +1775,7 @@ key是虚拟DOM对象的标识，当数据发生变化时，Vue会根据【新�
 
 * 旧虚拟DOM中找到了与新虚拟DOM相同的key：
   * ①.若虚拟DOM中内容没变, 直接使用之前的真实DOM！
-  * ②.若虚拟DOM中内容变了, 则生成新的真实DOM，随后替换掉页面中之前的真实DOM。
+  * ②.若 key 和节点类型相同而内容变化，Vue 会尽量复用已有真实 DOM，更新属性、文本或子节点；节点类型不兼容时才替换对应 DOM，并非内容一变就整体重建。
 * 旧虚拟DOM中未找到与新虚拟DOM相同的key
   * 创建新的真实DOM，随后渲染到到页面。
 
@@ -4171,26 +4171,26 @@ Cookie是最早被提出来的本地存储方式，在此之前，服务端是�
 
 **Cookie的特性：**
 
-- Cookie一旦创建成功，名称就无法修改
-- Cookie是无法跨域名的，也就是说a域名和b域名下的cookie是无法共享的，这也是由Cookie的隐私安全性决定的，这样就能够阻止非法获取其他网站的Cookie
+- Cookie 以名称、域和路径等信息标识；重命名需要在原作用域删除旧 Cookie 并设置新名称的 Cookie。
+- 不设置 Domain 时，Cookie 默认只发给设置它的主机；合法的父域 Domain 可让匹配的子域共享 Cookie，但不能任意指定无关域名或公共后缀。
 - Cookie 数量和大小限制由浏览器实现决定，不能固定为每个域名 20 个；单个 Cookie 常见限制约为 4 KiB
-- 有安全问题，如果Cookie被拦截了，那就可获得session的所有信息，即使加密也于事无补，无需知道cookie的意义，只要转发cookie就能达到目的
-- Cookie在请求一个新的页面的时候都会被发送过去
+- 有效的会话标识被盗后可能被重放以冒充用户，但标识本身不包含服务端 Session 的全部数据。HTTPS、Secure、HttpOnly、SameSite 以及服务端会话过期和撤销共同降低风险，不能只靠加密 Cookie 值。
+- 只有符合域、路径、协议、SameSite、凭据模式和浏览器策略等规则的 Cookie 才随请求发送；请求不限于新页面，也可能是图片或 API 请求。
 
 
 **Cookie 在身份认证中的作用**
 
 客户端第一次请求服务器的时候，服务器通过响应头的形式，向客户端发送一个身份认证的 Cookie，客户端会自动 将 Cookie 保存在浏览器中。
 
-随后，当客户端浏览器每次请求服务器的时候，浏览器会自动将身份认证相关的 Cookie，通过请求头的形式发送给 服务器，服务器即可验明客户端的身份。
+后续符合 Cookie 发送条件的请求会携带 Cookie 请求头；服务器还必须验证会话标识及有效期，不能仅凭收到 Cookie 就认定已登录。
 
 
 ![在这里插入图片描述](Resources/vue2/e29b7e0bef784bc5b6b8ed50b0d8a509.png)
 
 
-**Cookie 不具有安全性**
+**Cookie 的安全边界**
 
-由于 Cookie 是存储在浏览器中的，而且浏览器也提供了读写 Cookie 的 API，因此 Cookie 很容易被伪造，不具有安全 性。因此不建议服务器将重要的隐私数据，通过 Cookie 的形式发送给浏览器。
+Cookie 是客户端输入，服务器不能无条件信任。HttpOnly 阻止页面 JavaScript 读取该 Cookie，但不能单独防止 CSRF；Secure 限制安全连接发送，SameSite 限制部分跨站发送。认证通常保存不可预测的会话标识，敏感业务数据留在服务端，并进行认证和授权检查。[Cookie 参考](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies)、[RFC 6265 安全考虑](https://www.rfc-editor.org/rfc/rfc6265.html#section-8)。
 
 > 注意：千万不要使用 Cookie 存储重要且隐私的数据！比如用户的身份信息、密码等。
 
@@ -4225,7 +4225,7 @@ LocalStorage是HTML5新引入的特性，由于有的时候我们存储的信息
 **LocalStorage的优点：**
 
 - 在大小方面，LocalStorage的大小一般为5MB，可以储存更多的信息
-- LocalStorage是持久储存，并不会随着页面的关闭而消失，除非主动清理，不然会永久存在
+- localStorage 通常可跨页面关闭和浏览器会话保存，没有内置过期时间；用户清理、浏览器存储策略或隐私会话结束仍可能使数据消失，不能当作永久备份。[官方说明](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage)。
 - 仅储存在本地，不像Cookie那样每次HTTP请求都会被携带
 
 

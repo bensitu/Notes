@@ -59,7 +59,7 @@
 | [JavaScript](前端基础-js.md) | 变量、函数、对象、控制语句与浏览器 API |
 | [TypeScript](TypeScript基础.md) | 类型、接口、联合类型与泛型 |
 | [Axios、Promise 与 async/await](Axios与Promise,%20Async,%20Await.md) | 请求、错误、取消与异步顺序 |
-| [Vue 2 详解](VUE基础.md) | 绑定、响应式、组件、路由与状态管理 |
+| [Vue 2 详解](VUE基础.md) | 维护 Vue 2 项目时查阅绑定、响应式、组件和路由；新项目可从下方的 Vue 3 入门 |
 | [Vue 2 项目实践](前端基础-vue2.md) | 组件、请求、动态路由、Vuex 与管理界面 |
 | [Vue 3 基础与实践](前端基础-vue3.md) | 响应式、组件通信、请求与工程类型 |
 | [Vue 3 工程化](Vue3工程化开发.md) | Vite、路由、Pinia、配置、构建与排错 |
@@ -76,7 +76,7 @@
 
 | 文档 | 内容 |
 | --- | --- |
-| [JSF 基础](JSF%20基础.md) | 组件树、生命周期、Bean 与作用域 |
+| [JSF 基础](JSF%20基础.md) | 通过使用 javax 包的 JSF 2 项目学习组件树、生命周期、Bean 与作用域 |
 | [JSF 标签](JSF%20标签.md) | 输入输出、转换、校验、表格与事件 |
 | [IDEA 创建与部署 JSF](IDEA创建JSF项目.md) | 依赖、容器、部署配置和操作对照 |
 | [Boot、Faces 与 MyBatis](Springboot+JSF+Mybatis.md) | JoinFaces、页面 Bean、数据库与安全边界 |
@@ -105,6 +105,7 @@
 | --- | --- |
 | [Git 与团队协作](Git与团队协作.md) | 工作区、暂存、提交、冲突、审阅与撤销 |
 | [Linux 与网络排错](Linux与网络排错.md) | 进程、端口、权限、DNS、日志与请求链路 |
+| [可观测性入门](可观测性入门.md) | 从真实 HTTP 请求入手，读懂日志、指标、追踪与 p95 延迟 |
 | [HTTP 与 Web 安全](HTTP与Web安全基础.md) | 状态码、Cookie、CORS、CSRF、XSS 与越权 |
 | [命名原则与规约](常用命名原则和规约.md) | 类、方法、变量与团队约定 |
 | [后端自动化测试](后端自动化测试.md) | 单元、Web、数据库与失败路径验证 |
@@ -127,7 +128,7 @@
 | 范围 | 需要核对 |
 | --- | --- |
 | Java / Spring | JDK、Boot、Framework、starter、构建插件和容器的配套要求 |
-| Servlet / Faces | javax 与 jakarta 的包名、规范版本及容器支持 |
+| Servlet / Faces | 维护 javax 项目时使用配套容器；使用 jakarta 的示例见「Boot、Faces 与 MyBatis」 |
 | Vue | Vue、Router、状态库、UI 库、TypeScript 和构建工具的组合 |
 | Python | 解释器、依赖锁、驱动和外部服务 |
 | 数据库 / 中间件 | 服务端版本、客户端、部署形态、持久化和备份恢复 |

@@ -21,7 +21,7 @@
 - [二、用tomcat部署JSF项目](#section-7)
 - [1、新建项目或者模块，选择普通java项目](#section-8)
 - [2、输入名字，finish](#section-9)
-- [3、右键新建的1项目，选择添加框架支持](#section-10)
+- [3、右键新建的项目，选择添加框架支持](#section-10)
 - [4、选择JSF，点击Use library，选择下面两个jar包](#section-11)
 - [5、打开项目结构，点击构件，点右下角fix，选第一个](#section-12)
 - [6、编辑运行环境，添加tomcat服务器，将项目工件添加进去，设置好路径](#section-13)
@@ -333,7 +333,7 @@ https://javaee.github.io/glassfish/
 
 <a id="section-10"></a>
 
-## 3、右键新建的1项目，选择添加框架支持
+## 3、右键新建的项目，选择添加框架支持 :id=h-86ea7d65eaad
 
 ![](Resources/JSF-IDEA18.png)
 
@@ -398,6 +398,6 @@ https://javaee.github.io/glassfish/
 
 # 附加：在tomcat上部署从maven骨架创建的jsf项目
 
-点击项目结构，点击构件，在对应模块的WEB-INF目录下手动创建一个lib，在其中添加上方提到的两个jar包即可
+Maven WAR 项目应在 POM 中加入与容器匹配的 Faces 实现依赖，由 Maven 打包到 WEB-INF/lib；不要再手动复制另一版本的相同 JAR。只有不使用 Maven 管理依赖的旧工件配置，才需要手工管理库。
 
 ![](Resources/JSF-IDEA26.png)

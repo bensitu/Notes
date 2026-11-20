@@ -273,13 +273,13 @@ public class MyBatisConfig {
 
 #### 步骤7:创建jdbc.properties
 
-在resources下提供jdbc.properties,设置数据库连接四要素
+在 resources 下创建 jdbc.properties。本例的驱动类名对应 POM 中的 Connector/J 5.1。使用新版驱动时，请核对对应类名与 Maven 坐标，见 [JDBC 基础](JDBC基础.md)。给练习库 ssm_db 创建只具有所需权限的账户，用它的用户名和密码替换下方占位值。真实凭证应保存在仓库外。
 
 ```properties
 jdbc.driver=com.mysql.jdbc.Driver
 jdbc.url=jdbc:mysql://localhost:3306/ssm_db
-jdbc.username=root
-jdbc.password=root
+jdbc.username=YOUR_SSM_USER
+jdbc.password=YOUR_SSM_PASSWORD
 ```
 
 #### 步骤8:创建SpringMVC配置类

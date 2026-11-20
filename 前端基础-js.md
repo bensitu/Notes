@@ -478,8 +478,8 @@ document.getElementById("p1").onclick = (function(){
 
 * 如果没有参数，() 还是要保留
 * 如果只有一个参数，() 可以省略
-* 如果函数体内只有一行代码，{} 可以省略
-* 如果这一行代码就是结果，return 可以省略
+* 函数体是单个表达式时可省略 {}，并隐式返回表达式的值；不是任意一行语句都能这样写。
+* 使用 {} 块体时要显式 return 才能返回结果；隐式返回对象字面量时，用圆括号包住对象，例如 x => ({ value: x })。
 
 例
 
@@ -595,7 +595,7 @@ a();
 1. 看这里
 
 
-* 以函数为分界线划定作用域，所有函数之外是全局作用域
+* 函数会建立作用域，let/const 还具有块级作用域，ES 模块也有自己的作用域；这里先用普通脚本中的函数嵌套说明查找规则。
 * 查找变量时，由内向外查找
   * 在内层作用域找到变量，就会停止查找，不会再找外层
   * 所有作用域都找不到变量，报错
@@ -1029,7 +1029,7 @@ study("js");  // See note 1 below.
 1. 输出 在学习 js
 
 
-这是因为此时函数执行，全局对象 window 被当作了 this，window 对象的 name 属性是空串
+以上输出假定代码运行在浏览器的非严格普通脚本中，并且 window.name 为空；此时直接调用 study() 的 this 是 window。严格模式或 ES 模块中的独立函数调用，this 是 undefined，访问 this.name 会抛出 TypeError。this 取决于调用方式，不能仅凭函数定义位置判断。[官方说明](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this)。
 
 
 同样的函数，如果作为对象的方法
@@ -1084,7 +1084,7 @@ let stu = {
 stu.play()
 ```
 
-* this.name 所在的函数是【落单】的函数，因此 this 代表 window
+* forEach 未传入 thisArg，这个普通回调不会继承 stu.play() 的 this。以下输出仍假定非严格浏览器脚本且 window.name 为空；严格模式或 ES 模块下回调的 this 为 undefined，读取 this.name 会报错。
 
 输出结果为
 
@@ -1231,7 +1231,7 @@ const student = {
 那么他们的区别在哪儿呢？我总结了这么几点
 
 1. 本质不同
-   * json 对象本质上是个字符串，它的职责是作为客户端和服务器之间传递数据的一种格式，它的属性只是样子货
+   * JSON 是文本数据格式；包含对象结构的 JSON 文本并不是可直接访问属性的 JavaScript 对象。JSON.parse 将文本解析成 JavaScript 值，JSON.stringify 执行序列化；JSON 顶层也可以是数组或其他合法 JSON 值。
    * js 对象是切切实实的对象，可以有属性方法
 2. 语法细节不同
    * json 中只能有 null、true|false、数字、字符串（只有双引号）、对象、数组
@@ -1763,18 +1763,17 @@ function test(stu) {
 
 #### 1) 安装 nvm
 
-nvm 即 (node version manager)，好处是方便切换 node.js 版本
+nvm 用于切换 Node.js 版本；本节使用 Windows 的 nvm-windows，其安装和命令行为与 macOS/Linux 的 nvm-sh 不同。先按[官方说明](https://github.com/nvm-windows/nvm)安装对应平台工具。
 
 安装注意事项
 
 1. 要卸载掉现有的 nodejs
 2. 提示选择 nvm 和 nodejs 目录时，一定要避免目录中出现空格
 3. 选用【以管理员身份运行】cmd 程序来执行 nvm 命令
-4. 首次运行前设置好国内镜像地址
+4. 优先使用官方 HTTPS 下载源；只有网络或组织策略需要时才配置可信镜像，不使用旧淘宝 HTTP 地址。下方命令设置 Node 官方下载源。
 
 ```
-nvm node_mirror http://npm.taobao.org/mirrors/node/
-nvm npm_mirror https://npm.taobao.org/mirrors/npm/
+nvm node_mirror https://nodejs.org/dist/
 ```
 
 首先查看有哪些可用版本
@@ -1783,7 +1782,7 @@ nvm npm_mirror https://npm.taobao.org/mirrors/npm/
 nvm list available
 ```
 
-输出
+下面是 2022 年的历史输出，仅说明列表格式；其中 CURRENT、LTS 标签不代表当前支持状态。Node 14/16 等已结束维护，不用于新项目，实际版本以本机查询和 [Node 官方发布状态](https://nodejs.org/en/about/previous-releases)为准。
 
 ```
 
@@ -1811,25 +1810,24 @@ nvm list available
 |    17.2.0    |   14.17.5    |   0.10.48    |    0.9.10    |
 ```
 
-建议安装 LTS（长期支持版）
+安装受支持的 LTS。以下 lts 别名会随时间变化；团队项目应把选定的完整版本号记录在项目配置中。
 
 ```
-nvm install 16.16.0
-nvm install 14.20.0
+nvm install lts
 ```
 
 执行 `nvm list` 会列出已安装版本
 
-切换到 16.16.0
+切换到已安装的 LTS；也可使用 nvm list 中的具体完整版本号。
 
 ```
-nvm use 16.16.0
+nvm use lts
 ```
 
-切换到 14.20.0
+验证当前实际运行的 Node.js 版本
 
 ```
-nvm use 14.20.0
+node --version
 ```
 
 安装后 nvm 自己的环境变量会自动添加，但可能需要手工添加 nodejs 的 PATH 环境变量
@@ -1837,7 +1835,7 @@ nvm use 14.20.0
 
 #### 2) 检查 npm
 
-npm 是 js 的包管理器，就类似于 java 界的 maven，要确保它使用的是国内镜像
+npm 是 JavaScript 的包管理器。默认公共源是 `https://registry.npmjs.org/`；组织可能配置自己的私有源，无需强制更换为地区镜像。参见 [npm 官方 Registry 说明](https://docs.npmjs.com/cli/v11/using-npm/registry/)。
 
 检查镜像
 
@@ -1845,10 +1843,10 @@ npm 是 js 的包管理器，就类似于 java 界的 maven，要确保它使用
 npm get registry
 ```
 
-如果返回的不是 `https://registry.npm.taobao.org/`，需要做如下设置
+仅当你确定要恢复官方公共源时执行下面命令；已有组织私有源配置时，先遵循项目约定。
 
 ```
-npm config set registry https://registry.npm.taobao.org/
+npm config set registry https://registry.npmjs.org/
 ```
 
 
@@ -2149,7 +2147,8 @@ await 写法
     async function findStudents() {
         try {
             // See note 1 below.
-            const resp = await fetch('students.json')
+            const resp = await fetch('students.json');
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
 
             // See note 2 below.
             const array = await resp.json();
@@ -2188,14 +2187,17 @@ await 写法
 
 
 * fetch('students.json') 内部会发送请求，但响应结果不能立刻返回，因此 await 就是等待响应结果返回
-* 其中 resp.json() 也不是立刻能返回结果，它返回的也是 Promise 对象，也要配合 await 取结果
+* resp.json() 也返回 Promise，需要 await 等待响应体读取和 JSON 解析；解析失败会拒绝。Fetch 收到 404、500 等 HTTP 响应时不会自动拒绝，因此两种写法都先检查 resp.ok，再抛出错误交给 catch 处理。[官方说明](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)。
 
 异步方式
 
 ```html
 <script>
     fetch('students.json')
-        .then( resp => resp.json() )
+        .then(resp => {
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            return resp.json();
+        })
         .then( array => {
             // See note 1 below.
             const tp = document.getElementById("tp");
