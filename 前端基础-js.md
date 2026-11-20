@@ -1763,7 +1763,7 @@ function test(stu) {
 
 #### 1) 安装 nvm
 
-nvm 用于切换 Node.js 版本；本节使用 Windows 的 nvm-windows，其安装和命令行为与 macOS/Linux 的 nvm-sh 不同。先按[官方说明](https://github.com/nvm-windows/nvm)安装对应平台工具。
+nvm 用于切换 Node.js 版本；Windows 的 nvm-windows 与 macOS/Linux 的 nvm-sh 是不同工具。以下安装注意事项及 node_mirror 命令沿用 nvm-windows 1.x，供已有环境维护；2.x 的安装权限和配置命令不同，新安装应按[当前官方说明](https://github.com/nvm-windows/nvm)操作，不能照搬下方旧版管理员步骤。
 
 安装注意事项
 
