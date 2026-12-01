@@ -10,6 +10,12 @@ app/pages 提供页面，server/api 提供公共只读 JSON；useFetch 把初始
 
 ## 间接依赖安全更新
 
+### 2026-12-02
+
+锁文件中的 node-forge 已升至 1.4.4，cross-spawn 已升至 7.1.2。glob 的版本覆盖更新为 14.0.7，minimatch 同步升至 11.0.10，满足 glob 声明的依赖范围。
+
+### 2026-11-04
+
 2026-11-04 针对 minimatch 与 glob 的资源耗尽漏洞，在 package.json 的 overrides 中分别固定 11.0.4 与 14.0.3，并更新锁文件。overrides 是 npm 为间接依赖指定版本的设置；这些包由 Nitro 的文件追踪和归档工具带入，上游当前版本范围尚未包含已修复的大版本。
 
 Node 24 下已重新通过 npm ci、npm run typecheck、npm run build，以及 SSR 验证项目的六项生产浏览器测试；其中三项直接验证本 Nuxt 示例的初始 HTML、水合、导航、独立浏览器状态和 404。另在临时目录验证了 glob 同步 / 异步扫描和 readdir-glob 匹配接口，覆盖中文与特殊字符路径。

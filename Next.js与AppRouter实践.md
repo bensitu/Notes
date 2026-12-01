@@ -1,6 +1,6 @@
 # Next.js 与 App Router 实践
 
-学习目标：理解路由、服务端组件、客户端边界、数据和部署之间的关系。先阅读 React 与 SSR 文档。示例固定 Next 16.4.4、React 19.3.1、Node 24、TypeScript 5.9.3。
+学习目标：理解路由、服务端组件、客户端边界、数据和部署之间的关系。先阅读 React 与 SSR 文档。示例固定 Next 16.4.6、React 19.3.1、Node 24、TypeScript 5.9.3。
 
 [文档目录](README.md) · [SSR 示例说明](examples/ssr/README.md)
 

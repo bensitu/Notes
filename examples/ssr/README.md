@@ -6,7 +6,7 @@
 
 | 项目 | 版本 | 端口 |
 | --- | --- | --- |
-| ../next-ssr | Next 16.4.4、React 19.3.1、TypeScript 5.9.3、Node 24 | 3001 |
+| ../next-ssr | Next 16.4.6、React 19.3.1、TypeScript 5.9.3、Node 24 | 3001 |
 | ../nuxt-ssr | Nuxt 4.6.4、Vue 3.5.44、TypeScript 5.9.3、Node 24 | 3002 |
 | 本目录 | Playwright 1.64.1，生产模式验证 | 启动以上两个服务 |
 
