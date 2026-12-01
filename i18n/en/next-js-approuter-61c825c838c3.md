@@ -1,6 +1,6 @@
 # Next.js and App Router in practice :id=h-8921a275558d
 
-Learning objectives: understand the relationships among routing, server components, client boundaries, data, and deployment. Read the React and SSR documentation first. The example pins Next 16.4.4, React 19.3.1, Node 24, and TypeScript 5.9.3.
+Learning objectives: understand the relationships among routing, server components, client boundaries, data, and deployment. Read the React and SSR documentation first. The example pins Next 16.4.6, React 19.3.1, Node 24, and TypeScript 5.9.3.
 
 [Document index](README.md) · [SSR example guide](examples/ssr/README.md)
 
