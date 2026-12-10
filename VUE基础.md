@@ -3748,15 +3748,12 @@ let obj = {
    3. 第三种方式（限制类型、限制必要性、指定默认值）：
 
       ```js
-const componentOptions = {
-      props:{
-          name:{
-              type:String, // See note 1 below.
-              required:true, // See note 2 below.
-              default:'老王' // See note 3 below.
-          }
-      }
-};
+      const componentOptions = {
+        props: {
+          name: { type: String, required: true },
+          greeting: { type: String, default: 'Hello' }
+        }
+      };
       ```
 
 示例说明：
@@ -4666,14 +4663,17 @@ this.$off('atguigu') // See note 1 below.
    1. 接收数据：A组件想接收数据，则在A组件中给$bus绑定自定义事件，事件的<span style="color:red">回调留在A组件自身。</span>
 
       ```js
-const componentOptions = {
-      methods:{
-        demo(data){ console.log(data); }
-      },
-mounted() {
-        this.$bus.$on('xxxx',this.demo)
-      }
-};
+      const componentOptions = {
+        methods: {
+          demo(data) { console.log(data); }
+        },
+        mounted() {
+          this.$bus.$on('xxxx', this.demo);
+        },
+        beforeDestroy() {
+          this.$bus.$off('xxxx', this.demo);
+        }
+      };
       ```
 
    2. 提供数据：```this.$bus.$emit('xxxx',数据)```
@@ -4787,14 +4787,17 @@ Student.vue
    3. 接收数据：A组件想接收数据，则在A组件中订阅消息，订阅的<span style="color:red">回调留在A组件自身。</span>
 
       ```js
-const componentOptions = {
-      methods:{
-        demo(data){/* Add other options here. */}
-      },
-mounted() {
-        this.pid = pubsub.subscribe('xxx',this.demo) // See note 1 below.
-      }
-};
+      const componentOptions = {
+        methods: {
+          demo(topic, data) { console.log(topic, data); }
+        },
+        mounted() {
+          this.pid = pubsub.subscribe('xxx', this.demo);
+        },
+        beforeDestroy() {
+          pubsub.unsubscribe(this.pid);
+        }
+      };
       ```
 
 示例说明：
@@ -4804,7 +4807,7 @@ mounted() {
 
    4. 提供数据：```pubsub.publish('xxx',数据)```
 
-   5. 最好在beforeDestroy钩子中，用```PubSub.unsubscribe(pid)```去<span style="color:red">取消订阅。</span>
+   5. 最好在beforeDestroy钩子中，用```pubsub.unsubscribe(this.pid)```去<span style="color:red">取消订阅。</span>
 
 
 > 示例代码
@@ -5623,95 +5626,25 @@ Count.vue
 <a id="section-40"></a>
 
 ### 3.6 四个map方法的使用
-导入
+
+把 store 中的状态和 getter 映射到组件的 computed，把提交 mutation 和分发 action 的方法映射到 methods。
 
 ```js
-import {mapState, mapGetters, mapActions, mapMutations} from 'vuex'
+import { mapState, mapGetters, mapMutations, mapActions } from 'vuex';
+
+export default {
+  computed: {
+    ...mapState(['sum', 'school', 'subject']),
+    ...mapGetters({ bigSum: 'bigSum' })
+  },
+  methods: {
+    ...mapMutations({ increment: 'JIA', decrement: 'JIAN' }),
+    ...mapActions(['jiaOdd', 'jiaWait'])
+  }
+};
 ```
 
-1. <strong>mapState方法：</strong>用于帮助我们映射```state```中的数据为计算属性
-
-   ```js
-const componentOptions = {
-   computed: {
-       // See note 1 below.
-        ...mapState({sum:'sum',school:'school',subject:'subject'}),
-
-       // See note 2 below.
-       ...mapState(['sum','school','subject']),
-   },
-};
-   ```
-
-示例说明：
-
-1. 借助mapState生成计算属性：sum、school、subject（对象写法）
-2. 借助mapState生成计算属性：sum、school、subject（数组写法）
-
-
-2. <strong>mapGetters方法：</strong>用于帮助我们映射```getters```中的数据为计算属性
-
-   ```js
-const componentOptions = {
-   computed: {
-       // See note 1 below.
-       ...mapGetters({bigSum:'bigSum'}),
-
-       // See note 2 below.
-       ...mapGetters(['bigSum'])
-   },
-};
-   ```
-
-示例说明：
-
-1. 借助mapGetters生成计算属性：bigSum（对象写法）
-2. 借助mapGetters生成计算属性：bigSum（数组写法）
-
-
-3. <strong>mapActions方法：</strong>用于帮助我们生成与```actions```对话的方法，即：包含```$store.dispatch(xxx)```的函数
-
-   ```js
-const componentOptions = {
-   methods:{
-       // See note 1 below.
-       ...mapActions({incrementOdd:'jiaOdd',incrementWait:'jiaWait'}),
-
-       // See note 2 below.
-       ...mapActions(['jiaOdd','jiaWait'])
-   }
-};
-   ```
-
-示例说明：
-
-1. 靠mapActions生成：incrementOdd、incrementWait（对象形式）
-2. 靠mapActions生成：incrementOdd、incrementWait（数组形式）
-
-
-4. <strong>mapMutations方法：</strong>用于帮助我们生成与```mutations```对话的方法，即：包含```$store.commit(xxx)```的函数
-
-   ```js
-const componentOptions = {
-   methods:{
-       // See note 1 below.
-       ...mapMutations({increment:'JIA',decrement:'JIAN'}),
-
-       // See note 2 below.
-       ...mapMutations(['JIA','JIAN']),
-   }
-};
-   ```
-
-示例说明：
-
-1. 靠mapActions生成：increment、decrement（对象形式）
-2. 靠mapMutations生成：JIA、JIAN（对象形式）
-
-
-> 备注：mapActions与mapMutations使用时，若需要传递参数需要：在模板中绑定事件时传递好参数，否则传的参数是事件对象(event)。
-
-具体案例：
+数组写法保留 store 中的名称。对象写法可为组件指定别名，例如这里的 increment 会提交 JIA。按钮需要传入数值时，可写成 @click="increment(1)"。
 
 ```html
 <template>
@@ -6320,132 +6253,45 @@ person.vue
 
 ### 4.5 命名路由
 
-1. 作用：可以简化路由的跳转。
+给子路由命名后，链接可以用名称找到它。下面的记录放在路由表中，Demo、Test 和 Hello 是已导入的组件。
 
-2. 如何使用
+```js
+const route = {
+  path: '/demo', component: Demo,
+  children: [{
+    path: 'test', component: Test,
+    children: [{ name: 'hello', path: 'welcome', component: Hello }]
+  }]
+};
+```
 
-   1. 给路由命名：
+两种写法都打开 /demo/test/welcome。按名称导航时也可以带 query，例如 `{ name: 'hello', query: { tab: 'info' } }`。
 
-      ```js
-const route =       {
-          path:'/demo',
-          component:Demo,
-          children:[
-              {
-                  path:'test',
-                  component:Test,
-                  children:[
-                      {
-                            name:'hello', // See note 1 below.
-                          path:'welcome',
-                          component:Hello,
-                      }
-                  ]
-              }
-          ]
-      };
-      ```
-
-示例说明：
-
-1. 给路由命名
-
-
-   2. 简化跳转：
-
-      ```html
-      <!-- See note 1 below. -->
-      <router-link to="/demo/test/welcome">跳转</router-link>
-
-      <!-- See note 2 below. -->
-      <router-link :to="{name:'hello'}">跳转</router-link>
-
-      <!-- See note 3 below. -->
-      <router-link
-          :to="{
-              name:'hello',
-              query:{
-                 id:666,
-                  title:'你好'
-              }
-          }"
-      >跳转</router-link>
-      ```
-
-示例说明：
-
-1. 简化前，需要写完整的路径
-2. 简化后，直接通过名字跳转
-3. 简化写法配合传递参数
-
+```html
+<router-link to="/demo/test/welcome">Hello</router-link>
+<router-link :to="{ name: 'hello' }">Hello</router-link>
+```
 
 <a id="section-48"></a>
 
 ### 4.6 路由的params参数
 
-1. 配置路由，声明接收params参数
+在路径中用冒号声明动态段。这个路由记录使用已导入的 Detail 组件。
 
-   ```js
-const route =    {
-       path:'/home',
-       component:Home,
-       children:[
-           {
-               path:'news',
-               component:News
-           },
-           {
-               path:'message',
-            component:Message,
-               children:[
-                   {
-                       name:'xiangqing',
-                       path:'detail/:id/:title', // See note 1 below.
-                       component:Detail
-                   }
-               ]
-           }
-       ]
-   };
-   ```
+```js
+const route = {
+  name: 'xiangqing',
+  path: '/home/message/detail/:id/:title',
+  component: Detail
+};
+```
 
-示例说明：
+固定地址用 to，动态对象用 :to，并给出路由名和两个参数。目标组件从 `this.$route.params.id` 和 `this.$route.params.title` 读取 URL 中的字符串。
 
-1. 使用占位符声明接收params参数
-
-
-2. 传递参数
-
-   ```html
-   <!-- See note 1 below. -->
-   <router-link :to="/home/message/detail/666/你好">跳转</router-link>
-
-   <!-- See note 2 below. -->
-   <router-link
-       :to="{
-           name:'xiangqing',
-           params:{
-              id:666,
-               title:'你好'
-           }
-       }"
-   >跳转</router-link>
-   ```
-
-示例说明：
-
-1. 跳转并携带params参数，to的字符串写法
-2. 跳转并携带params参数，to的对象写法
-
-
-   > 特别注意：路由携带params参数时，若使用to的对象写法，则不能使用path配置项，必须使用name配置！
-
-3. 接收参数：
-
-   ```js
-   $route.params.id
-   $route.params.title
-   ```
+```html
+<router-link to="/home/message/detail/666/hello">Detail</router-link>
+<router-link :to="{ name: 'xiangqing', params: { id: 666, title: 'hello' } }">Detail</router-link>
+```
 
 <a id="section-49"></a>
 
