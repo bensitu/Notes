@@ -30,7 +30,7 @@
 | [Gradle 基础](Gradle基础.md) | Kotlin DSL、Wrapper、Java 工具链、JUnit 测试与依赖诊断 |
 | [Java Web 基础](Java%20Web基础.md) | Servlet、请求、响应与作用域 |
 | [MVC 与分层](MVC结构.md) | 职责、调用方向、实体与 DTO |
-| [RESTful API 与 Swagger 实践](RESTfulAPI与Swagger实践.md) | 资源与 HTTP 方法、OpenAPI 契约、Swagger UI 调用与冲突验证 |
+| [RESTful API 与 Swagger 实践](RESTfulAPI与Swagger实践.md) | 用 HTTP 报文追踪任务创建，在 Swagger UI 复现冲突并维护 OpenAPI 的 409 响应 |
 | [Spring MVC：请求与响应](SpringMVC_1.md) | 路由、参数绑定、JSON 与 REST |
 | [Spring MVC：整合与异常](SpringMVC_2.md) | 结果封装、异常处理与拦截器 |
 | [SSM 整合](SSM.md) | IoC、AOP、事务和完整整合示例 |
