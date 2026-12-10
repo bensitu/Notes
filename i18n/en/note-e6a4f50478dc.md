@@ -4,7 +4,7 @@ Learning objectives: deliver a tested version to users and restore service when 
 
 **Scope:** Begin with single-machine Compose practice and preserve the same verification principles on other platforms. This article contains no real domain, certificate, or production-server credentials.
 
-[Document index](README.md) · [Taskboard example and setup guide](examples/taskboard/README.md)
+[Document index](README.md) · [Taskboard example and setup guide](examples/taskboard/README.md) · [AWS CLI and Amazon S3](AWS基础与CLI实践.md)
 
 **Contents**
 

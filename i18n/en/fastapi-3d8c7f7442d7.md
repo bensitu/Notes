@@ -4,7 +4,7 @@ Learning objectives: provide verifiable HTTP APIs with Python, and understand sy
 
 **Scope:** The taskboard example uses Python 3.15, FastAPI, Pydantic, and SQLAlchemy 2; see uv.lock for versions. This is an independent learning implementation, defaulting to local port 8081 and a SQLite database, without sharing data with the Java backend.
 
-[Document index](README.md) · [Taskboard example and setup guide](examples/taskboard/README.md)
+[Document index](README.md) · [Taskboard example and setup guide](examples/taskboard/README.md) · [RESTful APIs with Swagger UI](RESTfulAPI与Swagger实践.md)
 
 **Contents**
 

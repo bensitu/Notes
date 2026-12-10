@@ -4,7 +4,7 @@
 
 **適用範囲：**&#x4E00;貫したサンプルはPython 3.15、FastAPI、Pydantic、SQLAlchemy 2を使用し、バージョンはuv.lockに記載されています。学習用の独立した実装で、既定ではローカルの8081とSQLiteデータベースを使用し、Javaバックエンドとはデータを共有しません。
 
-[ドキュメント一覧](README.md) · [タスク管理サンプルの起動手順](examples/taskboard/README.md)
+[ドキュメント一覧](README.md) · [タスク管理サンプルの起動手順](examples/taskboard/README.md) · [RESTful API と Swagger UI の使い方](RESTfulAPI与Swagger实践.md)
 
 **目次**
 

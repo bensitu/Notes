@@ -106,6 +106,68 @@
       "structure_hash": "348ed2f8b33d65a2df8efffe7158dca4347acd15685faa52fabe1250bed0dff1"
     },
     {
+      "source": "AWS基础与CLI实践.md",
+      "slug": "aws-cli-6a3b16c06a9c",
+      "language": "en",
+      "source_hash": "c85cfa9e7fe3f8c96d5c693db9aee5fd419d977127f504f6a238e282754eb068",
+      "source_revision": "351f618eb2eb9fa930587fbb8387ccdee6c42af5",
+      "human_reviewed": false,
+      "translation_method": "editorial-file-import",
+      "heading_ids": [
+        "h-169258688df6",
+        "h-5290372fdbc6",
+        "h-f355330bd92a",
+        "h-86311c155155",
+        "h-559f179e5b22"
+      ],
+      "anchors": {
+        "aws-入门配置-cli-并读取-s3-对象信息": "h-169258688df6",
+        "aws-入门：配置-cli-并读取-s3-对象信息": "h-169258688df6",
+        "h-169258688df6": "h-169258688df6",
+        "先分清账号区域和资源": "h-5290372fdbc6",
+        "先分清账号、区域和资源": "h-5290372fdbc6",
+        "h-5290372fdbc6": "h-5290372fdbc6",
+        "建立-cli-配置并验证身份": "h-f355330bd92a",
+        "h-f355330bd92a": "h-f355330bd92a",
+        "列出练习前缀并核对一个对象": "h-86311c155155",
+        "h-86311c155155": "h-86311c155155",
+        "根据结果排查": "h-559f179e5b22",
+        "h-559f179e5b22": "h-559f179e5b22"
+      },
+      "structure_hash": "2eda975a163e63540ce26610c3f6e92e94fa99d6e64d07a6ef6b2b739b7fc73b"
+    },
+    {
+      "source": "AWS基础与CLI实践.md",
+      "slug": "aws-cli-6a3b16c06a9c",
+      "language": "ja",
+      "source_hash": "c85cfa9e7fe3f8c96d5c693db9aee5fd419d977127f504f6a238e282754eb068",
+      "source_revision": "351f618eb2eb9fa930587fbb8387ccdee6c42af5",
+      "human_reviewed": false,
+      "translation_method": "editorial-file-import",
+      "heading_ids": [
+        "h-169258688df6",
+        "h-5290372fdbc6",
+        "h-f355330bd92a",
+        "h-86311c155155",
+        "h-559f179e5b22"
+      ],
+      "anchors": {
+        "aws-入门配置-cli-并读取-s3-对象信息": "h-169258688df6",
+        "aws-入门：配置-cli-并读取-s3-对象信息": "h-169258688df6",
+        "h-169258688df6": "h-169258688df6",
+        "先分清账号区域和资源": "h-5290372fdbc6",
+        "先分清账号、区域和资源": "h-5290372fdbc6",
+        "h-5290372fdbc6": "h-5290372fdbc6",
+        "建立-cli-配置并验证身份": "h-f355330bd92a",
+        "h-f355330bd92a": "h-f355330bd92a",
+        "列出练习前缀并核对一个对象": "h-86311c155155",
+        "h-86311c155155": "h-86311c155155",
+        "根据结果排查": "h-559f179e5b22",
+        "h-559f179e5b22": "h-559f179e5b22"
+      },
+      "structure_hash": "2eda975a163e63540ce26610c3f6e92e94fa99d6e64d07a6ef6b2b739b7fc73b"
+    },
+    {
       "source": "Axios与Promise, Async, Await.md",
       "slug": "axios-promise-async-await-20ee358c7f06",
       "language": "en",
@@ -333,8 +395,8 @@
       "source": "FastAPI接口开发.md",
       "slug": "fastapi-3d8c7f7442d7",
       "language": "en",
-      "source_hash": "639a40ed2b43bdc727a2bfae99491652c2e426979ec116794bd6771ab4373eb2",
-      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
+      "source_hash": "a0452c9eca7b54790c1843a32e8957c391277dc2f71cb30d97ae389b9a44d684",
+      "source_revision": "48675d294c2a1393c5fd9c57a72e1f7ce84a9e07",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -374,14 +436,14 @@
         "官方参考": "h-847dd1226518",
         "h-847dd1226518": "h-847dd1226518"
       },
-      "structure_hash": "4c01f24bfc4ea03a7f00df9416c03dd37a08bbc44d37be25895afab8db5e27c0"
+      "structure_hash": "e589091a6d1c3bf141381f54f7cc2187c214e2b65068ac9a167e573899feb73c"
     },
     {
       "source": "FastAPI接口开发.md",
       "slug": "fastapi-3d8c7f7442d7",
       "language": "ja",
-      "source_hash": "639a40ed2b43bdc727a2bfae99491652c2e426979ec116794bd6771ab4373eb2",
-      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
+      "source_hash": "a0452c9eca7b54790c1843a32e8957c391277dc2f71cb30d97ae389b9a44d684",
+      "source_revision": "48675d294c2a1393c5fd9c57a72e1f7ce84a9e07",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -421,7 +483,7 @@
         "官方参考": "h-847dd1226518",
         "h-847dd1226518": "h-847dd1226518"
       },
-      "structure_hash": "4c01f24bfc4ea03a7f00df9416c03dd37a08bbc44d37be25895afab8db5e27c0"
+      "structure_hash": "e589091a6d1c3bf141381f54f7cc2187c214e2b65068ac9a167e573899feb73c"
     },
     {
       "source": "GitHubActions持续集成.md",
@@ -5234,6 +5296,58 @@
         "h-6d31227eb482": "h-6d31227eb482"
       },
       "structure_hash": "ace641ae1c18f582953119789551f74cc1eb8f0ed4697201cf8c734b57985737"
+    },
+    {
+      "source": "RESTfulAPI与Swagger实践.md",
+      "slug": "restfulapi-swagger-37a22b721332",
+      "language": "en",
+      "source_hash": "41f5d6fe734b66839d64d71f61be4008064915f0b4cbed56d8c2b64242a9dd0e",
+      "source_revision": "48675d294c2a1393c5fd9c57a72e1f7ce84a9e07",
+      "human_reviewed": false,
+      "translation_method": "editorial-file-import",
+      "heading_ids": [
+        "h-77dcece1af33",
+        "h-4231c0fb3b45",
+        "h-a1adf9ff9370",
+        "h-9edece4aa897"
+      ],
+      "anchors": {
+        "restful-api-与-swagger-实践": "h-77dcece1af33",
+        "h-77dcece1af33": "h-77dcece1af33",
+        "从资源选择路径和方法": "h-4231c0fb3b45",
+        "h-4231c0fb3b45": "h-4231c0fb3b45",
+        "在-swagger-ui-里走一遍任务流程": "h-a1adf9ff9370",
+        "h-a1adf9ff9370": "h-a1adf9ff9370",
+        "读懂-openapi-契约": "h-9edece4aa897",
+        "h-9edece4aa897": "h-9edece4aa897"
+      },
+      "structure_hash": "09ea0d3a380d738e47346a5ae58db87864f3a59cc433e397e435d8ef1b809c84"
+    },
+    {
+      "source": "RESTfulAPI与Swagger实践.md",
+      "slug": "restfulapi-swagger-37a22b721332",
+      "language": "ja",
+      "source_hash": "41f5d6fe734b66839d64d71f61be4008064915f0b4cbed56d8c2b64242a9dd0e",
+      "source_revision": "48675d294c2a1393c5fd9c57a72e1f7ce84a9e07",
+      "human_reviewed": false,
+      "translation_method": "editorial-file-import",
+      "heading_ids": [
+        "h-77dcece1af33",
+        "h-4231c0fb3b45",
+        "h-a1adf9ff9370",
+        "h-9edece4aa897"
+      ],
+      "anchors": {
+        "restful-api-与-swagger-实践": "h-77dcece1af33",
+        "h-77dcece1af33": "h-77dcece1af33",
+        "从资源选择路径和方法": "h-4231c0fb3b45",
+        "h-4231c0fb3b45": "h-4231c0fb3b45",
+        "在-swagger-ui-里走一遍任务流程": "h-a1adf9ff9370",
+        "h-a1adf9ff9370": "h-a1adf9ff9370",
+        "读懂-openapi-契约": "h-9edece4aa897",
+        "h-9edece4aa897": "h-9edece4aa897"
+      },
+      "structure_hash": "09ea0d3a380d738e47346a5ae58db87864f3a59cc433e397e435d8ef1b809c84"
     },
     {
       "source": "SpringBoot.md",
@@ -11931,8 +12045,8 @@
       "source": "部署发布与回滚.md",
       "slug": "note-e6a4f50478dc",
       "language": "en",
-      "source_hash": "d0b7c9e76290f7f11ea65d6855014d5ff3b22d179a376109512d01916ee92f52",
-      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
+      "source_hash": "da8031900e6b02a8ed6fc29089007a30e404a053d1dff9998365c6629822d980",
+      "source_revision": "351f618eb2eb9fa930587fbb8387ccdee6c42af5",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -11972,14 +12086,14 @@
         "官方参考": "h-d16a562d63a7",
         "h-d16a562d63a7": "h-d16a562d63a7"
       },
-      "structure_hash": "aa19b7b076073920c0c7198c4fd6444090366e0ad2301acd22184e77972e0c10"
+      "structure_hash": "0185d3623f1c8d153bbe72ae227a6d63eccea257e3830217990c98c37020c4ab"
     },
     {
       "source": "部署发布与回滚.md",
       "slug": "note-e6a4f50478dc",
       "language": "ja",
-      "source_hash": "d0b7c9e76290f7f11ea65d6855014d5ff3b22d179a376109512d01916ee92f52",
-      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
+      "source_hash": "da8031900e6b02a8ed6fc29089007a30e404a053d1dff9998365c6629822d980",
+      "source_revision": "351f618eb2eb9fa930587fbb8387ccdee6c42af5",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -12019,7 +12133,7 @@
         "官方参考": "h-d16a562d63a7",
         "h-d16a562d63a7": "h-d16a562d63a7"
       },
-      "structure_hash": "aa19b7b076073920c0c7198c4fd6444090366e0ad2301acd22184e77972e0c10"
+      "structure_hash": "0185d3623f1c8d153bbe72ae227a6d63eccea257e3830217990c98c37020c4ab"
     }
   ]
 }

@@ -4,7 +4,7 @@
 
 **適用範囲：**&#x307E;ず単一マシンのComposeで練習し、他のプラットフォームでも同じ検証原則を守ります。実際のドメイン、証明書、本番サーバーの認証情報は含みません。
 
-[ドキュメント一覧](README.md) · [タスク管理サンプルの起動手順](examples/taskboard/README.md)
+[ドキュメント一覧](README.md) · [タスク管理サンプルの起動手順](examples/taskboard/README.md) · [AWS CLI と Amazon S3](AWS基础与CLI实践.md)
 
 **目次**
 
