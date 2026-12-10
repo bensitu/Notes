@@ -6,6 +6,10 @@
 
 这里使用组织已启用的 IAM Identity Center。你以自己的用户身份登录。管理员把用户或组、目标账号和权限集关联起来。权限集是一组授予哪些操作的规则模板，Identity Center 在目标账号中配置对应的 IAM 角色。选择该账号与角色后，CLI 使用临时凭证发起请求。[权限集与账号分配](https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html)
 
+![通过账号分配和权限集取得角色会话后，列举前缀检查桶权限，读取对象元数据检查对象权限。](Resources/diagrams/aws-s3-role.svg)
+
+沿左支可以解释为什么命令里要写前缀；沿右支可以找到 head-object 实际检查的权限。两次调用使用同一个角色会话。
+
 | 谁来准备 | 练习开始前确认什么 |
 | --- | --- |
 | 管理员 | 在测试账号准备一个私有 S3 通用桶和一个小文件，例如 training/example.txt。给学习者所在组分配练习权限集，并告知门户 Start URL、SSO 区域、账号 ID、权限集名称、桶名和桶所在区域。 |

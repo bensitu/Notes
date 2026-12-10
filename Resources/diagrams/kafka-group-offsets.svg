@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="233" viewBox="0 0 446 233" role="img" aria-labelledby="title desc">
+  <title id="title">Consumer groups resume at independent offsets</title>
+  <desc id="desc">The same partition contains offsets 40 to 44. Group A resumes at offset 43. Group B resumes at offset 41.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#345168"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, sans-serif; text-anchor: middle; fill: #172e42; }
+      .heading { font-size: 20px; font-weight: 700; }
+      .label { font-size: 17px; font-weight: 600; }
+      .detail { font-size: 16px; }
+      .edge { fill: none; stroke: #345168; stroke-width: 2; marker-end: url(#arrow); }
+      .blue { fill: #e7f1fa; stroke: #6689aa; }
+      .green { fill: #e4f4ee; stroke: #60907c; }
+      .neutral { fill: #f3f6f8; stroke: #8a9ba8; }
+    </style>
+  </defs>
+  <rect width="446" height="233" rx="12" fill="#ffffff"/>
+  <text class="heading" x="223" y="34">notes.tasks.v1 · partition 0</text>
+  <path class="edge" d="M23 55 H422"/>
+  <rect class="neutral" x="25" y="69" width="70" height="48" rx="6"/>
+  <rect class="blue" x="106" y="69" width="70" height="48" rx="6"/>
+  <rect class="neutral" x="187" y="69" width="70" height="48" rx="6"/>
+  <rect class="green" x="268" y="69" width="70" height="48" rx="6"/>
+  <rect class="neutral" x="349" y="69" width="70" height="48" rx="6"/>
+  <text class="heading" x="60" y="100">40</text>
+  <text class="heading" x="141" y="100">41</text>
+  <text class="heading" x="222" y="100">42</text>
+  <text class="heading" x="303" y="100">43</text>
+  <text class="heading" x="384" y="100">44</text>
+  <path class="edge" d="M141 164 V120"/>
+  <path class="edge" d="M303 164 V120"/>
+  <text class="label" x="141" y="187">Group B</text>
+  <text class="detail" x="141" y="211">next: 41</text>
+  <text class="label" x="303" y="187">Group A</text>
+  <text class="detail" x="303" y="211">next: 43</text>
+</svg>

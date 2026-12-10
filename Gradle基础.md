@@ -116,6 +116,10 @@ jar tf build/libs/task-titles-1.0.0.jar
 
 Maven 的 package 会经过此前的生命周期阶段。Gradle 按任务图执行，Java 插件的 build 依赖 check 和 assemble，默认分别带上 test 和 jar。单独执行 jar 时不会带上 test。可以用 `build --dry-run` 先看任务图中的执行顺序。
 
+![build 的两条依赖分支：check 依赖 test，assemble 依赖 jar。](Resources/diagrams/gradle-build-tasks.svg)
+
+箭头从任务指向它需要的任务。只运行 jar 会生成库文件；要同时检查测试结果，可从 build 开始。
+
 | 目的 | Maven | Gradle Wrapper 后的参数 |
 | --- | --- | --- |
 | 运行测试 | mvn test | test |

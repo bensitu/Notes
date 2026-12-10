@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="317" viewBox="0 0 456 317" role="img" aria-labelledby="title desc">
+  <title id="title">From an account assignment to S3 permissions</title>
+  <desc id="desc">Identity Center provisions the role from the account assignment and permission set. The same session can list a prefix and read an object under distinct grants.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#345168"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, sans-serif; text-anchor: middle; fill: #172e42; }
+      .heading { font-size: 20px; font-weight: 700; }
+      .detail { font-size: 16px; }
+      .mono { font-family: ui-monospace, Consolas, monospace; font-size: 16px; }
+      .edge { fill: none; stroke: #345168; stroke-width: 2; marker-end: url(#arrow); }
+      .blue { fill: #e7f1fa; stroke: #6689aa; }
+      .green { fill: #e4f4ee; stroke: #60907c; }
+      .neutral { fill: #f3f6f8; stroke: #8a9ba8; }
+    </style>
+  </defs>
+  <rect width="456" height="317" rx="12" fill="#ffffff"/>
+  <rect class="blue" x="63" y="12" width="330" height="66" rx="8"/>
+  <text class="heading" x="228" y="39">IAM Identity Center</text>
+  <text class="detail" x="228" y="64">Group · Account · Permission set</text>
+  <path class="edge" d="M228 78 V104"/>
+  <rect class="neutral" x="98" y="107" width="260" height="52" rx="8"/>
+  <text class="heading" x="228" y="139">IAM role session</text>
+  <path class="edge" d="M228 159 V179 H115 V202"/>
+  <path class="edge" d="M228 179 H341 V202"/>
+  <rect class="green" x="9" y="205" width="212" height="97" rx="8"/>
+  <text class="heading" x="115" y="234">ListObjectsV2</text>
+  <text class="mono" x="115" y="261">s3:ListBucket</text>
+  <text class="detail" x="115" y="286">prefix = training/</text>
+  <rect class="green" x="235" y="205" width="212" height="97" rx="8"/>
+  <text class="heading" x="341" y="234">HeadObject</text>
+  <text class="mono" x="341" y="261">s3:GetObject</text>
+  <text class="detail" x="341" y="286">key: training/*</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="269" viewBox="0 0 450 269" role="img" aria-labelledby="title desc">
+  <title id="title">Gradle Java task dependencies</title>
+  <desc id="desc">The build task depends on check and assemble. Check depends on test, and assemble depends on jar.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#345168"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, sans-serif; text-anchor: middle; fill: #172e42; }
+      .heading { font-size: 20px; font-weight: 700; }
+      .label { font-size: 17px; font-weight: 600; }
+      .mono { font-family: ui-monospace, Consolas, monospace; font-size: 16px; }
+      .edge { fill: none; stroke: #345168; stroke-width: 2; marker-end: url(#arrow); }
+      .blue { fill: #e7f1fa; stroke: #6689aa; }
+      .green { fill: #e4f4ee; stroke: #60907c; }
+      .neutral { fill: #f3f6f8; stroke: #8a9ba8; }
+    </style>
+  </defs>
+  <rect width="450" height="269" rx="12" fill="#ffffff"/>
+  <rect class="blue" x="163" y="14" width="124" height="45" rx="8"/>
+  <text class="heading" x="225" y="43">build</text>
+  <path class="edge" d="M225 59 V78 H114 V100"/>
+  <path class="edge" d="M225 78 H336 V100"/>
+  <rect class="neutral" x="43" y="102" width="142" height="43" rx="7"/>
+  <text class="label" x="114" y="129">check</text>
+  <rect class="neutral" x="265" y="102" width="142" height="43" rx="7"/>
+  <text class="label" x="336" y="129">assemble</text>
+  <path class="edge" d="M114 145 V176"/>
+  <path class="edge" d="M336 145 V176"/>
+  <rect class="green" x="11" y="179" width="206" height="73" rx="8"/>
+  <text class="heading" x="114" y="207">test</text>
+  <text class="mono" x="114" y="235">build/reports/tests/</text>
+  <rect class="green" x="233" y="179" width="206" height="73" rx="8"/>
+  <text class="heading" x="336" y="207">jar</text>
+  <text class="mono" x="336" y="235">build/libs/</text>
+</svg>

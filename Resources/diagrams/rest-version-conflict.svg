@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="363" viewBox="0 0 460 363" role="img" aria-labelledby="title desc">
+  <title id="title">Two clients update one task</title>
+  <desc id="desc">Both clients read version 0. The first update succeeds with version 1. The second update sends the old version and receives 409.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#345168"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, sans-serif; text-anchor: middle; fill: #172e42; }
+      .heading { font-size: 20px; font-weight: 700; }
+      .label { font-size: 17px; font-weight: 600; }
+      .edge { fill: none; stroke: #345168; stroke-width: 2; marker-end: url(#arrow); }
+      .guide { fill: none; stroke: #8395a3; stroke-width: 1.5; stroke-dasharray: 4 5; }
+      .blue { fill: #e7f1fa; stroke: #6689aa; }
+      .neutral { fill: #f3f6f8; stroke: #8a9ba8; }
+    </style>
+  </defs>
+  <rect width="460" height="363" rx="12" fill="#ffffff"/>
+  <rect class="blue" x="10" y="12" width="104" height="40" rx="7"/>
+  <rect class="neutral" x="178" y="12" width="104" height="40" rx="7"/>
+  <rect class="blue" x="346" y="12" width="104" height="40" rx="7"/>
+  <text class="heading" x="62" y="39">Client A</text>
+  <text class="heading" x="230" y="39">API</text>
+  <text class="heading" x="398" y="39">Client B</text>
+  <path class="guide" d="M62 54 V348 M230 54 V348 M398 54 V348"/>
+  <text class="label" x="146" y="78">GET</text>
+  <path class="edge" d="M62 85 H227"/>
+  <text class="label" x="314" y="78">GET</text>
+  <path class="edge" d="M398 85 H233"/>
+  <text class="label" x="146" y="111">200 · v0</text>
+  <path class="edge" d="M230 118 H65"/>
+  <text class="label" x="314" y="111">200 · v0</text>
+  <path class="edge" d="M230 118 H395"/>
+  <text class="label" x="146" y="161">PUT · v0</text>
+  <path class="edge" d="M62 169 H227"/>
+  <text class="label" x="146" y="201">200 · v1</text>
+  <path class="edge" d="M230 209 H65"/>
+  <text class="label" x="314" y="257">PUT · v0</text>
+  <path class="edge" d="M398 265 H233"/>
+  <rect x="247" y="284" width="134" height="31" rx="5" fill="#fff0db"/>
+  <text class="label" x="314" y="305">409 Conflict</text>
+  <path class="edge" d="M230 323 H395"/>
+</svg>

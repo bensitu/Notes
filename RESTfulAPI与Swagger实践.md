@@ -34,6 +34,10 @@ uv run --locked uvicorn task_tools.app:create_app --factory --host 127.0.0.1 --p
 {"title": "Read the API contract"}
 ~~~
 
+![两个客户端都读到版本 0。A 更新成功得到版本 1，B 再提交版本 0 时收到 409。](Resources/diagrams/rest-version-conflict.svg)
+
+图中时间从上往下。可以用两个浏览器标签页扮演 A 和 B，先在两边读取同一条任务，再依次提交更新。
+
 ## 从创建报文读出下一次请求
 
 在 Swagger UI 的创建操作中，Request body 对应空行后的 JSON，Request URL 给出主机、端口和路径。下面把同一次操作写成 HTTP/1.1 报文，便于在浏览器的 Network 面板逐项对照。示例正文采用 UTF-8，末尾没有换行，Content-Length 是正文的字节数。

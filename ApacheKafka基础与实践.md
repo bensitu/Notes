@@ -98,6 +98,10 @@ uv run --locked notes-kafka consume --limit 1
 
 客户端关闭自动提交和自动 offset 存储。处理顺序为：解析并校验 → SQLite 事务记录效果与 eventId → 同步提交该消息的后继位置，并检查返回的分区级错误。
 
+![同一分区保留位移 40 到 44。A 组提交 43，B 组提交 41，恢复时分别从 43 和 41 读取。](Resources/diagrams/kafka-group-offsets.svg)
+
+例如分区 0 中的记录仍然保留时，A 组处理到 42 并提交 43，B 组处理到 40 并提交 41。换消费组会换读取起点，记录仍在同一条分区日志里。
+
 若数据库失败，不提交 offset；若数据库提交后、offset 提交前崩溃，记录可能重放。数据库唯一约束让同一 eventId 的同一效果不重复产生，内容不同却复用 ID 会报错。
 
 ```powershell
