@@ -2,7 +2,7 @@
 
 面向基础入门开发者的技术文档，也用于开发时查阅概念、配置、示例和常见问题。文档按技术领域整理；使用代码前先检查对应文档的学习前提、适用版本和运行环境。
 
-[任务管理示例](examples/taskboard/README.md) · [React 示例](examples/react-taskboard/README.md) · [SSR 示例与验证](examples/ssr/README.md)
+[学习网站](https://bensitu.github.io/Notes/) · [任务管理示例](examples/taskboard/README.md) · [React 示例](examples/react-taskboard/README.md) · [SSR 示例与验证](examples/ssr/README.md)
 
 [站内 Playground 使用说明](site/playground.md)：可以在浏览器中修改并运行 HTML/CSS/JavaScript、React 和 Vue 示例，并逐步观察 CSR、SSR 与水合的区别。
 
@@ -19,6 +19,8 @@
 
 ## Java 与后端开发
 
+学习 Spring 时，可先从 [SSM 的 IoC 与依赖注入](SSM.md#section-3)理解容器怎样组织对象，再用 [Spring MVC](SpringMVC_1.md) 接收 HTTP 请求，最后用 [Spring Boot 项目实践](SpringBoot现代项目实践.md)串起校验、事务和接口测试。
+
 | 文档 | 内容 |
 | --- | --- |
 | [现代 Java 开发](现代Java开发.md) | 集合、record、异常、时间、Stream 与并发边界 |
@@ -27,6 +29,7 @@
 | [Maven 基础](Maven基础.md) | 项目结构、依赖、构建与冲突排查 |
 | [Java Web 基础](Java%20Web基础.md) | Servlet、请求、响应与作用域 |
 | [MVC 与分层](MVC结构.md) | 职责、调用方向、实体与 DTO |
+| [RESTful API 与 Swagger 实践](RESTfulAPI与Swagger实践.md) | 资源与 HTTP 方法、OpenAPI 契约、Swagger UI 调用与冲突验证 |
 | [Spring MVC：请求与响应](SpringMVC_1.md) | 路由、参数绑定、JSON 与 REST |
 | [Spring MVC：整合与异常](SpringMVC_2.md) | 结果封装、异常处理与拦截器 |
 | [SSM 整合](SSM.md) | IoC、AOP、事务和完整整合示例 |

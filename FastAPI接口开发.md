@@ -4,7 +4,7 @@
 
 **适用范围：** 贯穿项目使用 Python 3.15、FastAPI、Pydantic 与 SQLAlchemy 2，版本见 uv.lock。服务是独立学习实现，默认本机 8081、SQLite 数据库，不与 Java 后端共享数据。
 
-[文档目录](README.md) · [贯穿项目与运行说明](examples/taskboard/README.md)
+[文档目录](README.md) · [贯穿项目与运行说明](examples/taskboard/README.md) · [RESTful API 与 Swagger 实践](RESTfulAPI与Swagger实践.md)
 
 **内容导航**
 
