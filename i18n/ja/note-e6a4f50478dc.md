@@ -6,6 +6,8 @@
 
 [ドキュメント一覧](README.md) · [タスク管理サンプルの起動手順](examples/taskboard/README.md) · [AWS CLI と Amazon S3](AWS基础与CLI实践.md)
 
+AWS にデプロイする場合は、[HTTPS の入口からプライベート DB までの経路](AWS部署网络与VPC基础.md)でルート、ポート、ヘルスチェックを確かめてから、以下のリリースとロールバックを試します。
+
 **目次**
 
 - [リリースする対象](#section-1)

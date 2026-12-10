@@ -92,7 +92,7 @@ export async function buildSite({ root, outDir, basePath = '/Notes/', revision =
     ['docsify/LICENSE', 'docsify-LICENSE.txt'],
     ['prismjs/LICENSE', 'prism-LICENSE.txt'],
   ];
-  const languages = ['java', 'sql', 'python', 'bash', 'powershell', 'json', 'yaml', 'typescript', 'jsx', 'tsx', 'docker', 'ini', 'properties', 'diff', 'http', 'css-extras'];
+  const languages = ['java', 'kotlin', 'sql', 'python', 'bash', 'powershell', 'json', 'yaml', 'typescript', 'jsx', 'tsx', 'docker', 'ini', 'properties', 'diff', 'http', 'css-extras'];
   for (const lang of languages) vendor.push([`prismjs/components/prism-${lang}.min.js`, `prism-${lang}.min.js`]);
   for (const [source, target] of vendor) await destination(`${assets}/${target}`, await fs.readFile(path.join(toolingRoot, 'node_modules', source)));
   for (const filename of ['custom.css', 'custom.js']) await destination(`${assets}/${filename}`, await fs.readFile(path.join(toolingRoot, 'site', filename)));

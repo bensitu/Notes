@@ -109,8 +109,8 @@
       "source": "AWS基础与CLI实践.md",
       "slug": "aws-cli-6a3b16c06a9c",
       "language": "en",
-      "source_hash": "c85cfa9e7fe3f8c96d5c693db9aee5fd419d977127f504f6a238e282754eb068",
-      "source_revision": "351f618eb2eb9fa930587fbb8387ccdee6c42af5",
+      "source_hash": "88525ba2022086e301a68ec4c4d33016f31a5af80a4a3acfcd00beff0cbf4177",
+      "source_revision": "646dd2c97aaaebbc122068f79cc58850f9226af0",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -134,14 +134,14 @@
         "根据结果排查": "h-559f179e5b22",
         "h-559f179e5b22": "h-559f179e5b22"
       },
-      "structure_hash": "2eda975a163e63540ce26610c3f6e92e94fa99d6e64d07a6ef6b2b739b7fc73b"
+      "structure_hash": "21e6ea8944dacc1c97b5168989ab1ba45d9f9c2ef0427d214904c78c009adf93"
     },
     {
       "source": "AWS基础与CLI实践.md",
       "slug": "aws-cli-6a3b16c06a9c",
       "language": "ja",
-      "source_hash": "c85cfa9e7fe3f8c96d5c693db9aee5fd419d977127f504f6a238e282754eb068",
-      "source_revision": "351f618eb2eb9fa930587fbb8387ccdee6c42af5",
+      "source_hash": "88525ba2022086e301a68ec4c4d33016f31a5af80a4a3acfcd00beff0cbf4177",
+      "source_revision": "646dd2c97aaaebbc122068f79cc58850f9226af0",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -165,7 +165,125 @@
         "根据结果排查": "h-559f179e5b22",
         "h-559f179e5b22": "h-559f179e5b22"
       },
-      "structure_hash": "2eda975a163e63540ce26610c3f6e92e94fa99d6e64d07a6ef6b2b739b7fc73b"
+      "structure_hash": "21e6ea8944dacc1c97b5168989ab1ba45d9f9c2ef0427d214904c78c009adf93"
+    },
+    {
+      "source": "AWS身份角色与S3权限.md",
+      "slug": "aws-s3-c356e28049d5",
+      "language": "en",
+      "source_hash": "b0ecc7b33deff26da286d30ad55368ba5cb0943254bd12e062f1b1c78fa28258",
+      "source_revision": "646dd2c97aaaebbc122068f79cc58850f9226af0",
+      "human_reviewed": false,
+      "translation_method": "editorial-file-import",
+      "heading_ids": [
+        "h-8fdc3e6a696a",
+        "h-99cd1566b28b",
+        "h-92661fe560d1",
+        "h-1272e3877234"
+      ],
+      "anchors": {
+        "aws-身份角色与-s3-权限": "h-8fdc3e6a696a",
+        "aws-身份、角色与-s3-权限": "h-8fdc3e6a696a",
+        "h-8fdc3e6a696a": "h-8fdc3e6a696a",
+        "从门户登录到角色会话": "h-99cd1566b28b",
+        "h-99cd1566b28b": "h-99cd1566b28b",
+        "读一份只允许练习范围的策略": "h-92661fe560d1",
+        "h-92661fe560d1": "h-92661fe560d1",
+        "预测结果再去-cli-验证": "h-1272e3877234",
+        "预测结果，再去-cli-验证": "h-1272e3877234",
+        "h-1272e3877234": "h-1272e3877234"
+      },
+      "structure_hash": "b45ed5956983cdea55503bc67e0fc453c3058fadde84deb8be23613030fedb2e"
+    },
+    {
+      "source": "AWS身份角色与S3权限.md",
+      "slug": "aws-s3-c356e28049d5",
+      "language": "ja",
+      "source_hash": "b0ecc7b33deff26da286d30ad55368ba5cb0943254bd12e062f1b1c78fa28258",
+      "source_revision": "646dd2c97aaaebbc122068f79cc58850f9226af0",
+      "human_reviewed": false,
+      "translation_method": "editorial-file-import",
+      "heading_ids": [
+        "h-8fdc3e6a696a",
+        "h-99cd1566b28b",
+        "h-92661fe560d1",
+        "h-1272e3877234"
+      ],
+      "anchors": {
+        "aws-身份角色与-s3-权限": "h-8fdc3e6a696a",
+        "aws-身份、角色与-s3-权限": "h-8fdc3e6a696a",
+        "h-8fdc3e6a696a": "h-8fdc3e6a696a",
+        "从门户登录到角色会话": "h-99cd1566b28b",
+        "h-99cd1566b28b": "h-99cd1566b28b",
+        "读一份只允许练习范围的策略": "h-92661fe560d1",
+        "h-92661fe560d1": "h-92661fe560d1",
+        "预测结果再去-cli-验证": "h-1272e3877234",
+        "预测结果，再去-cli-验证": "h-1272e3877234",
+        "h-1272e3877234": "h-1272e3877234"
+      },
+      "structure_hash": "b45ed5956983cdea55503bc67e0fc453c3058fadde84deb8be23613030fedb2e"
+    },
+    {
+      "source": "AWS部署网络与VPC基础.md",
+      "slug": "aws-vpc-ad01eb315815",
+      "language": "en",
+      "source_hash": "e44b8dcaff96eb181de3a8351e54f63297488fcafd7a9fd74ec8f0dec731725f",
+      "source_revision": "646dd2c97aaaebbc122068f79cc58850f9226af0",
+      "human_reviewed": false,
+      "translation_method": "editorial-file-import",
+      "heading_ids": [
+        "h-904179741bae",
+        "h-4ec6e3a74180",
+        "h-c6617ec74cdc",
+        "h-8868e02afbac",
+        "h-d6f086613117"
+      ],
+      "anchors": {
+        "aws-部署网络从-https-入口到私有数据库": "h-904179741bae",
+        "aws-部署网络：从-https-入口到私有数据库": "h-904179741bae",
+        "h-904179741bae": "h-904179741bae",
+        "在一个区域两个可用区里分配地址": "h-4ec6e3a74180",
+        "在一个区域、两个可用区里分配地址": "h-4ec6e3a74180",
+        "h-4ec6e3a74180": "h-4ec6e3a74180",
+        "看路由表判断流量走向": "h-c6617ec74cdc",
+        "h-c6617ec74cdc": "h-c6617ec74cdc",
+        "为三段连接匹配安全组": "h-8868e02afbac",
+        "h-8868e02afbac": "h-8868e02afbac",
+        "在已有测试环境核对规划": "h-d6f086613117",
+        "h-d6f086613117": "h-d6f086613117"
+      },
+      "structure_hash": "c45b6ec502833098df4b35797b6285fb209f544a702b6b7a7c2ff84d230674ec"
+    },
+    {
+      "source": "AWS部署网络与VPC基础.md",
+      "slug": "aws-vpc-ad01eb315815",
+      "language": "ja",
+      "source_hash": "e44b8dcaff96eb181de3a8351e54f63297488fcafd7a9fd74ec8f0dec731725f",
+      "source_revision": "646dd2c97aaaebbc122068f79cc58850f9226af0",
+      "human_reviewed": false,
+      "translation_method": "editorial-file-import",
+      "heading_ids": [
+        "h-904179741bae",
+        "h-4ec6e3a74180",
+        "h-c6617ec74cdc",
+        "h-8868e02afbac",
+        "h-d6f086613117"
+      ],
+      "anchors": {
+        "aws-部署网络从-https-入口到私有数据库": "h-904179741bae",
+        "aws-部署网络：从-https-入口到私有数据库": "h-904179741bae",
+        "h-904179741bae": "h-904179741bae",
+        "在一个区域两个可用区里分配地址": "h-4ec6e3a74180",
+        "在一个区域、两个可用区里分配地址": "h-4ec6e3a74180",
+        "h-4ec6e3a74180": "h-4ec6e3a74180",
+        "看路由表判断流量走向": "h-c6617ec74cdc",
+        "h-c6617ec74cdc": "h-c6617ec74cdc",
+        "为三段连接匹配安全组": "h-8868e02afbac",
+        "h-8868e02afbac": "h-8868e02afbac",
+        "在已有测试环境核对规划": "h-d6f086613117",
+        "h-d6f086613117": "h-d6f086613117"
+      },
+      "structure_hash": "c45b6ec502833098df4b35797b6285fb209f544a702b6b7a7c2ff84d230674ec"
     },
     {
       "source": "Axios与Promise, Async, Await.md",
@@ -664,6 +782,74 @@
         "h-35ca9c6475f2": "h-35ca9c6475f2"
       },
       "structure_hash": "ec7714a3d25617f8c36541efd47184240588f2d3d60e909f29d78c1ef5118611"
+    },
+    {
+      "source": "Gradle基础.md",
+      "slug": "gradle-b549ce1a17da",
+      "language": "en",
+      "source_hash": "6109158d7691628f7ef03f16d6c08a484ff00bbbb0e1a4eabf4727045e65a7a6",
+      "source_revision": "a80bade74edfd950f7ea224abfd672d555208e54",
+      "human_reviewed": false,
+      "translation_method": "editorial-file-import",
+      "heading_ids": [
+        "h-8a9ddb7d35f9",
+        "h-96a8cbc3c1ac",
+        "h-93608479dba9",
+        "h-d6adf2da3743",
+        "h-4fd2ed9435d4",
+        "h-92797df7369d"
+      ],
+      "anchors": {
+        "gradle-基础用-wrapper-构建并测试-java-项目": "h-8a9ddb7d35f9",
+        "gradle-基础：用-wrapper-构建并测试-java-项目": "h-8a9ddb7d35f9",
+        "h-8a9ddb7d35f9": "h-8a9ddb7d35f9",
+        "区分构建工具脚本和-jdk": "h-96a8cbc3c1ac",
+        "区分构建工具、脚本和-jdk": "h-96a8cbc3c1ac",
+        "h-96a8cbc3c1ac": "h-96a8cbc3c1ac",
+        "在空目录创建四个文件": "h-93608479dba9",
+        "h-93608479dba9": "h-93608479dba9",
+        "固定-wrapper-并验证构建": "h-d6adf2da3743",
+        "h-d6adf2da3743": "h-d6adf2da3743",
+        "从-maven-命令找到-gradle-任务": "h-4fd2ed9435d4",
+        "h-4fd2ed9435d4": "h-4fd2ed9435d4",
+        "排查依赖与工具链": "h-92797df7369d",
+        "h-92797df7369d": "h-92797df7369d"
+      },
+      "structure_hash": "acdb2faf472d5b714127e39d67a8aa72c586112a7bcad9f832252b3002304e3c"
+    },
+    {
+      "source": "Gradle基础.md",
+      "slug": "gradle-b549ce1a17da",
+      "language": "ja",
+      "source_hash": "6109158d7691628f7ef03f16d6c08a484ff00bbbb0e1a4eabf4727045e65a7a6",
+      "source_revision": "a80bade74edfd950f7ea224abfd672d555208e54",
+      "human_reviewed": false,
+      "translation_method": "editorial-file-import",
+      "heading_ids": [
+        "h-8a9ddb7d35f9",
+        "h-96a8cbc3c1ac",
+        "h-93608479dba9",
+        "h-d6adf2da3743",
+        "h-4fd2ed9435d4",
+        "h-92797df7369d"
+      ],
+      "anchors": {
+        "gradle-基础用-wrapper-构建并测试-java-项目": "h-8a9ddb7d35f9",
+        "gradle-基础：用-wrapper-构建并测试-java-项目": "h-8a9ddb7d35f9",
+        "h-8a9ddb7d35f9": "h-8a9ddb7d35f9",
+        "区分构建工具脚本和-jdk": "h-96a8cbc3c1ac",
+        "区分构建工具、脚本和-jdk": "h-96a8cbc3c1ac",
+        "h-96a8cbc3c1ac": "h-96a8cbc3c1ac",
+        "在空目录创建四个文件": "h-93608479dba9",
+        "h-93608479dba9": "h-93608479dba9",
+        "固定-wrapper-并验证构建": "h-d6adf2da3743",
+        "h-d6adf2da3743": "h-d6adf2da3743",
+        "从-maven-命令找到-gradle-任务": "h-4fd2ed9435d4",
+        "h-4fd2ed9435d4": "h-4fd2ed9435d4",
+        "排查依赖与工具链": "h-92797df7369d",
+        "h-92797df7369d": "h-92797df7369d"
+      },
+      "structure_hash": "acdb2faf472d5b714127e39d67a8aa72c586112a7bcad9f832252b3002304e3c"
     },
     {
       "source": "HTTP与Web安全基础.md",
@@ -1973,8 +2159,8 @@
       "source": "Maven基础.md",
       "slug": "maven-f4a54b28541e",
       "language": "en",
-      "source_hash": "855e1a5de8fab8f6a61dd788b6a5b7738f582b5c208d6aa9a67cd31e507e4d44",
-      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
+      "source_hash": "7b1f7d285294928e5341c8f0351255e599040683c409dc5248f4bf750eae6411",
+      "source_revision": "a80bade74edfd950f7ea224abfd672d555208e54",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -2049,14 +2235,14 @@
         "maven-坐标查询网址": "h-88ec0a5c3046",
         "h-88ec0a5c3046": "h-88ec0a5c3046"
       },
-      "structure_hash": "7a68315daa32d2734eae152e05c1a89705f937d1435034977dfc6d9228e5d2c6"
+      "structure_hash": "6c46e44e281103f1cb12b5ede735975819406e70c1d821cb7d1af565a76c680d"
     },
     {
       "source": "Maven基础.md",
       "slug": "maven-f4a54b28541e",
       "language": "ja",
-      "source_hash": "855e1a5de8fab8f6a61dd788b6a5b7738f582b5c208d6aa9a67cd31e507e4d44",
-      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
+      "source_hash": "7b1f7d285294928e5341c8f0351255e599040683c409dc5248f4bf750eae6411",
+      "source_revision": "a80bade74edfd950f7ea224abfd672d555208e54",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -2131,7 +2317,7 @@
         "maven-坐标查询网址": "h-88ec0a5c3046",
         "h-88ec0a5c3046": "h-88ec0a5c3046"
       },
-      "structure_hash": "7a68315daa32d2734eae152e05c1a89705f937d1435034977dfc6d9228e5d2c6"
+      "structure_hash": "6c46e44e281103f1cb12b5ede735975819406e70c1d821cb7d1af565a76c680d"
     },
     {
       "source": "MVC结构.md",
@@ -5301,15 +5487,17 @@
       "source": "RESTfulAPI与Swagger实践.md",
       "slug": "restfulapi-swagger-37a22b721332",
       "language": "en",
-      "source_hash": "41f5d6fe734b66839d64d71f61be4008064915f0b4cbed56d8c2b64242a9dd0e",
-      "source_revision": "48675d294c2a1393c5fd9c57a72e1f7ce84a9e07",
+      "source_hash": "9607985cc76b929760fd3356ac1ba680f08fcd60fbb207fe9491dce6fc3fe4c3",
+      "source_revision": "40d4de25b8e58ac715270b2bb12b73e4a0342497",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
         "h-77dcece1af33",
         "h-4231c0fb3b45",
         "h-a1adf9ff9370",
-        "h-9edece4aa897"
+        "h-c8df609498a3",
+        "h-9edece4aa897",
+        "h-4cee46315f6f"
       ],
       "anchors": {
         "restful-api-与-swagger-实践": "h-77dcece1af33",
@@ -5318,24 +5506,31 @@
         "h-4231c0fb3b45": "h-4231c0fb3b45",
         "在-swagger-ui-里走一遍任务流程": "h-a1adf9ff9370",
         "h-a1adf9ff9370": "h-a1adf9ff9370",
+        "从创建报文读出下一次请求": "h-c8df609498a3",
+        "h-c8df609498a3": "h-c8df609498a3",
         "读懂-openapi-契约": "h-9edece4aa897",
-        "h-9edece4aa897": "h-9edece4aa897"
+        "h-9edece4aa897": "h-9edece4aa897",
+        "练习把-409-写入接口契约": "h-4cee46315f6f",
+        "练习：把-409-写入接口契约": "h-4cee46315f6f",
+        "h-4cee46315f6f": "h-4cee46315f6f"
       },
-      "structure_hash": "09ea0d3a380d738e47346a5ae58db87864f3a59cc433e397e435d8ef1b809c84"
+      "structure_hash": "461255dff2c7ba4062fd21f0f4dc3fb8c219e64d674788d07e3b294b55152de7"
     },
     {
       "source": "RESTfulAPI与Swagger实践.md",
       "slug": "restfulapi-swagger-37a22b721332",
       "language": "ja",
-      "source_hash": "41f5d6fe734b66839d64d71f61be4008064915f0b4cbed56d8c2b64242a9dd0e",
-      "source_revision": "48675d294c2a1393c5fd9c57a72e1f7ce84a9e07",
+      "source_hash": "9607985cc76b929760fd3356ac1ba680f08fcd60fbb207fe9491dce6fc3fe4c3",
+      "source_revision": "40d4de25b8e58ac715270b2bb12b73e4a0342497",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
         "h-77dcece1af33",
         "h-4231c0fb3b45",
         "h-a1adf9ff9370",
-        "h-9edece4aa897"
+        "h-c8df609498a3",
+        "h-9edece4aa897",
+        "h-4cee46315f6f"
       ],
       "anchors": {
         "restful-api-与-swagger-实践": "h-77dcece1af33",
@@ -5344,10 +5539,15 @@
         "h-4231c0fb3b45": "h-4231c0fb3b45",
         "在-swagger-ui-里走一遍任务流程": "h-a1adf9ff9370",
         "h-a1adf9ff9370": "h-a1adf9ff9370",
+        "从创建报文读出下一次请求": "h-c8df609498a3",
+        "h-c8df609498a3": "h-c8df609498a3",
         "读懂-openapi-契约": "h-9edece4aa897",
-        "h-9edece4aa897": "h-9edece4aa897"
+        "h-9edece4aa897": "h-9edece4aa897",
+        "练习把-409-写入接口契约": "h-4cee46315f6f",
+        "练习：把-409-写入接口契约": "h-4cee46315f6f",
+        "h-4cee46315f6f": "h-4cee46315f6f"
       },
-      "structure_hash": "09ea0d3a380d738e47346a5ae58db87864f3a59cc433e397e435d8ef1b809c84"
+      "structure_hash": "461255dff2c7ba4062fd21f0f4dc3fb8c219e64d674788d07e3b294b55152de7"
     },
     {
       "source": "SpringBoot.md",
@@ -6297,8 +6497,8 @@
       "source": "SpringMVC_1.md",
       "slug": "springmvc-1-f934641a9acc",
       "language": "en",
-      "source_hash": "90b342982009926c85b420e14c51d7601fa3e8247e2568b529da8c9d5880d813",
-      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
+      "source_hash": "207b04c3a5bbb2f53871e2ff9db345269362d149a39d09e3edd90b8508205aa5",
+      "source_revision": "a80bade74edfd950f7ea224abfd672d555208e54",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -6728,14 +6928,14 @@
         "步骤3修改bookshtml页面": "h-9046d9a91f56",
         "h-9046d9a91f56": "h-9046d9a91f56"
       },
-      "structure_hash": "00807bc0768c00b471e988ce56b79de1e1f86434eddf536d00fec0f3ad1d8e37"
+      "structure_hash": "ac3ec33730b58130d34299db378b09517768f8e60521c4509cdb62e8a6432f3d"
     },
     {
       "source": "SpringMVC_1.md",
       "slug": "springmvc-1-f934641a9acc",
       "language": "ja",
-      "source_hash": "90b342982009926c85b420e14c51d7601fa3e8247e2568b529da8c9d5880d813",
-      "source_revision": "345aa77ca32eecb4f0428ae061fec53ea06ae659",
+      "source_hash": "207b04c3a5bbb2f53871e2ff9db345269362d149a39d09e3edd90b8508205aa5",
+      "source_revision": "a80bade74edfd950f7ea224abfd672d555208e54",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -7165,7 +7365,7 @@
         "步骤3修改bookshtml页面": "h-9046d9a91f56",
         "h-9046d9a91f56": "h-9046d9a91f56"
       },
-      "structure_hash": "00807bc0768c00b471e988ce56b79de1e1f86434eddf536d00fec0f3ad1d8e37"
+      "structure_hash": "ac3ec33730b58130d34299db378b09517768f8e60521c4509cdb62e8a6432f3d"
     },
     {
       "source": "SpringMVC_2.md",
@@ -12045,8 +12245,8 @@
       "source": "部署发布与回滚.md",
       "slug": "note-e6a4f50478dc",
       "language": "en",
-      "source_hash": "da8031900e6b02a8ed6fc29089007a30e404a053d1dff9998365c6629822d980",
-      "source_revision": "351f618eb2eb9fa930587fbb8387ccdee6c42af5",
+      "source_hash": "571cdb1e0740e467d627c5e10881fe13b17bf8527004c3f5afb245096baff6dd",
+      "source_revision": "646dd2c97aaaebbc122068f79cc58850f9226af0",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -12086,14 +12286,14 @@
         "官方参考": "h-d16a562d63a7",
         "h-d16a562d63a7": "h-d16a562d63a7"
       },
-      "structure_hash": "0185d3623f1c8d153bbe72ae227a6d63eccea257e3830217990c98c37020c4ab"
+      "structure_hash": "d7d37ebf9f7d46ea5de7705874ce52e6dea3875adb0bf9facf1998827d0966a6"
     },
     {
       "source": "部署发布与回滚.md",
       "slug": "note-e6a4f50478dc",
       "language": "ja",
-      "source_hash": "da8031900e6b02a8ed6fc29089007a30e404a053d1dff9998365c6629822d980",
-      "source_revision": "351f618eb2eb9fa930587fbb8387ccdee6c42af5",
+      "source_hash": "571cdb1e0740e467d627c5e10881fe13b17bf8527004c3f5afb245096baff6dd",
+      "source_revision": "646dd2c97aaaebbc122068f79cc58850f9226af0",
       "human_reviewed": false,
       "translation_method": "editorial-file-import",
       "heading_ids": [
@@ -12133,7 +12333,7 @@
         "官方参考": "h-d16a562d63a7",
         "h-d16a562d63a7": "h-d16a562d63a7"
       },
-      "structure_hash": "0185d3623f1c8d153bbe72ae227a6d63eccea257e3830217990c98c37020c4ab"
+      "structure_hash": "d7d37ebf9f7d46ea5de7705874ce52e6dea3875adb0bf9facf1998827d0966a6"
     }
   ]
 }

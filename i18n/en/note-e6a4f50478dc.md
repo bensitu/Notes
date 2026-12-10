@@ -6,6 +6,8 @@ Learning objectives: deliver a tested version to users and restore service when 
 
 [Document index](README.md) · [Taskboard example and setup guide](examples/taskboard/README.md) · [AWS CLI and Amazon S3](AWS基础与CLI实践.md)
 
+For an AWS deployment, trace the [path from HTTPS ingress to the private database](AWS部署网络与VPC基础.md) to verify routes, ports and health checks before rehearsing the release and rollback below.
+
 **Contents**
 
 - [What is released](#section-1)

@@ -2,6 +2,8 @@
 
 How can you check that a release artifact in Amazon S3 is in the expected test account? Sign in, verify your account and role, then look up the size of an existing object. You need PowerShell, AWS CLI v2 and an AWS account assignment through IAM Identity Center.
 
+Start with [AWS identities, roles and S3 permissions](AWS身份角色与S3权限.md) to check portal assignments and access to the practice file. For application deployment, continue to [AWS deployment networking and VPCs](AWS部署网络与VPC基础.md).
+
 ## Identify the account, region and resource :id=h-5290372fdbc6
 
 An AWS account defines a boundary for resource ownership and permissions. A Region is a geographic area with multiple Availability Zones (AZs). An EC2 instance runs in an AZ, while an S3 general purpose bucket is created in a Region. Use a VPC to define the application network, RDS to run a managed relational database, and CloudWatch to view service metrics and collected logs.

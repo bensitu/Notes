@@ -6,7 +6,7 @@ Understand project directories, dependencies, build phases, and common commands,
 
 **Using the examples:** Unless a project explicitly lists every file and all steps to run it, code blocks are separate examples for their respective sections. Fill in omitted code and placeholder names. Lines marked as incorrect illustrate a problem. Do not combine alternative implementations from the same section.
 
-[Documentation index](README.md) · [Official references](https://maven.apache.org/guides/)
+[Documentation index](README.md) · [Gradle basics and Maven command equivalents](Gradle基础.md) · [Official references](https://maven.apache.org/guides/)
 
 **On this page**
 

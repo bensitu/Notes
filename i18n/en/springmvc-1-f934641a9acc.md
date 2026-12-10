@@ -2,7 +2,7 @@
 
 Understand request mappings, parameter handling, responses, and REST APIs, and look up the corresponding annotations during development.
 
-**Prerequisites and versions:** This article retains the historical Spring 5.2 / javax / Tomcat 9 teaching environment. Use snippets in the project specified by each section. For complete Spring 6 configuration, see SSM.md.
+**Prerequisites and versions:** This article retains the historical Spring 5.2 / javax / Tomcat 9 teaching environment. Use snippets in the project specified by each section. For a complete Spring 6 configuration, see [SSM integration](SSM.md). When running the [modern Spring Boot project](SpringBoot现代项目实践.md), use the dependencies managed by its POM and the corresponding Jakarta packages.
 
 **About screenshots:** Images retain the procedures from the original teaching environment. If an older approach in a screenshot differs from the text, follow the revised text and the official documentation for your chosen version.
 
