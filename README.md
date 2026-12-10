@@ -19,7 +19,7 @@
 
 ## Java 与后端开发
 
-学习 Spring 时，可先从 [SSM 的 IoC 与依赖注入](SSM.md#section-3)理解容器怎样组织对象，再用 [Spring MVC](SpringMVC_1.md) 接收 HTTP 请求，最后用 [Spring Boot 项目实践](SpringBoot现代项目实践.md)串起校验、事务和接口测试。
+学习 Spring 时，可先读 [Maven 基础](Maven基础.md)和 [SSM 的 IoC 与依赖注入](SSM.md#section-3)，再用 [Spring MVC](SpringMVC_1.md) 学习处理 HTTP 请求。MVC 笔记保留 Spring 5.2、javax 和 Tomcat 9 的示例；运行[现代 Spring Boot 项目](SpringBoot现代项目实践.md)时，请使用该项目的 Maven POM、JDK 和 Jakarta 依赖。遇到带 Gradle Wrapper 的 Java 项目，可从 [Gradle 基础](Gradle基础.md)开始。
 
 | 文档 | 内容 |
 | --- | --- |
@@ -27,6 +27,7 @@
 | [随机数](Random随机数.md) | 方法、取值区间与 API 选择 |
 | [JUnit、反射与注解](Junit单元测试&反射&注解.md) | 测试基础、反射调用与注解作用 |
 | [Maven 基础](Maven基础.md) | 项目结构、依赖、构建与冲突排查 |
+| [Gradle 基础](Gradle基础.md) | Kotlin DSL、Wrapper、Java 工具链、JUnit 测试与依赖诊断 |
 | [Java Web 基础](Java%20Web基础.md) | Servlet、请求、响应与作用域 |
 | [MVC 与分层](MVC结构.md) | 职责、调用方向、实体与 DTO |
 | [RESTful API 与 Swagger 实践](RESTfulAPI与Swagger实践.md) | 资源与 HTTP 方法、OpenAPI 契约、Swagger UI 调用与冲突验证 |
