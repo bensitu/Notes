@@ -1,4 +1,4 @@
-# MySQL データベース :id=h-aeb5ddfd0fb2
+# MySQL のデータベースとテーブルの基本操作 :id=h-abfc258202bd
 
 データベースとテーブルの作成、列の型、追加・更新・削除を学び、開発時に構文とトランザクションへの影響を確認します。
 
@@ -10,6 +10,7 @@
 
 **目次**
 
+- [MySQL データベース](#chapter-intro)
 - [コメント](#section-1)
 - [命名規則](#section-2)
 - [データのインポートコマンド](#section-3)
@@ -23,9 +24,13 @@
 - [テーブルの発展的な話題](#section-11)
 - [その他のコマンド](#section-12)
 
+<a id="chapter-intro"></a>
+
+## MySQL データベース :id=h-aeb5ddfd0fb2
+
 <a id="section-1"></a>
 
-## コメント :id=h-cd57bc57c579
+### コメント :id=h-cd57bc57c579
 
 1 行コメント：# Comment text（MySQL 独自の方式）
 1 行コメント：-- Comment text（-- の後ろには空白が必要）
@@ -33,7 +38,7 @@
 
 <a id="section-2"></a>
 
-## 命名規則 :id=h-81458ffb7afa
+### 命名規則 :id=h-81458ffb7afa
 
 - データベース名、テーブル名、列名は通常最大 64 文字です。オブジェクトごとに制限が異なるため、ほかのデータベースの規則を MySQL に当てはめないでください。
 
@@ -83,7 +88,7 @@ select id as 编 号,name as 姓 名 from t_stu; # See note 7 below.
 
 <a id="section-3"></a>
 
-## データのインポートコマンド :id=h-b1be3c2bb395
+### データのインポートコマンド :id=h-b1be3c2bb395
 
 コマンドラインクライアントで MySQL にログインし、source コマンドでインポートします。
 
@@ -93,13 +98,13 @@ mysql> source d:\mysqldb.sql
 
 <a id="section-4"></a>
 
-# データベースの基本操作 :id=h-15ced04ab640
+## データベースの基本操作 :id=h-15ced04ab640
 
 <a id="section-5"></a>
 
-## 基礎知識 :id=h-b21704bece99
+### 基礎知識 :id=h-b21704bece99
 
-### データ型 :id=h-bb7ea6eeca19
+#### データ型 :id=h-bb7ea6eeca19
 
 | 型        | 型の例                                                                                                 |
 | -------- | --------------------------------------------------------------------------------------------------- |
@@ -138,9 +143,9 @@ mysql> source d:\mysqldb.sql
 
 <a id="section-6"></a>
 
-## データベースの作成と管理 :id=h-4ea9e97d7442
+### データベースの作成と管理 :id=h-4ea9e97d7442
 
-### データベースを作成する :id=h-f445aab59866
+#### データベースを作成する :id=h-f445aab59866
 
 - 方法 1：データベースを作成する
 
@@ -164,7 +169,7 @@ CREATE DATABASE IF NOT EXISTS 数据库名;
 
 > DATABASE は直接名前を変更できません。一部の GUI ツールは、新しいデータベースを作り、全テーブルをコピーして古いデータベースを削除することで実現します。
 
-### データベースの確認と使用 :id=h-e1b94c588595
+#### データベースの確認と使用 :id=h-e1b94c588595
 
 - 現在の全データベースを表示する
 
@@ -217,7 +222,7 @@ USE 数据库名;
 
 > テーブルやデータを操作する前に対象のデータベースを指定してください。指定しない場合、すべてのオブジェクトに「データベース名.」を付ける必要があります。
 
-### データベースを変更する :id=h-bfdfdc0ac2fb
+#### データベースを変更する :id=h-bfdfdc0ac2fb
 
 - データベースの文字セットを変更する
 
@@ -229,7 +234,7 @@ ALTER DATABASE 数据库名 CHARACTER SET 字符集;	# See note 1 below.
 
 1. 例えば gbk、utf8 など
 
-### データベースを削除する :id=h-431a5d26916b
+#### データベースを削除する :id=h-431a5d26916b
 
 - 方法 1：指定したデータベースを削除する
 
@@ -245,13 +250,13 @@ DROP DATABASE IF EXISTS 数据库名;
 
 <a id="section-7"></a>
 
-# テーブルの基本操作 :id=h-334ae323778e
+## テーブルの基本操作 :id=h-334ae323778e
 
 <a id="section-8"></a>
 
-## テーブルの作成と管理 :id=h-7a0229b08e6e
+### テーブルの作成と管理 :id=h-7a0229b08e6e
 
-### 新しいテーブルを作成する :id=h-88cc829db8a1
+#### 新しいテーブルを作成する :id=h-88cc829db8a1
 
 構文：
 
@@ -287,7 +292,7 @@ CREATE TABLE [IF NOT EXISTS] 表名(
 
 古いツールではINTをint(11)と表示する場合があります。11は表示幅であり、値の範囲や保存バイト数の制限ではありません。現代のMySQLでは通常表示されません。整数表示幅はMySQL 8.0.17から非推奨で、新しい列はINTと宣言します。
 
-### テーブルの作成文を表示する :id=h-e07100eb4d75
+#### テーブルの作成文を表示する :id=h-e07100eb4d75
 
 構文：
 
@@ -295,7 +300,7 @@ CREATE TABLE [IF NOT EXISTS] 表名(
 SHOW CREATE TABLE 表名;
 ```
 
-### テーブル構造を表示する :id=h-e3a269dbd059
+#### テーブル構造を表示する :id=h-e3a269dbd059
 
 DESCRIBE または DESC コマンドでテーブル構造を表示します。
 
@@ -312,9 +317,9 @@ Key：PRIは主キー列、UNIやMULは通常、一意または非一意イン�
 Default：既定値。詳細はSHOW CREATE TABLEで確認します。
 Extra：auto_incrementや生成列などの追加情報。
 
-### テーブルを変更する :id=h-2c0ba8104f59
+#### テーブルを変更する :id=h-2c0ba8104f59
 
-#### 列を追加する :id=h-95123f7d2c72
+##### 列を追加する :id=h-95123f7d2c72
 
 **ALTER ... ADD ...** の構文は次のとおりです。
 
@@ -328,7 +333,7 @@ ALTER TABLE 表名 ADD [COLUMN] 字段名 字段类型 [FIRST|AFTER 字段名];
 ALTER TABLE dept80 ADD job_id varchar(15);
 ```
 
-#### 列を変更する :id=h-4f4dbc924a37
+##### 列を変更する :id=h-4f4dbc924a37
 
 **ALTER ... MODIFY ...** を使います。
 
@@ -347,7 +352,7 @@ ALTER TABLE dept80 MODIFY last_name VARCHAR(30);
 
 注意：この方法では列名を変更できません。
 
-#### 列名を変更する :id=h-c3a85dff78e4
+##### 列名を変更する :id=h-c3a85dff78e4
 
 **CHANGE** old_column new_column dataType で列名を変更します。構文は次のとおりです。
 
@@ -361,7 +366,7 @@ ALTER TABLE 表名 CHANGE 列名 新列名 新数据类型;
 ALTER TABLE dept80 CHANGE department_name dept_name varchar(15);
 ```
 
-#### 列を削除する :id=h-c3a6210eae22
+##### 列を削除する :id=h-c3a6210eae22
 
 **ALTER ... DROP ...** で列を削除する構文は次のとおりです。
 
@@ -375,7 +380,7 @@ ALTER TABLE 表名 DROP 字段名
 ALTER TABLE dept80 DROP COLUMN job_id;
 ```
 
-### テーブルを削除する :id=h-80576b5e623b
+#### テーブルを削除する :id=h-80576b5e623b
 
 - DROP TABLEには適切な権限が必要で、他の表の外部キーから参照される表は通常そのまま削除できません。依存関係とデータ保持を先に確認し、外部キーチェックの無効化を標準的な対処にしないでください。
 - データと構造の両方を削除します。
@@ -396,7 +401,7 @@ DROP TABLE IF EXISTS 表名1 [, 表名2, …, 表名n];
 
 > IF EXISTS は、現在のデータベースに対象テーブルがあれば削除し、なければ削除文を無視して操作しません。
 
-### テーブルを空にする :id=h-f79a27946aba
+#### テーブルを空にする :id=h-f79a27946aba
 
 TRUNCATE TABLE 文：
 
@@ -409,7 +414,7 @@ TRUNCATE TABLE detail_dept;
 
 **通常の TRUNCATE TABLE は暗黙にコミットし、通常の DML のようにロールバックできません。DELETE はトランザクション対応のテーブルで、未コミットの場合だけロールバックできます。**
 
-### テーブル名を変更する :id=h-bac3b7acd5ef
+#### テーブル名を変更する :id=h-bac3b7acd5ef
 
 - 方法 1：RENAME を使う
 
@@ -430,11 +435,11 @@ RENAME [TO] detail_dept;	-- See note 1 below.
 
 <a id="section-9"></a>
 
-## テーブル内のデータの基本操作 :id=h-3da510a5dab0
+### テーブル内のデータの基本操作 :id=h-3da510a5dab0
 
-### データを追加する :id=h-59caba76d8d4
+#### データを追加する :id=h-59caba76d8d4
 
-#### 1：VALUES で追加する :id=h-49cac083daee
+##### 1：VALUES で追加する :id=h-49cac083daee
 
 VALUES の後ろには 1 組以上の値を書けます。1 組で 1 行を挿入し、複数の組はカンマで区切ります。
 
@@ -493,7 +498,7 @@ VALUES
 
 複数行のINSERTは通常、往復通信や文の処理コストを減らしますが、個別にコミットする複数文と同じではありません。InnoDBで通常の文が失敗すると一般にその文の変更を戻しますが、複数文をまとめて戻すかはトランザクション境界次第です。バッチ量にはパケットやロックのコストも考慮します。
 
-#### 2：クエリ結果をテーブルに挿入する :id=h-1c34b607d041
+##### 2：クエリ結果をテーブルに挿入する :id=h-1c34b607d041
 
 INSERT では SELECT の結果も挿入できます。各レコードの値を個別入力せず、INSERT と SELECT を組み合わせ、1 つ以上のテーブルから複数行を素早く挿入できます。
 
@@ -512,9 +517,9 @@ FROM 源表名
 - VALUES 句は不要です。
 - サブクエリの値リストは INSERT 句の列名と対応する必要があります。
 
-#### 3：挿入または置換 :id=h-44f963078284
+##### 3：挿入または置換 :id=h-44f963078284
 
-新しいレコードを挿入（INSERT）し、既存なら元のレコードを **先に削除** して挿入したい場合、`REPLACE` ���使えます。事前に検索し、削除してから挿入するか判断する必要がありません。
+新しいレコードを挿入（INSERT）し、既存なら元のレコードを **先に削除** して挿入したい場合、`REPLACE` が使えます。事前に検索し、削除してから挿入するか判断する必要がありません。
 
 ```sql
 REPLACE INTO 目标表名
@@ -525,7 +530,7 @@ VALUES
 
 主キーや UNIQUE インデックスに衝突しなければ、`REPLACE` は新規挿入します。衝突した場合、主キーまたは UNIQUE インデックスが衝突するレコードを削除してから新しい行を挿入します。
 
-#### 4：挿入または更新 :id=h-ec27b57ad315
+##### 4：挿入または更新 :id=h-ec27b57ad315
 
 新しいレコードを挿入（INSERT）し、既存なら **更新** したい場合、`INSERT INTO ... ON DUPLICATE KEY UPDATE ...` を使います。
 
@@ -539,7 +544,7 @@ ON DUPLICATE KEY UPDATE column3=value3, column4=value4, column5=value5;
 
 主キーや UNIQUE インデックスに衝突しなければ、`INSERT ` は挿入します。衝突した場合は主キーまたは UNIQUE インデックスが衝突するレコードを更新し、更新対象の列は `UPDATE` で指定します。
 
-#### 5：挿入または無視 :id=h-b1680e9fa550
+##### 5：挿入または無視 :id=h-b1680e9fa550
 
 新しいレコードを挿入（INSERT）し、既存なら何もせず無視したい場合、`INSERT IGNORE INTO ...` を使います。
 
@@ -552,7 +557,7 @@ VALUES
 
 主キーや UNIQUE インデックスに衝突しなければ、`INSERT` は挿入します。主キーや UNIQUE の衝突時は通常その行を無視します。IGNORE はほかの一部のエラーも警告に変えるため、「既存ならスキップ」だけの機能と考えてはいけません。
 
-### データの更新 :id=h-6cb20d470a80
+#### データの更新 :id=h-6cb20d470a80
 
 UPDATE 文でデータを更新します。構文は次のとおりです。
 
@@ -575,7 +580,7 @@ WHERE id = 00001;
 
 WHERE 句で更新対象を指定します。WHERE を省略すると、テーブルの全データを更新します。
 
-### データを削除する :id=h-0992366a99e7
+#### データを削除する :id=h-0992366a99e7
 
 DELETE 文でテーブルのデータを削除します。構文は次のとおりです。
 
@@ -585,9 +590,9 @@ DELETE FROM 目标表名 [WHERE <condition>];
 
 対象テーブル名は削除するテーブルを指定します。「\[WHERE ]」は任意の削除条件です。WHERE 句がなければ、DELETE は全レコードを削除します。
 
-### データを検索する :id=h-579d716ba32f
+#### データを検索する :id=h-579d716ba32f
 
-#### 基本的なクエリ :id=h-7c09abecd8ce
+##### 基本的なクエリ :id=h-7c09abecd8ce
 
 構文：**SELECT … FROM ...**
 
@@ -612,7 +617,7 @@ FROM departments;
 
 MySQLのSQLキーワードは大文字と小文字を区別しないため、SELECTとselectは同じです。データベース名やテーブル名の規則は環境と設定に、文字列の比較は照合順序にも依存し、SQL全体が大文字と小文字を区別しないわけではありません。
 
-#### クエリの絞り込み :id=h-11e8b5797810
+##### クエリの絞り込み :id=h-11e8b5797810
 
 構文：
 
@@ -636,7 +641,7 @@ SELECT employee_id, last_name, job_id, department_id FROM employees WHERE depart
 SELECT employee_id, last_name, job_id, department_id FROM employees WHERE department_id=90 ORDER BY employee_id DESC;
 ```
 
-#### 列の別名 :id=h-585fa328310e
+##### 列の別名 :id=h-585fa328310e
 
 **... AS name**
 
@@ -662,7 +667,7 @@ SELECT last_name "Name", salary*12 "Annual Salary"
 FROM employees;
 ```
 
-#### 重複行を除く :id=h-0f2589414df0
+##### 重複行を除く :id=h-0f2589414df0
 
 デフォルトでは重複を含む全行を返します。SELECT 文で DISTINCT を使うと重複行を除けます。
 
@@ -683,7 +688,7 @@ FROM employees;
 > 1. DISTINCT はすべての列名の前に置きます。SELECT salary, DISTINCT department_id FROM employees と書くとエラーになります。
 > 2. DISTINCT は選択した列の組み合わせ全体で重複を除きます。例えば（department_id, salary）の両方が同じ行だけをまとめます。結果件数はデータによって決まり、部署数とは限りません。異なる部署を数えたい場合は DISTINCT department_id だけを選びます。
 
-#### NULL を含む演算 :id=h-e60638450768
+##### NULL を含む演算 :id=h-e60638450768
 
 NULL は欠けている、または不明な値を表します。通常の算術演算や比較は一般に NULL になります。ただし IS NULL、NULL 安全等価演算子 <=>、COALESCE、一部の論理演算には別の規則があり、すべての演算が NULL を返すわけではありません。
 
@@ -695,7 +700,7 @@ FROM employees;
 
 MySQL では NULL と空文字列は異なります。空文字列の長さは 0 ですが、LENGTH(NULL) は NULL です。また MySQL では NULL も領域を使います。null は 0、' '、'null' とも異なります。
 
-#### バッククォート :id=h-ba45bed8d6b8
+##### バッククォート :id=h-ba45bed8d6b8
 
 **一対のバッククォート（\`）で囲みます。**
 
@@ -714,7 +719,7 @@ SELECT * FROM `ORDER`;
 結論：
 列名やテーブル名が予約語、システム名、一般的な関数名と衝突しないようにします。同じ名前を使う場合は、SQL 文で一対のバッククォート（\`\`）で囲んでください。
 
-#### 定数を検索する :id=h-210d96bdef0d
+##### 定数を検索する :id=h-210d96bdef0d
 
 SELECT は定数も検索できます。つまり SELECT の結果に固定値の列を追加します。値はテーブルから動的に取得せず、自分で指定します。
 なぜ定数を検索するのでしょうか。
@@ -727,7 +732,7 @@ FROM employees;
 
 <a id="section-10"></a>
 
-## 生成列（MySQL 5.7 以降に対応） :id=h-2542a404e7ad
+### 生成列（MySQL 5.7 以降に対応） :id=h-2542a404e7ad
 
 MySQL 8.0 では、CREATE TABLE と ALTER TABLE の両方で計算列を追加できます。
 
@@ -758,7 +763,7 @@ NULL	100	200	300
 
 <a id="section-11"></a>
 
-## テーブルの発展的な話題 :id=h-d4ec4b50a6ae
+### テーブルの発展的な話題 :id=h-d4ec4b50a6ae
 
 以下はチームで採用できる設計規約で、MySQL共通の必須規則ではありません。小文字、数字、アンダースコアを統一的に使い、数字始まりや不明瞭な組み合わせを避けます。列名の変更はアプリと移行の調整が必要ですが、互換性を保つ拡張や段階的リリースは可能です。
 
@@ -779,9 +784,9 @@ NULL	100	200	300
 
 <a id="section-12"></a>
 
-## その他のコマンド :id=h-9d51b0abe7e0
+### その他のコマンド :id=h-9d51b0abe7e0
 
-### 文字コードの確認コマンド :id=h-7d708124ba1c
+#### 文字コードの確認コマンド :id=h-7d708124ba1c
 
 ```sql
 SHOW variables like 'character_%';
@@ -789,7 +794,7 @@ SHOW variables like 'character_%';
 SHOW variables like 'collation_%';
 ```
 
-### 文字コードの問題 :id=h-f1c848142a34
+#### 文字コードの問題 :id=h-f1c848142a34
 
 実行中のMySQLサービスが読む設定ファイルを先に確認します。Windowsでは通常my.ini、他の環境ではmy.cnfなどを使い、場所はインストールや起動引数で決まり、データディレクトリとは限りません。
 

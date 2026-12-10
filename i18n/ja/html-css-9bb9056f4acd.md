@@ -23,7 +23,7 @@ Web ページの内容構造、フォーム、スタイルを学び、開発時�
 
 <a id="section-1"></a>
 
-# 第 1 章 HTML と CSS :id=h-a2285106b58f
+## 第 1 章 HTML と CSS :id=h-a2285106b58f
 
 HTML とは：HyperText Markup Language（ハイパーテキストマークアップ言語）の略です。普段見る Web ページはこれで記述され、HTML はページの内容と構造を定義します。
 
@@ -34,7 +34,7 @@ CSS とは：Cascading Style Sheets（カスケーディングスタイルシー
 
 <a id="section-2"></a>
 
-## 1. HTML の要素 :id=h-f12b2d002a13
+### 1. HTML の要素 :id=h-f12b2d002a13
 
 HTML は一連の要素（`elements`）から成ります。例えば、次のとおりです。
 
@@ -82,7 +82,7 @@ HTML は一連の要素（`elements`）から成ります。例えば、次の�
 
 <a id="section-3"></a>
 
-## 2. HTML のページ :id=h-cef4c9cc0660
+### 2. HTML のページ :id=h-cef4c9cc0660
 
 ここまで紹介した個々の HTML 要素は、完全な HTML ページの構成要素になります。
 
@@ -106,11 +106,11 @@ HTML は一連の要素（`elements`）から成ります。例えば、次の�
 
 <a id="section-4"></a>
 
-## 3. よく使う要素 :id=h-749873704944
+### 3. よく使う要素 :id=h-749873704944
 
-### 1）テキスト :id=h-27194da8f7b2
+#### 1）テキスト :id=h-27194da8f7b2
 
-#### Heading :id=h-1567707263ac
+##### Heading :id=h-1567707263ac
 
 ```html
 <h1>1号标题</h1>
@@ -121,13 +121,13 @@ HTML は一連の要素（`elements`）から成ります。例えば、次の�
 <h6>6号标题</h6>
 ```
 
-#### Paragraph :id=h-1603a541ab30
+##### Paragraph :id=h-1603a541ab30
 
 ```html
 <p>段落</p>
 ```
 
-#### List :id=h-82216a322882
+##### List :id=h-82216a322882
 
 順序なしリスト（unordered list）
 
@@ -171,7 +171,7 @@ HTML は一連の要素（`elements`）から成ります。例えば、次の�
 </ul>
 ```
 
-#### Anchor :id=h-39e513a01eff
+##### Anchor :id=h-39e513a01eff
 
 アンカー、ハイパーリンク
 
@@ -179,9 +179,9 @@ HTML は一連の要素（`elements`）から成ります。例えば、次の�
 <a href="网页地址">超链接文本</a>
 ```
 
-### 2）マルチメディア :id=h-498d75f4c32a
+#### 2）マルチメディア :id=h-498d75f4c32a
 
-#### Image :id=h-63e9a21fe8be
+##### Image :id=h-63e9a21fe8be
 
 ```html
 <img src="文件路径">
@@ -199,21 +199,21 @@ src には 3 種類の形式があります。
 
 - object URL。JavaScript と組み合わせて使います。
 
-#### Video :id=h-57742c04bc4b
+##### Video :id=h-57742c04bc4b
 
 ```html
 <video src="文件路径"></video>
 ```
 
-#### Audio :id=h-d092c1fe90db
+##### Audio :id=h-d092c1fe90db
 
 ```html
 <audio src="文件路径"></audio>
 ```
 
-### 3）フォーム :id=h-c7596abba6dd
+#### 3）フォーム :id=h-c7596abba6dd
 
-#### 役割と構文 :id=h-1a8c45148395
+##### 役割と構文 :id=h-1a8c45148395
 
 フォームはユーザーが入力した **データ** を **収集** し、**サーバーへ送信** します。
 
@@ -240,7 +240,7 @@ src には 3 種類の形式があります。
 - フォーム項目は、データを収集するさまざまな方法を提供します。
   - 通常のフォーム部品を送信データに含めるには、原則として空でない name が必要です。無効な部品、未選択のチェックボックスやラジオボタンなどは送信されず、name があるだけで必ず送られるわけではありません。
 
-#### よく使うフォーム項目 :id=h-e8023407856c
+##### よく使うフォーム項目 :id=h-e8023407856c
 
 テキスト入力欄
 
@@ -289,9 +289,9 @@ src には 3 種類の形式があります。
 
 <a id="section-5"></a>
 
-## 4. HTTP リクエスト :id=h-b0aa1ccb65cb
+### 4. HTTP リクエスト :id=h-b0aa1ccb65cb
 
-### 1）リクエストの構成 :id=h-fb6ce57a7090
+#### 1）リクエストの構成 :id=h-fb6ce57a7090
 
 以下は HTTP/1.1 リクエストのテキスト形式です。リクエスト行、ヘッダー、空行の後に任意の本文が続き、すべてのリクエストに本文があるわけではありません。HTTP/2、HTTP/3 の転送フレーム形式は異なります。
 
@@ -301,9 +301,9 @@ src には 3 種類の形式があります。
 
 telnet プログラムでテストできます。
 
-### 2）リクエストメソッドとデータ形式 :id=h-45af69c1a0da
+#### 2）リクエストメソッドとデータ形式 :id=h-45af69c1a0da
 
-#### GET リクエストの例 :id=h-7c79b517906a
+##### GET リクエストの例 :id=h-7c79b517906a
 
 ```
 GET /test2?name=%E5%BC%A0&age=20 HTTP/1.1
@@ -312,7 +312,7 @@ Host: localhost
 
 - %E5%BC%A0 は、文字「张」を URL エンコードした結果です。
 
-#### POST リクエストの例 :id=h-ea84220e83cf
+##### POST リクエストの例 :id=h-ea84220e83cf
 
 ```
 POST /test2 HTTP/1.1
@@ -329,7 +329,7 @@ application/x-www-form-urlencoded 形式の詳細：
 - 複数のパラメーターは & で区切ります。
 - フォームのエンコードでは「张」は %E5%BC%A0、空白は + になります。encodeURIComponent() の結果を手作業で連結するより、ブラウザーのフォーム送信や URLSearchParams で application/x-www-form-urlencoded データを生成してください。[URL 標準](https://url.spec.whatwg.org/#application/x-www-form-urlencoded)を参照してください。
 
-#### JSON リクエストの例 :id=h-f5e06406f056
+##### JSON リクエストの例 :id=h-f5e06406f056
 
 ```
 POST /test3 HTTP/1.1
@@ -361,7 +361,7 @@ JSON 配列の形式
 [元素1, 元素2, ...]
 ```
 
-#### multipart リクエストの例 :id=h-928182d2d324
+##### multipart リクエストの例 :id=h-928182d2d324
 
 ```
 POST /test2 HTTP/1.1
@@ -384,7 +384,7 @@ Content-Disposition: form-data; name="age"
 - 開始区切りは `--分隔符` です。
 - 終了区切りは `--分隔符--` です。
 
-#### データ形式のまとめ :id=h-5fe40a07e974
+##### データ形式のまとめ :id=h-5fe40a07e974
 
 クライアントからの送信
 
@@ -401,7 +401,7 @@ Content-Disposition: form-data; name="age"
 - Spring は application/x-www-form-urlencoded と multipart/form-data のデータを同じ方法で受信します。JavaBean のプロパティ名をリクエストパラメーター名に対応させればよいです。
 - Spring で application/json 形式のデータを受信するには、@RequestBody アノテーションと JavaBean を組み合わせます。
 
-### 3）session の仕組み :id=h-fc700102c3f0
+#### 3）session の仕組み :id=h-fc700102c3f0
 
 HTTP はステートレスで、セッションを別途利用する
 
@@ -449,7 +449,7 @@ i -->> -Client :
 end
 ```
 
-### 4）JWT の仕組み :id=h-fd284e53e42b
+#### 4）JWT の仕組み :id=h-fd284e53e42b
 
 JWT による認証の実装
 
@@ -493,11 +493,11 @@ Authorization: Bearer <access-token>
 
 <a id="section-6"></a>
 
-## 5. CSS :id=h-ea8e39d54d32
+### 5. CSS :id=h-ea8e39d54d32
 
 Cascading Style Sheets は Web ページの表現や表示を記述します。
 
-### 1）セレクター :id=h-6083ad8d88fa
+#### 1）セレクター :id=h-6083ad8d88fa
 
 - type セレクター：タグ名で一致させます（要素セレクター）。
 
@@ -505,13 +505,13 @@ Cascading Style Sheets は Web ページの表現や表示を記述します。
 
 - id セレクター：要素の id 属性で一致させます。
 
-### 2）プロパティと値 :id=h-10f5d043cfad
+#### 2）プロパティと値 :id=h-10f5d043cfad
 
 - background-color : red;
 - ...
 - display
 
-### 3）レイアウト :id=h-e146896582e1
+#### 3）レイアウト :id=h-e146896582e1
 
 レイアウトに関係する HTML 要素
 

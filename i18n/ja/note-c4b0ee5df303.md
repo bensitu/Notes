@@ -41,7 +41,7 @@ npm run build
 
 ## 実ブラウザーのテスト :id=h-0b9225425f2b
 
-別のターミナルでプロジェクトの説明に従ってJavaバックエンドを起動します。ブラウザーテストはフロントエンドの開発サーバーを起動します。
+ローカルの Java テスト用バックエンドをポート 8080 で起動したままにします。リポジトリのルートで新しい PowerShell を開き、テスト用パスワードにバックエンドの起動時と同じ値を設定して実行します。
 
 ```powershell
 Set-Location examples/taskboard/frontend
@@ -50,7 +50,7 @@ $env:APP_PASSWORD = 'local-demo-change-me'
 npm run test:e2e
 ```
 
-APP_PASSWORDはバックエンドと一致させます。LinuxのCIでは初回のブラウザーインストール時にplaywright install --with-deps chromiumで必要なシステム依存関係もインストールできます。
+ローカルでは、ポート 5173 で起動済みのこのサンプルの Vue 開発サーバーを Playwright が再利用します。空いていれば自動で起動します。CI ではこのポートを空けておきます。 Linux の CI では `npx playwright install --with-deps chromium` で Chromium とシステム依存関係をまとめてインストールできます。
 
 [task.spec.ts](examples/taskboard/frontend/e2e/task.spec.ts)は実際のバックエンドでパスワードログイン、タスクの作成と完了、ログアウト後のアクセス拒否を検証します。APIを偽の成功に差し替えないため、Cookie、プロキシ、CSRF設定の問題を検出できます。
 

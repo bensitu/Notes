@@ -70,11 +70,11 @@ Systematically learn Vue 2 binding, reactivity, components, routing, and state m
 
 <a id="section-1"></a>
 
-# 1. Vue fundamentals and principles :id=h-e11991c4bd73
+## 1. Vue fundamentals and principles :id=h-e11991c4bd73
 
 <a id="section-2"></a>
 
-## 1.1 Introduction to Vue :id=h-1c84f367c6c6
+### 1.1 Introduction to Vue :id=h-1c84f367c6c6
 
 - To use Vue, create a Vue instance and pass a configuration object.
 - The demo container still follows HTML syntax, with some special Vue syntax mixed in.
@@ -116,7 +116,7 @@ Example explanations:
 
 <a id="section-3"></a>
 
-## 1.2 Template syntax :id=h-e96fd73b52d5
+### 1.2 Template syntax :id=h-e96fd73b52d5
 
 Vue template syntax has two main categories:
 
@@ -165,7 +165,7 @@ Example explanations:
 
 <a id="section-4"></a>
 
-## 1.3 Data binding :id=h-0543ffa8f7aa
+### 1.3 Data binding :id=h-0543ffa8f7aa
 
 Vue has two data-binding modes:
 
@@ -209,7 +209,7 @@ Example explanations:
 
 <a id="section-5"></a>
 
-## 1.4 Two forms of el and data :id=h-f5b34506063c
+### 1.4 Two forms of el and data :id=h-f5b34506063c
 
 Two ways to specify el
 
@@ -272,7 +272,7 @@ Example explanations:
 
 <a id="section-6"></a>
 
-## 1.5 MVVM in Vue :id=h-a3554dd373e5
+### 1.5 MVVM in Vue :id=h-a3554dd373e5
 
 - M: Model—the data in data
 - V: View—the template code
@@ -280,7 +280,7 @@ Example explanations:
 
 <a id="section-7"></a>
 
-## 1.6 Data proxies :id=h-a990fe752554
+### 1.6 Data proxies :id=h-a990fe752554
 
 > Understanding data proxies requires JavaScript knowledge: Object.defineProperty(), property flags, descriptors, getters, setters, and so on.
 
@@ -323,7 +323,7 @@ Example explanations:
 
 > Printed result
 
-![Example illustration](Resources/vue2/09b4bf67bb7843388fecd7da1572901f.png)
+![The console shows the value John and the writable, enumerable and configurable flags.](Resources/vue2/09b4bf67bb7843388fecd7da1572901f.png)
 
 **Object.defineProperty**(obj, prop, descriptor)
 
@@ -509,7 +509,7 @@ Example explanations:
 
 Print the newly created vm in the console.
 
-![Example illustration](Resources/vue2/ea14682958924e37bf950f3960ee998e.png)
+![The Vue instance exposes name and address in the console.](Resources/vue2/ea14682958924e37bf950f3960ee998e.png)
 
 The configured data is bound to vm. To state the result first: Vue proxies name and address from \_data onto vm itself.
 
@@ -517,7 +517,7 @@ The configured data is bound to vm. To state the result first: Vue proxies name 
 
 First, \_data is the property on vm shown below.
 
-![Example illustration](Resources/vue2/bc4efbf50f414b1a9c1db2ff3581d228.png)
+![The instance’s _data property points to the observed data object.](Resources/vue2/bc4efbf50f414b1a9c1db2ff3581d228.png)
 
 Where does \_data come from?
 
@@ -561,13 +561,13 @@ Example explanations:
 
 1. We defined data in the Vue initialization options.
 
-![Example illustration](Resources/vue2/e0051173ac224b408d037fda33de6410.png)
+![Comparing vm._data with the supplied data object returns true.](Resources/vue2/e0051173ac224b408d037fda33de6410.png)
 
 > It prints true, showing they are the same object.
 
 Back to proxies: values in **vm.\_data** are proxied onto vm itself, letting vm.name replace **vm.\_data.name**. This is Vue data proxying.
 
-![Example illustration](Resources/vue2/66b4020fbc5143aa8ddf3f6fd86af0ea.png)
+![Reading the school name and address through vm and vm._data gives matching values.](Resources/vue2/66b4020fbc5143aa8ddf3f6fd86af0ea.png)
 
 All this uses Object.defineProperty(). Let us simulate the process.
 
@@ -590,11 +590,11 @@ In interpolation, {{ name }} corresponds to {{ vm.name }}. Without the proxy, in
 
 Here is a diagram by Zhang Tianyu of Shangguigu (I highly recommend his clear lessons).
 
-![Example illustration](Resources/vue2/8ccad88c5e40497587dadb3db07e1821.png)
+![Vue 2 forwards property access on the instance to the corresponding fields in _data.](Resources/vue2/8ccad88c5e40497587dadb3db07e1821.png)
 
 <a id="section-8"></a>
 
-## 1.7 Event handling :id=h-1cebd44af052
+### 1.7 Event handling :id=h-1cebd44af052
 
 Basic event usage:
 
@@ -680,7 +680,7 @@ Example explanations:
 
 <a id="section-9"></a>
 
-## 1.8 Keyboard events :id=h-615e4918a5b0
+### 1.8 Keyboard events :id=h-615e4918a5b0
 
 Keyboard-event shorthand: @keydown, @keyup
 
@@ -721,7 +721,7 @@ Example explanations:
 
 <a id="section-10"></a>
 
-## 1.9 Computed properties :id=h-829c65b71d65
+### 1.9 Computed properties :id=h-829c65b71d65
 
 - Definition: derive a needed property from existing properties.
 - Mechanism: uses the getters and setters provided by Object.defineProperty.
@@ -780,7 +780,7 @@ Example explanations:
 4. When is set called? When fullName is modified.
 5. Modify fullName in the console to observe this.
 
-![Example illustration](Resources/vue2/0acfc64ee54d44418ff0a2750a6c4ffd.png)
+![Assigning fullName in the console updates the separate name fields and the displayed full name.](Resources/vue2/0acfc64ee54d44418ff0a2750a6c4ffd.png)
 
 > Computed-property shorthand
 
@@ -815,7 +815,7 @@ Example explanations:
 
 <a id="section-11"></a>
 
-## 1.10 Watchers :id=h-1cbcc016405c
+### 1.10 Watchers :id=h-1cbcc016405c
 
 The watch option:
 
@@ -967,7 +967,7 @@ Example explanations:
 4. 'numbers.a': {; handler() {; console.log('a changed'); } }
 5. Watch all properties in a nested structure
 
-![Example illustration](Resources/vue2/b5a0d88990404a5e90bea2788788ec39.png)
+![After a nested field changes, the page shows 200 and the console reports a change to numbers.](Resources/vue2/b5a0d88990404a5e90bea2788788ec39.png)
 
 > Watcher shorthand
 
@@ -1059,9 +1059,9 @@ Example explanations:
 
 <a id="section-12"></a>
 
-## 1.11 Style binding :id=h-0530418fc493
+### 1.11 Style binding :id=h-0530418fc493
 
-### **Class styles** :id=h-f5504096352f
+#### **Class styles** :id=h-f5504096352f
 
 Syntax: :class="xxx", where xxx is a string, object, or array.
 
@@ -1177,7 +1177,7 @@ Example explanations:
 1. Prepare a container
 2. Class binding with an object: known style names and count, with dynamically determined use
 
-### **Inline styles** :id=h-5565c1a19ede
+#### **Inline styles** :id=h-5565c1a19ede
 
 Two forms: object and array
 
@@ -1242,9 +1242,9 @@ Example explanations:
 
 <a id="section-13"></a>
 
-## 1.12 Conditional rendering :id=h-e27fbc2e3e34
+### 1.12 Conditional rendering :id=h-e27fbc2e3e34
 
-### v-if :id=h-fa7d81ae92c1
+#### v-if :id=h-fa7d81ae92c1
 
 - Syntax:
 
@@ -1312,7 +1312,7 @@ Example explanations:
 5. Only one condition is needed instead of several.
 6. The idea resembles event delegation.
 
-### **v-show** :id=h-25c217cabf44
+#### **v-show** :id=h-25c217cabf44
 
 - Syntax: v-show="expression"
 - Suitable for frequent switching
@@ -1338,9 +1338,9 @@ Example explanations:
 
 <a id="section-14"></a>
 
-## 1.13 List rendering :id=h-2d652a494f1a
+### 1.13 List rendering :id=h-2d652a494f1a
 
-### v-for directive :id=h-4379a31173aa
+#### v-for directive :id=h-4379a31173aa
 
 - Displays list data
 - Syntax: v-for="(item, index) in xxx" :key="yyy"
@@ -1408,7 +1408,7 @@ Example explanations:
 3. Iterate a string
 4. Repeat a specified number of times
 
-### **How key works** :id=h-e66d64abc180
+#### **How key works** :id=h-e66d64abc180
 
 What does key do in Vue? (Its internal mechanism)
 
@@ -1424,17 +1424,17 @@ key identifies a virtual DOM node.
 
 First, some background: what is real DOM? How do real DOM and virtual DOM differ? How can code represent real DOM and virtual DOM?
 
-#### Real `DOM` and its parsing process :id=h-e622237fcab3
+##### Real `DOM` and its parsing process :id=h-e622237fcab3
 
 Reference from user Superhero: [https://juejin.cn/post/6844903895467032589](https://juejin.cn/post/6844903895467032589)
 
 `webkit` rendering engine workflow
 
-![img](Resources/vue2/b32d88931ee775d57b382d7585de3ad8.png)
+![In the WebKit diagram the DOM tree and style rules feed the render tree, followed by layout, painting and display.](Resources/vue2/b32d88931ee775d57b382d7585de3ad8.png)
 
 > Chinese version
 
-![img](Resources/vue2/cd1757feee540ef20c50b81af16d75ca.jpg)
+![Chinese-labelled diagram showing how parsed HTML and CSS determine layout and painting.](Resources/vue2/cd1757feee540ef20c50b81af16d75ca.jpg)
 
 Browser rendering engines broadly follow five steps: build the `DOM` tree -> create `Style Rules` -> build the `Render` tree -> `Layout` -> `Painting`.
 
@@ -1464,7 +1464,7 @@ Browser rendering engines broadly follow five steps: build the `DOM` tree -> cre
 
 **3. What matters in `CSS` parsing?** `CSS` selectors are matched right to left; greater nesting slows matching.
 
-\*\*4. What is the cost of `JS` operating on real `DOM`?\*\* Traditional DOM manipulation can greatly affect performance. Frequent DOM changes cause reflow and repaint, requiring repeated layout calculations, rearrangement, and painting, with substantial overhead. Direct real-`DOM` manipulation can perform poorly; let us demonstrate.
+Compare two update strategies in the console. The first loop repeatedly writes to the same DOM element. The second computes a value in memory and writes to the element once.
 
 ```html
 <div id="app"></div>
@@ -1496,21 +1496,17 @@ Example explanations:
 
 1. Get the DIV element
 2. Real DOM operations
-3. Virtual DOM operations
+3. Write the final computed value once
 
-![Example illustration](Resources/vue2/0740cb16f1354358bed6ef638b90ebfe.png)
+![The console shows timings for the two update strategies in this demonstration.](Resources/vue2/0740cb16f1354358bed6ef638b90ebfe.png)
 
-> The results show poor performance for real DOM manipulation, so maximize reuse and reduce DOM operations.
+> The two loops differ in the number of DOM writes. Their timings illustrate the cost of repeated writes. Both loops use the browser directly.
 
-#### **Benefits of virtual DOM** :id=h-1ddd0ea78be0
+##### **Benefits of virtual DOM** :id=h-1ddd0ea78be0
 
-```
-虚拟 `DOM` 就是为了解决浏览器性能问题而被设计出来的。如前，若一次操作中有 10 次更新 `DOM` 的动作，虚拟 `DOM` 不会立即操作 `DOM`，而是将这 10 次更新的 `diff` 内容保存到本地一个 `JS` 对象中，最终将这个 `JS` 对象一次性 `attch` 到 `DOM` 树上，再进行后续操作，避免大量无谓的计算量。所以，用 `JS` 对象模拟 `DOM` 节点的好处是，页面的更新可以先全部反映在 `JS` 对象(虚拟 `DOM` )上，操作内存中的 `JS` 对象的速度显然要更快，等更新完成后，再将最终的 `JS` 对象映射成真实的 `DOM`，交由浏览器去绘制。
+Vue 2’s render function produces a tree of virtual nodes. When data changes, Vue compares the old and new nodes and applies the necessary changes to the real DOM. A stable key identifies the same record across list updates.
 
-虽然这一个虚拟 DOM 带来的一个优势，但并不是全部。虚拟 DOM 最大的优势在于抽象了原本的渲染过程，实现了跨平台的能力，而不仅仅局限于浏览器的 DOM，可以是安卓和 IOS 的原生组件，可以是近期很火热的小程序，也可以是各种GUI。
-
-回到最开始的问题，虚拟 DOM 到底是什么，说简单点，就是一个普通的 JavaScript 对象，包含了 `tag`、`props`、`children` 三个属性。
-```
+The example below uses `tag`, `props` and `children` to build a simplified node and turn it into a page element. [Vue 2 render functions](https://v2.vuejs.org/v2/guide/render-function.html)
 
 > Next, implement a virtual DOM manually.
 >
@@ -1522,7 +1518,7 @@ Example explanations:
 
 **Algorithm implementation**
 
-\*\*(1)\*\* Represent a DOM tree with JS objects:
+(1) Represent a DOM tree with JS objects:
 
 ```html
 <div id="virtual-dom">
@@ -1575,9 +1571,9 @@ let ul = el('div', { id: 'Virtual DOM' }, [
 
 `ul` now represents a `DOM` structure with `JavaScript` objects. Printing `ul` shows this structure:
 
-![Example illustration](Resources/vue2/9fb2a6336a61477c8ea39677716d1f52.png)
+![The expanded Element object shows its tagName, props and children.](Resources/vue2/9fb2a6336a61477c8ea39677716d1f52.png)
 
-\*\*(2)\*\* Convert the object-based virtual DOM into real DOM, using native JavaScript DOM methods.
+(2) Convert the object-based virtual DOM into real DOM, using native JavaScript DOM methods.
 
 ```js
 /* See note 1 below. */
@@ -1624,7 +1620,7 @@ document.body.appendChild(ulRoot);
 
 The page's `body` now contains a real `DOM` structure, as shown below:
 
-![Example illustration](Resources/vue2/41bf566f214f4c1f943b9a3dddfc6f19.png)
+![Three list items appear on the page beside their ul and li nodes in DevTools.](Resources/vue2/41bf566f214f4c1f943b9a3dddfc6f19.png)
 
 > Now that we know virtual DOM's benefits and virtual DOM implementation, we can discuss key.
 >
@@ -1697,7 +1693,7 @@ Example explanations:
 6. For virtual DOM children, recursively build DOM nodes
 7. For text, create a text node
 
-#### **The role of key in virtual DOM** :id=h-f561e54fd28e
+##### **The role of key in virtual DOM** :id=h-f561e54fd28e
 
 key identifies a virtual DOM object. When data changes, Vue generates new virtual DOM from the new data. Vue then compares the new virtual DOM with the old virtual DOM according to these rules:
 
@@ -1709,7 +1705,7 @@ key identifies a virtual DOM object. When data changes, Vue generates new virtua
 
 > That is the simplest explanation of key. Further study involves one of Vue's core mechanisms, the diff algorithm, discussed later.
 
-### Potential problems with index as key: :id=h-3f8328b42976
+#### Potential problems with index as key: :id=h-3f8328b42976
 
 **If operations disrupt ordering, such as inserting or deleting in reverse order:**
 
@@ -1780,7 +1776,7 @@ Initial virtual DOM
 
 **Convert virtual DOM into real DOM**
 
-![Example illustration](Resources/vue2/ac320c177da8496785f7b94e54dd938a.png)
+![Before insertion, each of the three people has an input field on the same row.](Resources/vue2/ac320c177da8496785f7b94e54dd938a.png)
 
 `this.persons.unshift({ id: '004', name: '老刘', age: 40 })`
 
@@ -1813,13 +1809,13 @@ New virtual DOM
 
 **Convert virtual DOM into real DOM**
 
-![Example illustration](Resources/vue2/2ec092bf1dca430c9d9b7bf932587501.png)
+![Adding Lao Liu at the start shifts the previous three rows down.](Resources/vue2/2ec092bf1dca430c9d9b7bf932587501.png)
 
 With index as key, Vue reuses nodes by position, updates content, and adds/removes nodes as needed; it does not recreate every node. After reordering, input and child-component state may follow positions rather than original data. Prefer a stable, unique business ID.
 
 > A diagram from Shangguigu
 
-![Example illustration](Resources/vue2/ec80a7ae139642d09d70e77ca37e0a52.png)
+![With array indexes as keys, inserting a row at the top associates the same keys with different people.](Resources/vue2/ec80a7ae139642d09d70e77ca37e0a52.png)
 
 **If the structure also contains input DOM elements:**
 
@@ -1827,20 +1823,20 @@ Incorrect DOM updates can cause display problems.
 
 > This causes actual page errors, not merely wasted performance.
 
-![Example illustration](Resources/vue2/c89eb1802c7a4698ba5b14ab0ab654d8.png)
+![After insertion, Zhang San’s input appears next to Lao Liu and the later values are shifted as well.](Resources/vue2/c89eb1802c7a4698ba5b14ab0ab654d8.png)
 
-### Conclusion: :id=h-2898bf117fd4
+#### Conclusion: :id=h-2898bf117fd4
 
 - Prefer each record's unique identifier as key, such as an ID, phone number, identity-card number, or student number.
 - index is acceptable for display-only lists when there are no order-disrupting operations such as reverse insertion or deletion.
 
 > A Shangguigu diagram showing proper key usage
 
-![Example illustration](Resources/vue2/e5b3f8a66d7441e5bcff0a2525266759.png)
+![Person IDs match old and new rows so the new row is created and existing inputs stay with their records.](Resources/vue2/e5b3f8a66d7441e5bcff0a2525266759.png)
 
 <a id="section-15"></a>
 
-## 1.14 How Vue observes data :id=h-30e0a183c7dd
+### 1.14 How Vue observes data :id=h-30e0a183c7dd
 
 An introductory example:
 
@@ -1894,10 +1890,10 @@ Example explanations:
 
 Clicking to update Ma Dongmei's information does not change the displayed data.
 
-![Example illustration](Resources/vue2/6f16b316d8824ca897e55c70884463de.png)
+![After an array entry is assigned by index, the displayed people list still shows the old record.](Resources/vue2/6f16b316d8824ca897e55c70884463de.png)
 
 Look at the console:
-![Insert image description here](Resources/vue2/145a2298bba942c78f8d23f03fb21bdf.png)
+![The first record has changed in the console while the list on the left still shows its old value.](Resources/vue2/145a2298bba942c78f8d23f03fb21bdf.png)
 
 The console data changed, showing Vue did not observe this change.
 
@@ -1942,7 +1938,7 @@ Example explanations:
 1. Prepare a container
 2. Disable Vue's production tip at startup.
 
-![Example illustration](Resources/vue2/024cbd8a706c451e9a1f6cc3916e426e.png)
+![The diagram compares the original data object with the getters and setters added by Vue 2.](Resources/vue2/024cbd8a706c451e9a1f6cc3916e426e.png)
 
 > After template processing: calling set triggers template processing -> new virtual DOM -> comparison of old/new DOM -> page update.
 
@@ -1990,7 +1986,7 @@ Example explanations:
 3. Collect all object properties into an array
 4. Iterate
 
-![Example illustration](Resources/vue2/250a6e7fa0da45608997f2688e143d45.png)
+![The expanded Observer shows getters and setters for name and address.](Resources/vue2/250a6e7fa0da45608997f2688e143d45.png)
 
 **Using Vue.set**
 
@@ -2045,7 +2041,7 @@ Example explanations:
 
 Vue.set() and vm.$set have a limitation:
 
-![Example illustration](Resources/vue2/954f0312289748c189bac545b4463c63.png)
+![The Vue.set warning excludes Vue instances and their root data objects as targets.](Resources/vue2/954f0312289748c189bac545b4463c63.png)
 
 > Namely, vm and \_data
 
@@ -2101,13 +2097,13 @@ Example explanations:
 1. Prepare a container
 2. Disable Vue's production tip at startup.
 
-![Example illustration](Resources/vue2/b2f270e6fed4408fb6709e960aea7953.png)
+![The expanded hobby array lists its indexed items and an observer marker on the array object.](Resources/vue2/b2f270e6fed4408fb6709e960aea7953.png)
 
 > Thus vm.\_data.student.hobby\[0] = 'aaa' // Does not work
 >
 > Vue arrays do not have getters/setters for these indexes, so the change is not detected and the page does not update.
 
-![Example illustration](Resources/vue2/0e4c3d70f3e3492baaa2f391b0c26ec0.png)
+![Assigning the first hobby by index changes the console value while the page still lists the old hobby.](Resources/vue2/0e4c3d70f3e3492baaa2f391b0c26ec0.png)
 
 If Vue cannot observe array changes through getters and setters, how does it observe them?
 
@@ -2115,7 +2111,7 @@ Vue wraps common array-mutating methods to observe arrays.
 
 Explanation from Vue's official site:
 
-![Example illustration](Resources/vue2/b003a83d94dd44e0ae93a87da8ab43d9.png)
+![The Vue 2 guide lists observed array mutations, including push, splice, sort and reverse.](Resources/vue2/b003a83d94dd44e0ae93a87da8ab43d9.png)
 
 **Review:**
 
@@ -2151,7 +2147,7 @@ How Vue observes data:
 
 <a id="section-16"></a>
 
-## 1.15 Collecting form data :id=h-c4c4fce3c23b
+### 1.15 Collecting form data :id=h-c4c4fce3c23b
 
 For <input type="text"/>, v-model collects value, the user's input.
 
@@ -2284,7 +2280,7 @@ Example explanations:
 
 1. Prepare a container
 
-![Example illustration](Resources/vue2/74583240fa094967b19441921634b304.png)
+![The form and Vue DevTools show how checked options correspond to the array values.](Resources/vue2/74583240fa094967b19441921634b304.png)
 
 > Three v-model modifiers:
 >
@@ -2296,7 +2292,7 @@ Example explanations:
 
 <a id="section-17"></a>
 
-## 1.16 Filters (lower priority) :id=h-71ac16a83a91
+### 1.16 Filters (lower priority) :id=h-71ac16a83a91
 
 Definition: format data before displaying it, suitable for simple processing logic.
 
@@ -2373,7 +2369,7 @@ Example explanations:
 
 <a id="section-18"></a>
 
-## 1.17 Built-in directives :id=h-84208dd89593
+### 1.17 Built-in directives :id=h-84208dd89593
 
 **v-text:** (less frequently used)
 
@@ -2545,7 +2541,7 @@ Example explanations:
 
 <a id="section-19"></a>
 
-## 1.18 Custom directives :id=h-ddba23dcec10
+### 1.18 Custom directives :id=h-ddba23dcec10
 
 Requirement 1: define v-big, similar to v-text but multiplying the bound number by 10.
 
@@ -2695,15 +2691,15 @@ Example explanations:
 
 <a id="section-20"></a>
 
-## 1.19 Lifecycle :id=h-b23671dde004
+### 1.19 Lifecycle :id=h-b23671dde004
 
-### Introduction to the lifecycle :id=h-b94e2371bd85
+#### Introduction to the lifecycle :id=h-b94e2371bd85
 
 A Vue instance has a complete lifecycle: new Vue(), event (.once) and lifecycle initialization, template compilation, DOM mounting -> rendering, updates -> rendering, unmounting, and so on. This sequence is the Vue lifecycle.
 
 First, a diagram from Shangguigu:
 
-![Example illustration](Resources/vue2/e4a8169c832443f2a78c6a1ae42a87b3.png)
+![Vue 2’s lifecycle diagram places the hooks in order from creation and mounting to updates and destruction.](Resources/vue2/e4a8169c832443f2a78c6a1ae42a87b3.png)
 
 1. **beforeCreate (before creation)**: data observation (getters/setters) and event initialization have not started. Reactive data tracking and event/watcher are not set up; data, computed, watch, and methods are unavailable.
 2. **created (after creation)**: the instance and its data, computed, watch, methods, and other options are initialized. Rendered nodes are not mounted in the DOM, so `$el` is unavailable.
@@ -2716,17 +2712,17 @@ First, a diagram from Shangguigu:
 
 > Now examine the large box in the diagram's center.
 
-![Example illustration](Resources/vue2/bf970362485848798ab093430b4162b8.png)
+![Before mounting, the el and template branches determine when mounting starts and which template is compiled.](Resources/vue2/bf970362485848798ab093430b4162b8.png)
 
 First check for the **el** option. Without it, call vm.$mount(el); without either, mounting waits and the original container remains visible. With **el**, check for template. If absent, compile the el container as the Vue template. Compare the following images.
 
 Before compilation:
 
-![Example illustration](Resources/vue2/d2242a275b1c4abe98fbcf9623ff8152.png)
+![Before compilation, the heading still contains the literal double-brace expression.](Resources/vue2/d2242a275b1c4abe98fbcf9623ff8152.png)
 
 After compilation:
 
-![Example illustration](Resources/vue2/2c59b4bb3820404f87adf366e8582f91.png)
+![After mounting, the heading shows 1 on the page and in DevTools.](Resources/vue2/2c59b4bb3820404f87adf366e8582f91.png)
 
 What is template for?
 
@@ -2734,9 +2730,9 @@ What is template for?
 
 If the el container is empty but the Vue instance provides template, that template is compiled into virtual DOM, then virtual DOM becomes real DOM inserted into the page. Think of template as replacing the el container's content.
 
-![Example illustration](Resources/vue2/b6de87cd2e44480a8cbe1ec82b867ca3.png)
+![The HTML file contains an empty mount element with the id root.](Resources/vue2/b6de87cd2e44480a8cbe1ec82b867ca3.png)
 
-![Example illustration](Resources/vue2/23762cb8feb340449fb0033abcff0a6d.png)
+![The instance’s template defines a heading for n and a button that increments it.](Resources/vue2/23762cb8feb340449fb0033abcff0a6d.png)
 
 **Case 2: no template**
 
@@ -2744,9 +2740,9 @@ Without template, compile the el container to virtual DOM, then continue the lif
 
 <a id="section-21"></a>
 
-## 1.20 Non-single-file components :id=h-5e61a2bbd043
+### 1.20 Non-single-file components :id=h-5e61a2bbd043
 
-### Basic usage :id=h-f4705c779923
+#### Basic usage :id=h-f4705c779923
 
 Three steps for using Vue components:
 
@@ -2945,7 +2941,7 @@ Example explanations:
 2. Step 3: write component elements
 3. Step 3: write component elements
 
-### **Points to note:** :id=h-2332f13c3820
+#### **Points to note:** :id=h-2332f13c3820
 
 Component names:
 
@@ -2977,7 +2973,7 @@ A shorthand:
 
 const school = Vue.extend(options) can be shortened to const school = options.
 
-### Nested components :id=h-e6753be9eec9
+#### Nested components :id=h-e6753be9eec9
 
 This is straightforward; see the code:
 
@@ -3075,7 +3071,7 @@ Example explanations:
 8. Create vm
 9. Register components locally
 
-### VueComponent :id=h-dd997785166f
+#### VueComponent :id=h-dd997785166f
 
 - The school component is essentially a constructor named VueComponent, generated by Vue.extend rather than defined by the developer.
 - Write <school/> or <school></school>. During parsing, Vue creates the school instance; Vue executes new VueComponent(options) for us.
@@ -3087,18 +3083,18 @@ Example explanations:
 
 Where Vue manages VueComponent
 
-![Example illustration](Resources/vue2/4039bc27eaff4463be9dd5c037993b77.png)
+![The console shows two VueComponent instances in the $children list.](Resources/vue2/4039bc27eaff4463be9dd5c037993b77.png)
 
-### An important built-in relationship :id=h-6d9bb4f71112
+#### An important built-in relationship :id=h-6d9bb4f71112
 
 - An important built-in relationship: VueComponent.prototype.**proto** === Vue.prototype
 - This lets component instances (vc) access properties and methods on the Vue prototype.
 
-![Example illustration](Resources/vue2/9f3398cb2cfb4b169951adb53236ad60.png)
+![The prototype chain connects a component instance, VueComponent.prototype and Vue.prototype.](Resources/vue2/9f3398cb2cfb4b169951adb53236ad60.png)
 
 <a id="section-22"></a>
 
-## 1.21 Single-file components :id=h-1a3d9bc8e286
+### 1.21 Single-file components :id=h-1a3d9bc8e286
 
 A single-file component puts a component's code in a .vue file. Webpack processes it into HTML, CSS, and JavaScript.
 
@@ -3233,11 +3229,11 @@ Example explanations:
 
 <a id="section-23"></a>
 
-# 2. Vue scaffolding, custom events, slots, and advanced topics :id=h-da7b0c7cba20
+## 2. Vue scaffolding, custom events, slots, and advanced topics :id=h-da7b0c7cba20
 
 <a id="section-24"></a>
 
-## 2.1 Scaffolding :id=h-87f55ae3a1a8
+### 2.1 Scaffolding :id=h-87f55ae3a1a8
 
 > Prerequisites:
 >
@@ -3253,7 +3249,7 @@ Example explanations:
 >
 > npm run serve
 
-### Scaffold file structure :id=h-8606faaa97f7
+#### Scaffold file structure :id=h-8606faaa97f7
 
 ```
 ├── node_modules
@@ -3274,7 +3270,7 @@ Example explanations:
 ├── package-lock.json：包版本控制文件
 ```
 
-### Scaffold demo :id=h-96a5e57fc61a
+#### Scaffold demo :id=h-96a5e57fc61a
 
 components:
 
@@ -3335,7 +3331,7 @@ new Vue({
 
 Next, examine the render function in main.js in detail.
 
-### render function :id=h-b82353325fdb
+#### render function :id=h-b82353325fdb
 
 > A brief aside:
 
@@ -3357,7 +3353,7 @@ from 'vue' needs no `'./'` because third-party resolution in node_modules is alr
 
 When importing a third-party library, its package.json determines which file is loaded.
 
-![Example illustration](Resources/vue2/de478c338b1643d4898b8eddbf489197.png)
+![The module field in package.json points to dist/vue.runtime.esm.js.](Resources/vue2/de478c338b1643d4898b8eddbf489197.png)
 
 module determines the imported file.
 
@@ -3377,7 +3373,7 @@ new Vue({
 
 Running this produces the following error:
 
-![Example illustration](Resources/vue2/b2b8ecbfb1784360a12057d3c019a726.png)
+![The console warns that the runtime-only build has no template compiler.](Resources/vue2/b2b8ecbfb1784360a12057d3c019a726.png)
 
 The error says the runtime-only Vue build has no template compiler.
 
@@ -3410,7 +3406,7 @@ Example explanations:
 5. render solves the lack of template compilation in runtime-only Vue.
 6. createElement creates concrete elements.
 
-![Example illustration](Resources/vue2/4c32e5e48f2d493a94976a4810abc5fd.png)
+![The page rendered by the render function displays hello.](Resources/vue2/4c32e5e48f2d493a94976a4810abc5fd.png)
 
 Since render does not use this, it can be shortened to an arrow function.
 
@@ -3492,12 +3488,12 @@ Differences between Vue builds
   - vue.runtime.xxx.js is the runtime Vue build: core functionality only, without the template compiler.
 - Without a compiler, vue.runtime.xxx.js cannot use the template option. Specify content using the createElement function passed to render.
 
-### Change the scaffold's default configuration :id=h-6508711ced43
+#### Change the scaffold's default configuration :id=h-6508711ced43
 
 - vue inspect > output.js shows the Vue scaffold's default configuration.
 - Customize with vue.config.js. Details: [https://cli.vuejs.org/zh](https://cli.vuejs.org/zh)
 
-### index.html in the scaffold :id=h-68e2a818f6c8
+#### index.html in the scaffold :id=h-68e2a818f6c8
 
 ```html
 <!DOCTYPE html>
@@ -3540,9 +3536,9 @@ Example explanations:
 
 <a id="section-25"></a>
 
-## 2.2 Miscellaneous Vue concepts :id=h-f266ec2fa3c1
+### 2.2 Miscellaneous Vue concepts :id=h-f266ec2fa3c1
 
-### ref attribute :id=h-c2924789fa5e
+#### ref attribute :id=h-c2924789fa5e
 
 - Registers reference information for an element or child component, as an alternative to id.
 - On HTML elements, it returns the real DOM element; on components, it returns the component instance (vc).
@@ -3592,7 +3588,7 @@ Example explanations:
 3. Real DOM element
 4. School component instance (vc)
 
-### props option :id=h-41f6ef90aaa4
+#### props option :id=h-41f6ef90aaa4
 
 1. Allows components to receive externally supplied data
 
@@ -3607,18 +3603,13 @@ Example explanations:
    3. Third form (type, required status, and default value):
 
       ```js
+      const componentOptions = {
+        props: {
+          name: { type: String, required: true },
+          greeting: { type: String, default: 'Hello' }
+        }
+      };
       ```
-
-const componentOptions = {
-props:{
-name:{
-type:String, // See note 1 below.
-required:true, // See note 2 below.
-default:'Lao Wang' // See note 3 below.
-}
-}
-};
-\`\`\`
 
 Example explanations:
 
@@ -3725,7 +3716,7 @@ Example explanations:
 1. Simplest form: props: \['name', 'age']
 2. Required
 
-### Mixins :id=h-239b26aa430a
+#### Mixins :id=h-239b26aa430a
 
 Mixins flexibly distribute reusable Vue component functionality. A mixin object can contain any component options. When a component uses it, all its options merge into the component's own options.
 
@@ -3844,7 +3835,7 @@ vm.conflicting() // => "from self"
 
 > Global mixins are not recommended.
 
-### Plugins :id=h-3f36b708810c
+#### Plugins :id=h-3f36b708810c
 
 Plugins usually add global Vue functionality. Their scope is not strictly limited.
 
@@ -3967,7 +3958,7 @@ Example explanations:
 
 Other components can then use the plugin's features.
 
-### Scoped styles :id=h-819df990ff37
+#### Scoped styles :id=h-819df990ff37
 
 1. Purpose: apply styles locally to prevent conflicts.
 2. Syntax: `<style scoped>`
@@ -3985,39 +3976,18 @@ Concrete example:
 </style>
 ```
 
-### TodoList example summary :id=h-cf7ca991ea78
+#### TodoList example summary :id=h-cf7ca991ea78
 
-1. Component-based coding workflow:
-
-   ```
-   (1).拆分静态组件：组件要按照功能点拆分，命名不要与html元素冲突。
-
-   (2).实现动态组件：考虑好数据的存放位置，数据是一个组件在用，还是一些组件在用：
-
-           1).一个组件在用：放在组件自身即可。
-
-           2). 一些组件在用：放在他们共同的父组件上（<span style="color:red">状态提升</span>）。
-
-   (3).实现交互：从绑定事件开始。
-   ```
-
-2. props is suitable for:
-
-   ```
-   (1).父组件 ==> 子组件 通信
-
-   (2).子组件 ==> 父组件 通信（要求父先给子一个函数）
-   ```
-
-3. Remember when using v-model: its bound value must not come from props, because props must not be modified!
-
-4. If props passes an object, modifying its properties does not cause a Vue error, but is not recommended.
+1. Split components by function and choose names distinct from native HTML elements.
+2. Keep local state in the component that uses it. Put shared state in the nearest common parent and pass it down through props.
+3. A child can emit an event or call a callback supplied by its parent to request an update.
+4. Bind v-model to writable local state. Let the component that owns an object prop update its nested properties as well.
 
 <a id="section-26"></a>
 
-## 2.3 Browser local storage :id=h-d3bd6553c6d5
+### 2.3 Browser local storage :id=h-d3bd6553c6d5
 
-### Cookie :id=h-e1a7251daccc
+#### Cookie :id=h-e1a7251daccc
 
 Cookies were the earliest proposed local-storage mechanism. Previously, servers could not tell whether two network requests came from the same user; cookies addressed this. A cookie is a string of no more than 4 KB stored in the user's browser. It consists of a Name, a Value, and optional attributes controlling lifetime, security, and scope. Cookies for different domains are independent. The browser decides whether to send a cookie according to Domain, Path, Secure, SameSite, expiration, request credentials, and other rules; it does not send every cookie for the current domain.
 
@@ -4035,7 +4005,7 @@ On a client's first request, the server sends an authentication cookie in a resp
 
 Later eligible requests carry a Cookie header. The server must still validate the session identifier and expiry; receiving a cookie alone does not prove a signed-in identity.
 
-![Insert image description here](Resources/vue2/e29b7e0bef784bc5b6b8ed50b0d8a509.png)
+![The server sets a cookie in its response and the browser sends it back on a matching request.](Resources/vue2/e29b7e0bef784bc5b6b8ed50b0d8a509.png)
 
 **Cookie security boundaries**
 
@@ -4043,7 +4013,7 @@ Cookies are client input requiring validation. HttpOnly blocks page JavaScript a
 
 > Note: never store important private data in cookies, such as user identity information or passwords!
 
-### Session :id=h-0d0817606198
+#### Session :id=h-0d0817606198
 
 A session is another mechanism for tracking client state. Cookies reside in the client browser, whereas sessions reside on the server. When a browser accesses the server, it records client information there in some form: this is a session. Later visits can look up the client's state from that session. A session is not a special cookie; a cookie can hold the identifier used to look up a server-side session. Cookies are client-side; sessions are server-side.
 
@@ -4053,17 +4023,17 @@ A session is another mechanism for tracking client state. Cookies reside in the 
 
 > Diagram:
 
-![Insert image description here](Resources/vue2/18768cbd3ece4e73b98c8e3be8cec422.png)
+![The browser stores a session ID that the server uses to look up session data.](Resources/vue2/18768cbd3ece4e73b98c8e3be8cec422.png)
 
 > A simple way to understand a session is as a table whose contents are looked up using the value passed in a cookie.
 
 **Standard session workflow**
 
-![Insert image description here](Resources/vue2/10472e8e03924340a452523ae678de02.png)
+![The sequence shows login, the response setting a session cookie and the lookup on the next request.](Resources/vue2/10472e8e03924340a452523ae678de02.png)
 
-I demonstrated session usage in detail in node.js; see another blog post: [https://blog.csdn.net/hangao233/article/details/123089029](https://blog.csdn.net/hangao233/article/details/123089029)
+Follow the [login and session exercise](登录认证与权限控制.md#section-2). In the browser’s Network panel, inspect the login response and the next request to see where the server sets the session cookie and the browser sends it back.
 
-### LocalStorage :id=h-f3bcde9bedac
+#### LocalStorage :id=h-f3bcde9bedac
 
 LocalStorage was introduced in HTML5. When stored information is too large for cookies, LocalStorage becomes useful.
 
@@ -4111,7 +4081,7 @@ Example explanations:
 - Some sites offer themes. Store the theme information in local LocalStorage and operate on LocalStorage when changing themes.
 - A user's browsing information can also be stored in LocalStorage, as can some infrequently changing personal information in local LocalStorage.
 
-### SessionStorage :id=h-11f276f06e86
+#### SessionStorage :id=h-11f276f06e86
 
 SessionStorage and LocalStorage are storage mechanisms introduced in HTML5. SessionStorage mainly holds temporary data for one window or tab: refresh retains it, but closing the window or tab deletes it.
 
@@ -4254,7 +4224,7 @@ Example explanations:
 
 <a id="section-27"></a>
 
-## 2.4 Custom component events :id=h-4939c07521b4
+### 2.4 Custom component events :id=h-4939c07521b4
 
 Custom events are a component-communication mechanism suitable for <strong style="color:red">child ===> parent</strong>.
 
@@ -4486,7 +4456,7 @@ Example explanations:
 
 <a id="section-28"></a>
 
-## 2.5 Global event bus :id=h-222cce5d5a54
+### 2.5 Global event bus :id=h-222cce5d5a54
 
 1. A communication mechanism suitable for <span style="color:red">any components</span>.
 
@@ -4511,19 +4481,20 @@ Example explanations:
    1. Receive data: for A to receive data, bind a custom event to $bus in A; the <span style="color:red">callback stays in A itself.</span>
 
       ```js
+      const componentOptions = {
+        methods: {
+          demo(data) { console.log(data); }
+        },
+        mounted() {
+          this.$bus.$on('xxxx', this.demo);
+        },
+        beforeDestroy() {
+          this.$bus.$off('xxxx', this.demo);
+        }
+      };
       ```
 
-const componentOptions = {
-methods:{
-demo(data){ console.log(data); }
-},
-mounted() {
-this.$bus.$on('xxxx',this.demo)
-}
-};
-\`\`\`
-
-2. Provide data: `this.$bus.$emit('xxxx',数据)`
+   2. Provide data: `this.$bus.$emit('xxxx',数据)`
 
 3. Prefer using $off in the beforeDestroy hook to unbind events <span style="color:red">used by the current component</span>.
 
@@ -4612,13 +4583,13 @@ Student.vue
 
 ```
 
-![Insert image description here](Resources/vue2/86238df578224c798ab772db2798b85c.png)
+![Several components use one event bus to subscribe to the same event name.](Resources/vue2/86238df578224c798ab772db2798b85c.png)
 
-![Insert image description here](Resources/vue2/5aeffb62c4f3462ea9b5fb7b98a1b0da.png)
+![Event names map to listener groups so an emitted event calls the matching callbacks.](Resources/vue2/5aeffb62c4f3462ea9b5fb7b98a1b0da.png)
 
 <a id="section-29"></a>
 
-## 2.6 Message subscription and publication :id=h-1679fce16b39
+### 2.6 Message subscription and publication :id=h-1679fce16b39
 
 1. A communication mechanism suitable for <span style="color:red">any components</span>.
 
@@ -4631,17 +4602,18 @@ Student.vue
    3. Receive data: A subscribes to messages in A; the <span style="color:red">subscription callback stays in A itself.</span>
 
       ```js
+      const componentOptions = {
+        methods: {
+          demo(topic, data) { console.log(topic, data); }
+        },
+        mounted() {
+          this.pid = pubsub.subscribe('xxx', this.demo);
+        },
+        beforeDestroy() {
+          pubsub.unsubscribe(this.pid);
+        }
+      };
       ```
-
-const componentOptions = {
-methods:{
-demo(data){/\* Add other options here. \*/}
-},
-mounted() {
-this.pid = pubsub.subscribe('xxx',this.demo) // See note 1 below.
-}
-};
-\`\`\`
 
 Example explanations:
 
@@ -4649,7 +4621,7 @@ Example explanations:
 
    4. Provide data: `pubsub.publish('xxx',数据)`
 
-   5. Prefer using `PubSub.unsubscribe(pid)` in the beforeDestroy hook to <span style="color:red">unsubscribe.</span>
+   5. Prefer using `pubsub.unsubscribe(this.pid)` in the beforeDestroy hook to <span style="color:red">unsubscribe.</span>
 
 > Example code
 
@@ -4750,7 +4722,7 @@ Publish a message
 
 <a id="section-30"></a>
 
-## 2.7 nextTick :id=h-57b5575babdb
+### 2.7 nextTick :id=h-57b5575babdb
 
 1. Syntax: `this.$nextTick(回调函数)`
 2. Purpose: run the specified callback after the next DOM update finishes.
@@ -4766,11 +4738,11 @@ this.$nextTick(() => {
 
 <a id="section-31"></a>
 
-## 2.8 Transitions and animations wrapped by Vue :id=h-3bd90532b19e
+### 2.8 Transitions and animations wrapped by Vue :id=h-3bd90532b19e
 
 1. Purpose: add style classes at appropriate times when inserting, updating, or removing DOM elements.
 
-2. Diagram: ![Insert image description here](Resources/vue2/9ce811248ee34fb8aa96fa0d1e6e2747.png)
+2. Diagram: ![Enter and leave transitions each show start, active and end classes with changing opacity.](Resources/vue2/9ce811248ee34fb8aa96fa0d1e6e2747.png)
 
 3. Syntax:
 
@@ -4976,13 +4948,13 @@ Example explanations:
 
 <a id="section-32"></a>
 
-## 2.9 Configure a proxy in Vue CLI :id=h-e1b1613463f0
+### 2.9 Configure a proxy in Vue CLI :id=h-e1b1613463f0
 
-This can solve cross-origin issues. ![Insert image description here](Resources/vue2/01ae5e73323a4c83b097ea9705c90dbf.png)
+This can solve cross-origin issues. ![The browser calls its own origin on port 8080 and the dev proxy forwards the request to port 5000.](Resources/vue2/01ae5e73323a4c83b097ea9705c90dbf.png)
 
 > AJAX is a frontend technology: it needs a browser, hence window and XHR, to send requests. Communication between servers can use ordinary HTTP requests.
 
-### Approach 1 :id=h-31b8201e30a9
+#### Approach 1 :id=h-31b8201e30a9
 
 ```
 在vue.config.js中添加如下配置：
@@ -5000,7 +4972,7 @@ Explanation:
 2. Disadvantage: cannot configure multiple proxies or flexibly control whether requests use a proxy.
 3. Behavior: with this proxy configuration, requests for resources absent from the frontend are forwarded to the server; frontend resources take precedence.
 
-### Approach 2 :id=h-ec74fd4a626c
+#### Approach 2 :id=h-ec74fd4a626c
 
 ```
 编写vue.config.js配置具体代理规则：
@@ -5042,7 +5014,7 @@ Explanation:
 
 <a id="section-33"></a>
 
-## 2.10 Slots :id=h-75eccf4cdc99
+### 2.10 Slots :id=h-75eccf4cdc99
 
 1. Purpose: let parents insert HTML at specified child positions. This is also component communication, suitable for <strong style="color:red">parent ===> child</strong>.
 
@@ -5151,23 +5123,21 @@ Example explanations:
 
 <a id="section-34"></a>
 
-# 3. VUEX :id=h-c27862ebda15
+## 3. VUEX :id=h-c27862ebda15
 
 Principle diagram:
 
-![Insert image description here](Resources/vue2/b892bbf299b94d1db68bf657b5e0746a.png)
+![In Vuex a component dispatches an action, which commits a mutation, and the updated state feeds the next render.](Resources/vue2/b892bbf299b94d1db68bf657b5e0746a.png)
 
 <a id="section-35"></a>
 
-## 3.1 Concept :id=h-e9270bf4ee42
+### 3.1 Concept :id=h-e9270bf4ee42
 
-```
-    在Vue中实现集中式状态（数据）管理的一个Vue插件，对vue应用中多个组件的共享状态进行集中式的管理（读/写），也是一种组件间通信的方式，且适用于任意组件间通信。
-```
+A Vuex store holds state shared across components. Components can read the same state and update it by committing mutations.
 
 <a id="section-36"></a>
 
-## 3.2 When to use it :id=h-66423436124d
+### 3.2 When to use it :id=h-66423436124d
 
 ```
     多个组件需要共享数据时
@@ -5175,7 +5145,7 @@ Principle diagram:
 
 <a id="section-37"></a>
 
-## 3.3 Set up Vuex :id=h-c1efe3d2143d
+### 3.3 Set up Vuex :id=h-c1efe3d2143d
 
 1. Create file: `src/store/index.js`
 
@@ -5241,7 +5211,7 @@ Example explanations:
 
 <a id="section-38"></a>
 
-## 3.4 Basic usage :id=h-67b4612fb71b
+### 3.4 Basic usage :id=h-67b4612fb71b
 
 1. Initialize data and configure `actions` and `mutations` in `store.js`
 
@@ -5439,7 +5409,7 @@ Example explanations:
 
 <a id="section-39"></a>
 
-## 3.5 Using getters :id=h-82703922c5ef
+### 3.5 Using getters :id=h-82703922c5ef
 
 1. Concept: use getters to process state data before using it.
 
@@ -5468,108 +5438,26 @@ Example explanations:
 
 <a id="section-40"></a>
 
-## 3.6 Using the four map methods :id=h-929b2578a959
+### 3.6 Using the four map methods :id=h-929b2578a959
 
-Import
-
-```js
-import {mapState, mapGetters, mapActions, mapMutations} from 'vuex'
-```
-
-1. The <strong>mapState method</strong> maps data from `state` to computed properties.
-
-   ```js
-   ```
-
-const componentOptions = {
-computed: {
-// See note 1 below.
-...mapState({sum:'sum',school:'school',subject:'subject'}),
-
-```
-   // See note 2 below.
-   ...mapState(['sum','school','subject']),
-```
-
-},
-};
-
-````
-
-示例说明：
-
-1. 借助mapState生成计算属性：sum、school、subject（对象写法）
-2. 借助mapState生成计算属性：sum、school、subject（数组写法）
-
-
-2. <strong>mapGetters方法：</strong>用于帮助我们映射```getters```中的数据为计算属性
+Map state and getters to the component’s computed properties. Map mutation commits and action dispatches to methods.
 
 ```js
-const componentOptions = {
-computed: {
-    // See note 1 below.
-    ...mapGetters({bigSum:'bigSum'}),
+import { mapState, mapGetters, mapMutations, mapActions } from 'vuex';
 
-    // See note 2 below.
-    ...mapGetters(['bigSum'])
-},
+export default {
+  computed: {
+    ...mapState(['sum', 'school', 'subject']),
+    ...mapGetters({ bigSum: 'bigSum' })
+  },
+  methods: {
+    ...mapMutations({ increment: 'JIA', decrement: 'JIAN' }),
+    ...mapActions(['jiaOdd', 'jiaWait'])
+  }
 };
-````
-
-Example explanations:
-
-1. Use mapGetters to generate computed property bigSum (object syntax)
-
-2. Use mapGetters to generate computed property bigSum (array syntax)
-
-3. The <strong>mapActions method</strong> generates methods interacting with `actions`, namely functions containing `$store.dispatch(xxx)`.
-
-   ```js
-   ```
-
-const componentOptions = {
-methods:{
-// See note 1 below.
-...mapActions({incrementOdd:'jiaOdd',incrementWait:'jiaWait'}),
-
-```
-   // See note 2 below.
-   ...mapActions(['jiaOdd','jiaWait'])
 ```
 
-}
-};
-
-````
-
-示例说明：
-
-1. 靠mapActions生成：incrementOdd、incrementWait（对象形式）
-2. 靠mapActions生成：incrementOdd、incrementWait（数组形式）
-
-
-4. <strong>mapMutations方法：</strong>用于帮助我们生成与```mutations```对话的方法，即：包含```$store.commit(xxx)```的函数
-
-```js
-const componentOptions = {
-methods:{
-    // See note 1 below.
-    ...mapMutations({increment:'JIA',decrement:'JIAN'}),
-
-    // See note 2 below.
-    ...mapMutations(['JIA','JIAN']),
-}
-};
-````
-
-Example explanations:
-
-1. Use mapActions to generate increment and decrement (object syntax)
-2. Use mapMutations to generate JIA and JIAN (object syntax)
-
-> Note: when mapActions or mapMutations needs arguments, pass them in the template event binding; otherwise the argument is the event object.
-
-Concrete example:
+Array syntax keeps the store names. Object syntax lets a component supply an alias. Here increment commits JIA. Use @click="increment(1)" when the button should pass a number.
 
 ```html
 <template>
@@ -5629,7 +5517,7 @@ Example explanations:
 
 <a id="section-41"></a>
 
-## 3.7 Modules and namespaces :id=h-e508d8d01851
+### 3.7 Modules and namespaces :id=h-e508d8d01851
 
 1. Purpose: improve maintainability and make data categories clearer.
 
@@ -6021,14 +5909,14 @@ person.vue
 
 <a id="section-42"></a>
 
-# 4. Routing :id=h-6223adc27b5c
+## 4. Routing :id=h-6223adc27b5c
 
 1. Understanding: a route is a key-value mapping; a router manages multiple routes.
 2. Frontend routing: the key is a path and the value is a component.
 
 <a id="section-43"></a>
 
-## 4.1 Basic usage :id=h-73fd3f12c2d8
+### 4.1 Basic usage :id=h-73fd3f12c2d8
 
 1. Install vue-router: `npm i vue-router@3`
 
@@ -6085,7 +5973,7 @@ Example explanations:
 
 <a id="section-44"></a>
 
-## 4.2 Points to note :id=h-49a4dd40ec62
+### 4.2 Points to note :id=h-49a4dd40ec62
 
 1. Route components usually live in `pages`; ordinary components usually live in `components`.
 2. Route components “hidden” by navigation are destroyed by default and remounted when needed.
@@ -6094,7 +5982,7 @@ Example explanations:
 
 <a id="section-45"></a>
 
-## 4.3 Nested routes (multiple levels) :id=h-675ddfe7eca1
+### 4.3 Nested routes (multiple levels) :id=h-675ddfe7eca1
 
 1. Configure nested routing rules using children:
 
@@ -6143,7 +6031,7 @@ Example explanations:
 
 <a id="section-46"></a>
 
-## 4.4 Route query parameters :id=h-8aa08feb60b5
+### 4.4 Route query parameters :id=h-8aa08feb60b5
 
 1. Pass parameters
 
@@ -6178,141 +6066,51 @@ Example explanations:
 
 <a id="section-47"></a>
 
-## 4.5 Named routes :id=h-1c5407bc3b5f
+### 4.5 Named routes :id=h-1c5407bc3b5f
 
-1. Purpose: simplify route navigation.
+Name a child route so a link can refer to it by name. Add the following record to the routes array after importing Demo, Test and Hello.
 
-2. How to use it
-
-   1. Name the route:
-
-      ```js
-      ```
-
-const route =       {
-path:'/demo',
-component:Demo,
-children:\[
-{
-path:'test',
-component:Test,
-children:\[
-{
-name:'hello', // See note 1 below.
-path:'welcome',
-component:Hello,
-}
-]
-}
-]
+```js
+const route = {
+  path: '/demo', component: Demo,
+  children: [{
+    path: 'test', component: Test,
+    children: [{ name: 'hello', path: 'welcome', component: Hello }]
+  }]
 };
-\`\`\`
+```
 
-Example explanations:
+Both links open /demo/test/welcome. A named destination can also include query parameters, such as `{ name: 'hello', query: { tab: 'info' } }`.
 
-1. Name the route
-
-   2. Simplify navigation:
-
-      ```html
-      <!-- See note 1 below. -->
-      <router-link to="/demo/test/welcome">跳转</router-link>
-
-      <!-- See note 2 below. -->
-      <router-link :to="{name:'hello'}">跳转</router-link>
-
-      <!-- See note 3 below. -->
-      <router-link
-          :to="{
-              name:'hello',
-              query:{
-                 id:666,
-                  title:'你好'
-              }
-          }"
-      >跳转</router-link>
-      ```
-
-Example explanations:
-
-1. Before simplification, the complete path is required
-2. After simplification, navigate directly by name
-3. Simplified syntax with parameters
+```html
+<router-link to="/demo/test/welcome">Hello</router-link>
+<router-link :to="{ name: 'hello' }">Hello</router-link>
+```
 
 <a id="section-48"></a>
 
-## 4.6 Route params parameters :id=h-2f88916c7fd5
+### 4.6 Route params parameters :id=h-2f88916c7fd5
 
-1. Configure the route and declare received params
+A colon marks each dynamic path segment. This route record uses the imported Detail component.
 
-   ```js
-   ```
-
-const route =    {
-path:'/home',
-component:Home,
-children:\[
-{
-path:'news',
-component:News
-},
-{
-path:'message',
-component:Message,
-children:\[
-{
-name:'xiangqing',
-path:'detail/:id/:title', // See note 1 below.
-component:Detail
-}
-]
-}
-]
+```js
+const route = {
+  name: 'xiangqing',
+  path: '/home/message/detail/:id/:title',
+  component: Detail
 };
+```
 
-````
-
-示例说明：
-
-1. 使用占位符声明接收params参数
-
-
-2. 传递参数
+Use to for a literal URL. With :to, supply the route name and both parameters. In the destination component, read the URL strings from `this.$route.params.id` and `this.$route.params.title`.
 
 ```html
-<!-- See note 1 below. -->
-<router-link :to="/home/message/detail/666/你好">跳转</router-link>
-
-<!-- See note 2 below. -->
-<router-link
-    :to="{
-        name:'xiangqing',
-        params:{
-           id:666,
-            title:'你好'
-        }
-    }"
->跳转</router-link>
-````
-
-Example explanations:
-
-1. Navigate with params: string syntax for to
-
-2. Navigate with params: object syntax for to
-
-   > Important: when passing params using object syntax for to, use name, not the path option!
-
-3. Receive parameters:
-
-   ```js
-   $route.params.id
-   $route.params.title
-   ```
+<router-link to="/home/message/detail/666/hello">Detail</router-link>
+<router-link :to="{ name: 'xiangqing', params: { id: 666, title: 'hello' } }">Detail</router-link>
+```
 
 <a id="section-49"></a>
 
-## 4.7 Route props configuration :id=h-4e4f89cdad7a
+### 4.7 Route props configuration :id=h-4e4f89cdad7a
 
 Purpose: make receiving parameters easier for route components
 
@@ -6378,7 +6176,7 @@ export default {
 
 <a id="section-50"></a>
 
-## 4.8 The replace attribute of `<router-link>` :id=h-d2f9b5a528f5
+### 4.8 The replace attribute of `<router-link>` :id=h-d2f9b5a528f5
 
 1. Purpose: control how navigation changes browser history
 2. Browser history supports `push` and `replace`: `push` appends an entry, while `replace` replaces the current entry. Route navigation defaults to `push`.
@@ -6386,7 +6184,7 @@ export default {
 
 <a id="section-51"></a>
 
-## 4.9 Programmatic navigation :id=h-bda74fe5c6b7
+### 4.9 Programmatic navigation :id=h-bda74fe5c6b7
 
 1. Purpose: navigate without `<router-link> ` for greater flexibility
 
@@ -6423,7 +6221,7 @@ Example explanations:
 
 <a id="section-52"></a>
 
-## 4.10 Cache route components :id=h-468de23e0eab
+### 4.10 Cache route components :id=h-468de23e0eab
 
 1. Purpose: keep hidden route components mounted instead of destroying them.
 
@@ -6439,7 +6237,7 @@ Example explanations:
 
 <a id="section-53"></a>
 
-## 4.11 Two new lifecycle hooks :id=h-ab2c62bebae2
+### 4.11 Two new lifecycle hooks :id=h-ab2c62bebae2
 
 Purpose: run when a component cached by KeepAlive becomes active or inactive, not limited to route components. Specific names:
 
@@ -6450,7 +6248,7 @@ Purpose: run when a component cached by KeepAlive becomes active or inactive, no
 
 <a id="section-54"></a>
 
-## 4.12 Navigation guards :id=h-4e877c542d97
+### 4.12 Navigation guards :id=h-4e877c542d97
 
 1. Purpose: control access to routes
 
@@ -6616,7 +6414,7 @@ Example explanations:
 
 1. Determine whether the current route requires access control
 
-![Insert image description here](Resources/vue2/d8b1f996e81a48a2a33a41fce71c25d5.png)
+![A beforeEnter guard in a route record checks the conditions for entering that route.](Resources/vue2/d8b1f996e81a48a2a33a41fce71c25d5.png)
 
 5. In-component guards:
 
@@ -6638,11 +6436,11 @@ Example explanations:
 1. Enter guard: called when routing rules navigate into this component
 2. Leave guard: called when routing rules navigate away from this component
 
-![Insert image description here](Resources/vue2/a1180709cc80417c9266343e7ec1637e.png)
+![The component defines separate guards for entering and leaving its route.](Resources/vue2/a1180709cc80417c9266343e7ec1637e.png)
 
 <a id="section-55"></a>
 
-## 4.13 The router's two operating modes :id=h-97de4f68c7f0
+### 4.13 The router's two operating modes :id=h-97de4f68c7f0
 
 1. What is a URL hash? It is # and everything following it.
 
@@ -6660,7 +6458,7 @@ Example explanations:
    2. Slightly worse compatibility than hash mode.
    3. Production deployment requires backend support to avoid server 404 errors on page refresh.
 
-![Insert image description here](Resources/vue2/f0f05b4791944844a8ea9d496e2710f9.png)
+![The router configuration selects history mode for URLs without a hash.](Resources/vue2/f0f05b4791944844a8ea9d496e2710f9.png)
 
 Reference articles:
 

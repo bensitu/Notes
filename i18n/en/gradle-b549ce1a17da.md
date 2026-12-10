@@ -116,6 +116,10 @@ Change the first test’s expected value to Read! and build again. Compare the e
 
 Maven reaches package through the preceding lifecycle phases. Gradle follows a task graph. With the Java plugin, build depends on check and assemble, which bring in test and jar respectively by default. Running jar alone does not run test. Use `build --dry-run` to preview the task order.
 
+![build has two branches: check depends on test, and assemble depends on jar.](Resources/diagrams/gradle-build-tasks.svg)
+
+An arrow points from a task to one it requires. Request jar to package the library, or build to include the tests as well.
+
 | Goal | Maven | Arguments to the Gradle Wrapper |
 | --- | --- | --- |
 | Run tests | mvn test | test |

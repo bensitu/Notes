@@ -73,9 +73,9 @@ Coordinates uniquely identify an artifact so that tools can locate and download 
 
 ## Installing and configuring Maven :id=h-bfdb44e2f7ca
 
-\*\*Maven website:\*\*[https://maven.apache.org/](https://maven.apache.org/)
+[Apache Maven website](https://maven.apache.org/)
 
-\*\*Download:\*\*[https://maven.apache.org/download.cgi](https://maven.apache.org/download.cgi)
+[Download Apache Maven](https://maven.apache.org/download.cgi)
 
 ### **Configuring the local repository** :id=h-42d0d729066e
 
@@ -305,4 +305,4 @@ pluginManagement only supplies default plugin configuration. To run a plugin aut
 
 ## **Looking up Maven coordinates** :id=h-88ec0a5c3046
 
-[https://mvnrepository.com/](https://mvnrepository.com/)
+Search [Maven Central](https://central.sonatype.com/) for `junit:junit:4.13.2`. Open that version and choose Maven to check the groupId, artifactId and version in the dependency snippet.

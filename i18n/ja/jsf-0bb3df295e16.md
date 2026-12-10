@@ -1,4 +1,4 @@
-# JSF HTML タグ :id=h-470e86bcde9b
+# JSF タグと Facelets :id=h-e12e66efcc39
 
 入力、出力、変換、検証、表、イベント別にタグの使い方を調べます。
 
@@ -10,11 +10,16 @@
 
 **目次**
 
+- [JSF HTML タグ](#chapter-intro)
 - [JSF のコンバータータグ](#section-1)
 - [JSF のバリデータータグ](#section-2)
 - [JSF のテーブルタグ](#section-3)
 - [イベント処理](#section-4)
 - [Facelets 技術](#section-5)
+
+<a id="chapter-intro"></a>
+
+## JSF HTML タグ :id=h-470e86bcde9b
 
 ### `<h:inputText>` :id=h-3c798e6cf4e7
 
@@ -1319,7 +1324,7 @@ JSF は `f:ajax` タグを使う Ajax 呼び出しをサポートします。
 
 <a id="section-1"></a>
 
-# JSF のコンバータータグ :id=h-dc0aa692831f
+## JSF のコンバータータグ :id=h-dc0aa692831f
 
 JSF は、UI コンポーネントのデータをマネージド bean で使用するオブジェクトへ、またその逆へ変換するコンバーターを提供します。
 
@@ -1612,7 +1617,7 @@ public class URLConverter implements Converter {
 
 <a id="section-2"></a>
 
-# JSF のバリデータータグ :id=h-5d11d4170391
+## JSF のバリデータータグ :id=h-5d11d4170391
 
 JSF は UI コンポーネント向けの組み込みバリデーターを提供します。バリデータータグは、独自のオブジェクトを含むフィールドの長さや入力型を検証できます。
 
@@ -1865,7 +1870,7 @@ public class EmailValidator implements Validator {
 
 <a id="section-3"></a>
 
-# JSF のテーブルタグ :id=h-c2e39e35957f
+## JSF のテーブルタグ :id=h-c2e39e35957f
 
 ### `<h:dataTable>` :id=h-ab796ed8beed
 
@@ -2346,7 +2351,7 @@ public class User implements Serializable{
 
 <a id="section-4"></a>
 
-# イベント処理 :id=h-f6bae4bbd460
+## イベント処理 :id=h-f6bae4bbd460
 
 ### JSF の値変更イベント :id=h-bb161cba7324
 
@@ -2517,9 +2522,9 @@ public void handleEvent(ComponentSystemEvent event){
 
 <a id="section-5"></a>
 
-# Facelets 技術 :id=h-e0df1614e643
+## Facelets 技術 :id=h-e0df1614e643
 
-\*\*Facelets \*\*は、HTML スタイルで JSF（JavaServer Faces）のビューを構築する軽量なページ宣言言語です。
+Faceletsは、HTML スタイルで JSF（JavaServer Faces）のビューを構築する軽量なページ宣言言語です。
 
 次の機能があります。
 

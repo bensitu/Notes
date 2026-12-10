@@ -34,6 +34,10 @@ uv run --locked uvicorn task_tools.app:create_app --factory --host 127.0.0.1 --p
 {"title": "Read the API contract"}
 ~~~
 
+![Both clients read version 0. A updates it to version 1. B then submits version 0 and receives 409.](Resources/diagrams/rest-version-conflict.svg)
+
+Read time from top to bottom. Use two browser tabs as A and B, read the same task in both, then submit the updates one at a time.
+
 ## Use the creation response to locate the new task :id=h-c8df609498a3
 
 In the Swagger UI create operation, Request body is the JSON after the blank line. Request URL identifies the host, port and path. Compare this HTTP/1.1 exchange with the request in the browser’s Network panel. The bodies below use UTF-8 without a trailing newline, and Content-Length counts their bytes.

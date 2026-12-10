@@ -41,7 +41,7 @@ Here [TaskPage.test.ts](examples/taskboard/frontend/src/TaskPage.test.ts) verifi
 
 ## Real-browser tests :id=h-0b9225425f2b
 
-Start the Java backend in another terminal following the project instructions. Browser tests start the frontend development server:
+Keep the local Java test backend running on port 8080. Open a new PowerShell at the repository root and set the test password to the value used to start the backend.
 
 ```powershell
 Set-Location examples/taskboard/frontend
@@ -50,7 +50,7 @@ $env:APP_PASSWORD = 'local-demo-change-me'
 npm run test:e2e
 ```
 
-APP_PASSWORD must match the backend. On Linux CI, playwright install --with-deps chromium can install required system dependencies along with the first browser installation.
+Locally, Playwright can reuse this example’s Vue dev server on port 5173 or start it when the port is free. Keep that port free in CI. On Linux CI, `npx playwright install --with-deps chromium` installs Chromium and its system dependencies.
 
 [task.spec.ts](examples/taskboard/frontend/e2e/task.spec.ts) uses the real backend for password login, task creation and completion, and access denial after logout. It does not intercept API as fake successes, allowing detection of cookie, proxy, and CSRF configuration issues.
 

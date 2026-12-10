@@ -73,9 +73,9 @@ Maven 座標を構成する項目：
 
 ## Maven のインストールと設定 :id=h-bfdb44e2f7ca
 
-\*\*Maven 公式サイト：\*\*[https://maven.apache.org/](https://maven.apache.org/)
+[Apache Maven 公式サイト](https://maven.apache.org/)
 
-\*\*ダウンロード：\*\*[https://maven.apache.org/download.cgi](https://maven.apache.org/download.cgi)
+[Apache Maven のダウンロード](https://maven.apache.org/download.cgi)
 
 ### **ローカルリポジトリの設定** :id=h-42d0d729066e
 
@@ -305,4 +305,4 @@ pluginManagement はプラグインの既定設定を提供するだけです。
 
 ## **Maven 座標を検索するサイト** :id=h-88ec0a5c3046
 
-[https://mvnrepository.com/](https://mvnrepository.com/)
+[Maven Central](https://central.sonatype.com/) で `junit:junit:4.13.2` を検索し、該当バージョンのページで Maven を選びます。依存関係の記述にある groupId、artifactId、version を確認できます。

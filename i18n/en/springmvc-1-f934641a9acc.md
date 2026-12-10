@@ -32,9 +32,9 @@ SpringMVC is part of the Spring framework, primarily for web development, and wr
 We will study these SpringMVC topics:
 
 - Introduction to SpringMVC
-- \==Requests and responses==
-- \==REST style==
-- \==SSM integration (annotations)==
+- Requests and responses
+- REST style
+- SSM integration (annotations)
 - Interceptors
 
 SpringMVC operates in the web layer. It receives frontend requests and data, processes them, and returns results to the frontend. Request and response handling is therefore central to SpringMVC.
@@ -45,10 +45,10 @@ SSM integration combines SpringMVC + Spring + Mybatis for business development, 
 
 The final SpringMVC learning objectives are:
 
-1. \==Master obtaining request parameters and returning json with SpringMVC==
-2. \==Use REST-style request paths and parameter passing proficiently==
+1. Master obtaining request parameters and returning json with SpringMVC
+2. Use REST-style request paths and parameter passing proficiently
 3. Define and implement a frontend/backend communication protocol for actual business requirements
-4. \==Develop any business module using SSM integration==
+4. Develop any business module using SSM integration
 
 <a id="section-1"></a>
 
@@ -84,7 +84,7 @@ With separate frontend and backend applications, the browser often fetches data 
 
 - In this separated example, the backend returns data and the frontend renders the page. Spring MVC also continues to support server-side template views.
 - This example uses JSON for data; asynchronous requests can also receive HTML, text, or files.
-- SpringMVC is ==mainly== responsible for:
+- SpringMVC is mainly responsible for:
   - How controller receives requests and data
   - How to delegate requests and data to the business layer
   - How to convert response data to json and send it to the frontend
@@ -122,13 +122,13 @@ Building SpringMVC follows almost the same steps. What is the specific process?
 
 2\. Configure Tomcat and load the web project (Tomcat plugin).
 
-3\. Import dependencies (==SpringMVC== + Servlet).
+3\. Import dependencies (SpringMVC + Servlet).
 
-4\. Define a request-handling class (==UserController==).
+4\. Define a request-handling class (UserController).
 
-5\. ==Set request mappings (configure mapping relationships).==
+5\. Set request mappings (configure mapping relationships).
 
-6\. ==Configure SpringMVC to load into the Tomcat container.==
+6\. Configure SpringMVC to load into the Tomcat container.
 
 ### 2.1 Requirements analysis :id=h-99425b85252c
 
@@ -191,7 +191,7 @@ Remove unnecessary content from pom.xml and add the dependencies required by Spr
 
 ```
 
-\*\*Explanation:\*\* Why does the servlet dependency need `<scope>provided</scope>`?
+Why does the servlet dependency need `<scope>provided</scope>`?
 
 - scope describes the scope of a jar dependency in maven.
 
@@ -455,7 +455,7 @@ In Spring's `SpringConfig`, the earlier `@ComponentScan` scanning scope already 
 
 The package structure shows that Spring also scans SpringMVC controllers. Next, we will learn how to resolve this.
 
-Our problem is: ==How can we prevent Spring from incorrectly loading SpringMVC beans when their responsibilities differ?==
+Our problem is: How can we prevent Spring from incorrectly loading SpringMVC beans when their responsibilities differ?
 
 #### 2.5.2 Analyzing the approach :id=h-d1aee2914f7e
 
@@ -679,7 +679,7 @@ If excluded, executing this method reports that the bean is not defined.
 
 ![1630462200947](Resources/1630462200947.png)
 
-\==Note: Comment out @ComponentScan on SpringMvcConfig during this test; otherwise, no error occurs.==
+Note: Comment out @ComponentScan on SpringMvcConfig during this test; otherwise, no error occurs.
 
 This happens because:
 
@@ -790,13 +790,13 @@ The following screen indicates successful installation.
 
 ![1630464783034](Resources/1630464783034.png)
 
-\*\*Note:\*\* Create a new directory for the first request. Later requests can be saved directly to that directory.
+Create a new directory for the first request. Later requests can be saved directly to that directory.
 
 <a id="section-4"></a>
 
 ## 4. Requests and responses :id=h-f4d3cb4f9745
 
-After the introductory example, we will study SpringMVC systematically. As a web-layer framework, SpringMVC receives requests and data and returns results. This chapter is therefore a ==key topic== in SpringMVC, covering four areas:
+After the introductory example, we will study SpringMVC systematically. As a web-layer framework, SpringMVC receives requests and data and returns results. This chapter is therefore a key topic in SpringMVC, covering four areas:
 
 - Request mapping paths
 - Request parameters
@@ -1397,7 +1397,7 @@ Example notes:
 **Note:**
 
 - When receiving POJO, frontend GET and POST requests remain unchanged.
-- \==Request parameter keys must match POJO property names; otherwise, binding fails.==
+- Request parameter keys must match POJO property names; otherwise, binding fails.
 
 #### 4.3.3 Nested POJO parameters :id=h-51511b35b684
 
@@ -1446,7 +1446,7 @@ Example notes:
 
 **Note:**
 
-\==Request parameter keys must match POJO property names; otherwise, binding fails.==
+Request parameter keys must match POJO property names; otherwise, binding fails.
 
 #### 4.3.4 Array parameters :id=h-766c34e2907e
 
@@ -1534,7 +1534,7 @@ Example notes:
 
 ### 4.4 JSON data transfer parameters :id=h-cfb507da46bd
 
-As discussed, asynchronous calls are common. Frontend/backend asynchronous exchanges use ==JSON== data. If the frontend sends JSON, how should the backend receive it?
+As discussed, asynchronous calls are common. Frontend/backend asynchronous exchanges use JSON data. If the frontend sends JSON, how should the backend receive it?
 
 There are three common JSON data forms:
 
@@ -1698,7 +1698,7 @@ Steps for receiving JSON with SpringMVC:
 
 | Name     | @EnableWebMvc                                     |
 | -------- | ------------------------------------------------- |
-| Type     | ==Configuration class annotation==                |
+| Type     | Configuration class annotation                |
 | Location | Above a SpringMVC configuration class declaration |
 | Purpose  | Enables multiple SpringMVC support features       |
 
@@ -1706,7 +1706,7 @@ Steps for receiving JSON with SpringMVC:
 
 | Name     | @RequestBody                                                                                      |
 | -------- | ------------------------------------------------------------------------------------------------- |
-| Type     | ==Parameter annotation==                                                                          |
+| Type     | Parameter annotation                                                                          |
 | Location | Before a SpringMVC controller method parameter declaration                                        |
 | Purpose  | Passes request-body data to a method parameter; use this annotation only once per handler method. |
 
@@ -1787,7 +1787,7 @@ Send a request using PostMan with two different date formats.
 
 After sending the request and data, the page reports 400 and the console shows an error.
 
-Resolved \[org.springframework.web.method.annotation.==MethodArgumentTypeMismatchException==: Failed to convert value of type 'java.lang.String' to required type 'java.util.Date'; nested exception is org.springframework.core.convert.==ConversionFailedException==: Failed to convert from type \[java.lang.String] to type \[java.util.Date] for value '2088-08-08'; nested exception is java.lang.IllegalArgumentException]
+Resolved \[org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Failed to convert value of type 'java.lang.String' to required type 'java.util.Date'; nested exception is org.springframework.core.convert.ConversionFailedException: Failed to convert from type \[java.lang.String] to type \[java.util.Date] for value '2088-08-08'; nested exception is java.lang.IllegalArgumentException]
 
 The error shows that converting `2088-08-08` to a date failed: SpringMVC's default string-to-date format is `yyyy/MM/dd`, and the supplied value does not match it. SpringMVC therefore cannot convert it.
 
@@ -1841,7 +1841,7 @@ Restart the server and resend the request; SpringMVC converts the date/time data
 
 | Name               | @DateTimeFormat                                |
 | ------------------ | ---------------------------------------------- |
-| Type               | ==Parameter annotation==                       |
+| Type               | Parameter annotation                       |
 | Location           | Before a SpringMVC controller method parameter |
 | Purpose            | Defines the format of date/time data           |
 | Related attributes | pattern: date/time format string               |
@@ -2133,7 +2133,7 @@ public class UserController {
 }
 ```
 
-Return an entity object with the corresponding entity return type to produce its json data. This requires ==@ResponseBody== and ==@EnableWebMvc==.
+Return an entity object with the corresponding entity return type to produce its json data. This requires @ResponseBody and @EnableWebMvc.
 
 Restart the server and access `http://localhost/toJsonPOJO`.
 
@@ -2176,7 +2176,7 @@ Restart the server and access `http://localhost/toJsonList`.
 
 | Name               | @ResponseBody                                                                                                          |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| Type               | ==Method/class annotation==                                                                                            |
+| Type               | Method/class annotation                                                                                            |
 | Location           | Above a SpringMVC controller method or controller class declaration                                                    |
 | Purpose            | Uses the controller return value as the response body. When <br/> is on the class, all its methods gain this behavior. |
 | Related attributes | None; the response format depends on HttpMessageConverter and the response Content-Type.                               |
@@ -2184,8 +2184,8 @@ Restart the server and access `http://localhost/toJsonList`.
 **Explanation:**
 
 - This annotation can be applied to a class or method.
-- On a class, every method gains @ReponseBody behavior.
-- When a method has @ReponseBody:
+- On a class, every method gains @ResponseBody behavior.
+- When a method has @ResponseBody:
   - A string return value is sent directly as response text.
   - An object return value is converted to JSON and returned.
 
@@ -2207,7 +2207,7 @@ The REST topics to learn are:
 
 ### 5.1 Introduction to REST :id=h-1a51ac79ec3d
 
-- \==REST== (Representational State Transfer) is a software architecture ==style==.
+- REST (Representational State Transfer) is a software architecture style.
 
   There are two ways to represent a network resource:
 
@@ -2229,7 +2229,7 @@ The advantages of REST are:
 
 But if one URL can mean insertion, update, or query, how do we distinguish the requested operation?
 
-- Accessing resources in REST style uses ==actions== to distinguish operations.
+- Accessing resources in REST style uses actions to distinguish operations.
   - `http://localhost/users` Query all users GET (query)
   - `http://localhost/users/1` Query a specified user GET (query)
   - `http://localhost/users` Add user information POST (insert/save)
@@ -2245,7 +2245,7 @@ Different methods represent different operation types.
 - PUT requests update data.
 - DELETE requests delete data.
 
-However, ==note:==
+However, note:
 
 - REST is an architectural style, and the CRUD mapping is an introductory simplification. HTTP methods nevertheless have standardized safety and idempotency semantics that must be respected. [HTTP method semantics](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2).
   - REST provides an architectural approach that can reduce development complexity and improve scalability.
@@ -2255,7 +2255,7 @@ However, ==note:==
 
 After understanding REST, another common term is `RESTful`. What is RESTful?
 
-- Accessing resources according to REST is called ==RESTful==.
+- Accessing resources according to REST is called RESTful.
 
 Later development will usually access backend services in REST style, so we will mainly develop based on RESTful.
 
@@ -2664,25 +2664,21 @@ Change the request path to `/users`.
 
 The RESTful starter example covers:
 
-(1) Setting HTTP request actions (verbs)
+With this mapping, DELETE /users/42 binds 42 to id. The example echoes the ID so you can check the mapping.
 
-@RequestMapping(value="",==method== = RequestMethod.==POST|GET|PUT|DELETE==)
-
-(2) Setting request parameters (path variables)
-
-@RequestMapping(value="/users/=={id}==",method = RequestMethod.DELETE)
-
-@ReponseBody
-
-public String delete(==@PathVariable== Integer ==id==){
-
+```java
+@RequestMapping(value = "/users/{id}", method = RequestMethod.DELETE)
+@ResponseBody
+public String delete(@PathVariable("id") Integer id) {
+    return id.toString();
 }
+```
 
 #### Key concept 1: @PathVariable :id=h-14ecd1ce5e54
 
 | Name     | @PathVariable                                                                               |
 | -------- | ------------------------------------------------------------------------------------------- |
-| Type     | ==Parameter annotation==                                                                    |
+| Type     | Parameter annotation                                                                    |
 | Location | Before a SpringMVC controller method parameter declaration                                  |
 | Purpose  | Binds path parameters to handler method parameters; their names must correspond one to one. |
 
@@ -2699,7 +2695,7 @@ We have learned three parameter annotations: `@RequestBody`, `@RequestParam`, an
 
 ### 5.3 Rapid development with RESTful :id=h-2fa6e92cfc59
 
-After implementing RESTful, you may find it ==cumbersome==. Why?
+After implementing RESTful, you may find it cumbersome. Why?
 
 ![1630507339724](Resources/1630507339724.png)
 
@@ -2712,7 +2708,7 @@ Problem 3: Every json-returning method repeats @ResponseBody.
 How can we solve these three problems?
 
 ```java
-@RestController //@Controller + ReponseBody
+@RestController //@Controller + ResponseBody
 @RequestMapping("/books")
 public class BookController {
 
@@ -2779,7 +2775,7 @@ Problem 3: Every json-returning method repeats @ResponseBody.
 
 | Name     | @RestController                                                                      |
 | -------- | ------------------------------------------------------------------------------------ |
-| Type     | ==Class annotation==                                                                 |
+| Type     | Class annotation                                                                 |
 | Location | Above a RESTful controller class declaration based on SpringMVC                      |
 | Purpose  | Marks the controller as RESTful-style; <br/> combines @Controller and @ResponseBody. |
 
@@ -2787,7 +2783,7 @@ Problem 3: Every json-returning method repeats @ResponseBody.
 
 | Name               | @GetMapping @PostMapping @PutMapping @DeleteMapping                                                                      |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| Type               | ==Method annotation==                                                                                                    |
+| Type               | Method annotation                                                                                                    |
 | Location           | Above a RESTful controller method declaration based on SpringMVC                                                         |
 | Purpose            | Sets the request path and action. Each annotation corresponds to one action; <br/> for example, @GetMapping maps to GET. |
 | Related attributes | value (default): request path                                                                                            |
@@ -2804,7 +2800,7 @@ Requirement 2: Add an image, sending the new book's data to the backend and prin
 
 ![1630508367105](Resources/1630508367105.png)
 
-\*\*Explanation:\*\* This example focuses on frontend/backend interaction using RESTful in SpringMVC. It does not access a database; all data is `假` data.
+This example focuses on frontend/backend interaction using RESTful in SpringMVC. It does not access a database; all data is `假` data.
 
 Steps:
 

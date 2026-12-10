@@ -1,4 +1,4 @@
-# MySQL の基本的な検索 :id=h-86c5eed5b9ad
+# MySQL の検索・並べ替え・ページングと結合 :id=h-023a5d291e44
 
 SELECT、重複の除去、並べ替え、結合、サブクエリ、ページングの書き方を調べます。
 
@@ -10,6 +10,7 @@ SELECT、重複の除去、並べ替え、結合、サブクエリ、ページ�
 
 **目次**
 
+- [MySQL の基本的な検索](#chapter-intro)
 - [基本的な SELECT 文](#section-1)
 - [データの並べ替え](#section-2)
 - [並べ替えの規則](#section-3)
@@ -18,9 +19,13 @@ SELECT、重複の除去、並べ替え、結合、サブクエリ、ページ�
 - [補足](#section-6)
 - [MySQL の複数テーブルの検索](#section-7)
 
+<a id="chapter-intro"></a>
+
+## MySQL の基本的な検索 :id=h-86c5eed5b9ad
+
 <a id="section-1"></a>
 
-## 基本的な SELECT 文 :id=h-ae9c59852b89
+### 基本的な SELECT 文 :id=h-ae9c59852b89
 
 **SELECT … FROM ...**
 
@@ -47,7 +52,7 @@ FROM departments;
 
 MySQLのSQLキーワードは大文字と小文字を区別しないため、SELECTとselectは同じです。データベース名やテーブル名の規則は環境と設定に、文字列の比較は照合順序にも依存し、SQL全体が大文字と小文字を区別しないわけではありません。
 
-### カラムの別名 :id=h-e6401fa4956b
+#### カラムの別名 :id=h-e6401fa4956b
 
 **... AS name**
 
@@ -73,7 +78,7 @@ SELECT last_name "Name", salary*12 "Annual Salary"
 FROM employees;
 ```
 
-### 重複行の除去 :id=h-706d16c17479
+#### 重複行の除去 :id=h-706d16c17479
 
 既定では、検索は重複を含むすべての行を返します。SELECT 文で DISTINCT キーワードを使うと、重複行を除去できます。
 
@@ -94,7 +99,7 @@ FROM employees;
 > 1. DISTINCT はすべてのカラム名の前に置きます。SELECT salary, DISTINCT department_id FROM employees と書くと、エラーになります。
 > 2. DISTINCT は、選択したカラム全体の組み合わせで重複を除去します。例えば、(department_id, salary) の両方が同じ行だけが1行にまとまります。結果の行数は現在のデータによって決まり、部門数とは解釈できません。異なる部門だけを調べたい場合は、DISTINCT department_id だけを選択します。
 
-### NULL 値を含む演算 :id=h-4d86365ec917
+#### NULL 値を含む演算 :id=h-4d86365ec917
 
 NULL は、値が欠けている、または不明であることを表します。通常の算術演算や比較は、多くの場合 NULL になります。ただし、IS NULL、NULL 安全等価演算子 <=>、COALESCE、一部の論理演算には独自の規則があり、すべての演算が NULL を返すとはいえません。
 
@@ -106,7 +111,7 @@ FROM employees;
 
 MySQL では、NULL 値と空文字列は異なります。空文字列の長さは0ですが、LENGTH(NULL) の結果は NULL です。また、MySQL では NULL 値も記憶領域を使用します。null は0、' '、'null' と同じではありません。
 
-### バッククォート :id=h-9c925b35ff1f
+#### バッククォート :id=h-9c925b35ff1f
 
 **名前を一対のバッククォート（\`）で囲みます。**
 
@@ -125,7 +130,7 @@ SELECT * FROM `ORDER`;
 結論：
 カラム名やテーブル名などが、予約語、データベースシステムの名前、よく使うメソッドと衝突しないようにします。同じ名前を使う場合は、SQL 文内でバッククォートの対で囲んでください。
 
-### 定数の検索 :id=h-eea6772d1b49
+#### 定数の検索 :id=h-eea6772d1b49
 
 SELECT では定数も検索でき、SELECT の結果に固定値のカラムを追加できます。この値はテーブルから動的に取得するのではなく、自分で指定します。
 なぜ定数を検索するのでしょうか。
@@ -136,7 +141,7 @@ SELECT 'Atguigu' as corporation, last_name
 FROM employees;
 ```
 
-### テーブル構造の表示 :id=h-2ae081dcedc6
+#### テーブル構造の表示 :id=h-2ae081dcedc6
 
 DESCRIBE または DESC コマンドで、テーブル構造を表示します。
 
@@ -153,7 +158,7 @@ Key：PRIは主キー列、UNIやMULは通常、一意または非一意イン�
 Default：既定値。詳細はSHOW CREATE TABLEで確認します。
 Extra：auto_incrementや生成列などの追加情報。
 
-### 検索結果の絞り込み :id=h-1ca61c5d832c
+#### 検索結果の絞り込み :id=h-1ca61c5d832c
 
 構文：
 
@@ -177,13 +182,13 @@ SELECT employee_id, last_name, job_id, department_id FROM employees WHERE depart
 
 <a id="section-2"></a>
 
-# データの並べ替え :id=h-feddc492322c
+## データの並べ替え :id=h-feddc492322c
 
 <a id="section-3"></a>
 
-## 並べ替えの規則 :id=h-18252eb7e2a4
+### 並べ替えの規則 :id=h-18252eb7e2a4
 
-### 1つのカラムでの並べ替え :id=h-644641584086
+#### 1つのカラムでの並べ替え :id=h-644641584086
 
 ORDER BY 句で並べ替えます。
 
@@ -198,7 +203,7 @@ SELECT last_name, job_id, department_id, hire_date
 FROM employees ORDER BY hire_date ;
 ```
 
-### 複数のカラムでの並べ替え :id=h-e3e4854e97d6
+#### 複数のカラムでの並べ替え :id=h-e3e4854e97d6
 
 - 通常のSELECTは選択リストにない列でも並べ替えられます。ただしDISTINCTや集合演算には追加の制約があり、一律には適用できません。
 - 複数のカラムで並べ替える場合、最初のカラムの値が同じ行の間でだけ、2番目のカラムの順序が使われます。最初のカラムの値がすべて一意なら、2番目のカラムでの並べ替えは行われません。
@@ -210,11 +215,11 @@ FROM employees ORDER BY department_id, salary DESC;
 
 <a id="section-4"></a>
 
-# ページング :id=h-03953991f1e1
+## ページング :id=h-03953991f1e1
 
 <a id="section-5"></a>
 
-## ページングの仕組み :id=h-cab99cc8b7e6
+### ページングの仕組み :id=h-cab99cc8b7e6
 
 ページング表示とは、指定した条件に従い、データベースの結果セットを部分ごとに表示することです。
 
@@ -247,7 +252,7 @@ SELECT * FROM employees ORDER BY employee_id LIMIT 20, 10;
 
 <a id="section-6"></a>
 
-## 補足 :id=h-0f9a32202131
+### 補足 :id=h-0f9a32202131
 
 行数制限の構文はDBMSごとに異なります。MySQL、PostgreSQL、MariaDB、SQLiteはLIMITに対応し、通常はORDER BYの後に置きます。ロック句などの特殊な場合を含む完全な順序は各製品の文書で確認します。
 
@@ -271,7 +276,7 @@ SELECT * FROM employees ORDER BY employee_id LIMIT 20, 10;
 
 <a id="section-7"></a>
 
-# MySQL の複数テーブルの検索 :id=h-26bef0493dcf
+## MySQL の複数テーブルの検索 :id=h-26bef0493dcf
 
 ### 等価結合 :id=h-e8ecf5600447
 

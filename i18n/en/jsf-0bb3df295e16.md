@@ -1,4 +1,4 @@
-# JSF HTML tags :id=h-470e86bcde9b
+# JSF tags and Facelets :id=h-e12e66efcc39
 
 Look up tag usage by input, output, conversion, validation, tables, and events.
 
@@ -10,11 +10,16 @@ Look up tag usage by input, output, conversion, validation, tables, and events.
 
 **Contents**
 
+- [JSF HTML tags](#chapter-intro)
 - [JSF converter tags](#section-1)
 - [JSF validator tags](#section-2)
 - [JSF table tags](#section-3)
 - [Event handling](#section-4)
 - [Facelets technology](#section-5)
+
+<a id="chapter-intro"></a>
+
+## JSF HTML tags :id=h-470e86bcde9b
 
 ### `<h:inputText>` :id=h-3c798e6cf4e7
 
@@ -1319,7 +1324,7 @@ Create an input field with `<h:inputText>`, then use `f:ajax` inside it to make 
 
 <a id="section-1"></a>
 
-# JSF converter tags :id=h-dc0aa692831f
+## JSF converter tags :id=h-dc0aa692831f
 
 JSF provides converters to convert data in its UI components into objects used in managed beans, and vice versa.
 
@@ -1612,7 +1617,7 @@ public class URLConverter implements Converter {
 
 <a id="section-2"></a>
 
-# JSF validator tags :id=h-5d11d4170391
+## JSF validator tags :id=h-5d11d4170391
 
 JSF has built-in validators for its UI components. Validator tags can validate field lengths and input types, including those of custom objects.
 
@@ -1865,7 +1870,7 @@ public class EmailValidator implements Validator {
 
 <a id="section-3"></a>
 
-# JSF table tags :id=h-c2e39e35957f
+## JSF table tags :id=h-c2e39e35957f
 
 ### `<h:dataTable>` :id=h-ab796ed8beed
 
@@ -2346,7 +2351,7 @@ The following is the code in the `index.xhtml` file:
 
 <a id="section-4"></a>
 
-# Event handling :id=h-f6bae4bbd460
+## Event handling :id=h-f6bae4bbd460
 
 ### JSF value change events :id=h-bb161cba7324
 
@@ -2517,9 +2522,9 @@ Using the method above
 
 <a id="section-5"></a>
 
-# Facelets technology :id=h-e0df1614e643
+## Facelets technology :id=h-e0df1614e643
 
-\*\*Facelets \*\*is a lightweight page declaration language for building JSF (JavaServer Faces) views in HTML style.
+Facelets is a lightweight page declaration language for building JSF (JavaServer Faces) views in HTML style.
 
 It includes the following features:
 

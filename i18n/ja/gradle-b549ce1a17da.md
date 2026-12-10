@@ -116,6 +116,10 @@ BUILD SUCCESSFUL と表示されたら build/reports/tests/test/index.html を�
 
 Maven の package はそれ以前のライフサイクルのフェーズを順に通ります。Gradle はタスクグラフに従います。Java プラグインの build は check と assemble に依存し、既定ではそれぞれ test と jar が含まれます。jar 単体では test は実行されません。`build --dry-run` でタスクの順序を確認できます。
 
+![build の依存関係は二つに分かれ、check が test、assemble が jar に依存する。](Resources/diagrams/gradle-build-tasks.svg)
+
+矢印は各タスクから必要なタスクを指します。ライブラリを作るには jar、テストまで実行するには build を指定します。
+
 | 目的 | Maven | Gradle Wrapper の引数 |
 | --- | --- | --- |
 | テストを実行 | mvn test | test |

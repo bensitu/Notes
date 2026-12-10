@@ -97,6 +97,10 @@ Replicas and partitions solve different problems: replicas provide fault toleran
 
 The client disables automatic commits and automatic offset storage. Processing order: parse and validate → record the effect and eventId in a SQLite transaction → synchronously commit the position after that message, checking returned partition-level errors.
 
+![A partition retains offsets 40 through 44. Groups A and B committed 43 and 41 and resume at those respective offsets.](Resources/diagrams/kafka-group-offsets.svg)
+
+For example, while these records remain in partition 0, A processes through 42 and commits 43. B processes through 40 and commits 41. Changing groups selects a different starting position in the same log.
+
 If the database fails, do not commit the offset. A crash after database commit but before offset commit can replay the record. A database uniqueness constraint prevents the same effect for the same eventId from occurring twice; reusing ID with different content raises an error.
 
 ```powershell

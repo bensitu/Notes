@@ -32,9 +32,9 @@ SpringMVC は Spring フレームワークの一部で、主に Web 開発に使
 SpringMVC では主に次の内容を学びます。
 
 - SpringMVC の概要
-- \==リクエストとレスポンス==
-- \==REST スタイル==
-- \==SSM の連携（アノテーション版）==
+- リクエストとレスポンス
+- REST スタイル
+- SSM の連携（アノテーション版）
 - インターセプター
 
 SpringMVC は Web 層のフレームワークで、フロントエンドからリクエストとデータを受け取り、処理して結果を返します。そのため、リクエストとレスポンスの扱いは SpringMVC の重要な内容です。
@@ -45,10 +45,10 @@ SSM の連携は、学んだ SpringMVC + Spring + Mybatis を組み合わせて�
 
 SpringMVC の学習の最終目標は次のとおりです。
 
-1. \==SpringMVC でのリクエストパラメーター取得と json レスポンスを習得する==
-2. \==REST スタイルのリクエストパス設定と引数の受け渡しを使いこなす==
+1. SpringMVC でのリクエストパラメーター取得と json レスポンスを習得する
+2. REST スタイルのリクエストパス設定と引数の受け渡しを使いこなす
 3. 実際の業務に応じたフロントエンドとバックエンド間の通信仕様を定義し、実装できるようになる
-4. \==SSM の連携技術で任意の業務モジュールを開発する==
+4. SSM の連携技術で任意の業務モジュールを開発する
 
 <a id="section-1"></a>
 
@@ -84,7 +84,7 @@ SpringMVC を学ぶ前に、現在の Web アプリケーションの作り方�
 
 - この分離構成の例では、バックエンドがデータを返し、フロントエンドがページを描画します。Spring MVC は、サーバー側のテンプレートビューも引き続きサポートします。
 - この例のデータ形式は JSON ですが、非同期リクエストで HTML、テキスト、ファイルなどを受け取ることもできます。
-- SpringMVC が ==主に== 担当するのは次のことです。
+- SpringMVC が 主に 担当するのは次のことです。
   - controller でリクエストとデータを受け取る方法
   - リクエストとデータを業務層に渡す方法
   - レスポンスデータを json に変換してフロントエンドに返す方法
@@ -122,13 +122,13 @@ SpringMVC の作成手順もほぼ同じです。具体的な流れを確認し�
 
 2\. Tomcat を設定し、Web プロジェクトを読み込む（Tomcat プラグイン）。
 
-3\. 依存関係を導入する（==SpringMVC== + Servlet）。
+3\. 依存関係を導入する（SpringMVC + Servlet）。
 
-4\. リクエスト処理クラスを定義する（==UserController==）。
+4\. リクエスト処理クラスを定義する（UserController）。
 
-5\. ==リクエストマッピングを設定する。==
+5\. リクエストマッピングを設定する。
 
-6\. ==SpringMVC を Tomcat コンテナーに読み込むように設定する。==
+6\. SpringMVC を Tomcat コンテナーに読み込むように設定する。
 
 ### 2.1 要件の分析 :id=h-99425b85252c
 
@@ -191,7 +191,7 @@ pom.xml の不要な内容を削除し、SpringMVC が必要とする依存関�
 
 ```
 
-\*\*説明：\*\* servlet の依存関係に `<scope>provided</scope>` が必要なのはなぜでしょうか。
+servlet の依存関係に `<scope>provided</scope>` が必要なのはなぜでしょうか。
 
 - scope は、maven で jar の依存関係の適用範囲を指定します。
 
@@ -455,7 +455,7 @@ Spring の設定クラス `SpringConfig` では、以前の `@ComponentScan` の
 
 パッケージ構成を見ると、Spring が SpringMVC の controller までスキャンしています。次に、その解決方法を学びます。
 
-今回の問題は、==役割が違う Spring が、SpringMVC の bean を誤って読み込むのをどう防ぐか== ということです。
+今回の問題は、役割が違う Spring が、SpringMVC の bean を誤って読み込むのをどう防ぐか ということです。
 
 #### 2.5.2 方針の検討 :id=h-d1aee2914f7e
 
@@ -679,7 +679,7 @@ public class App{
 
 ![1630462200947](Resources/1630462200947.png)
 
-\==注意：このテストでは SpringMvcConfig 設定クラスの @ComponentScan をコメントアウトしてください。そうしなければ、エラーは発生しません。==
+注意：このテストでは SpringMvcConfig 設定クラスの @ComponentScan をコメントアウトしてください。そうしなければ、エラーは発生しません。
 
 理由は次のとおりです。
 
@@ -790,13 +790,13 @@ post リクエストを試すためにページと form を用意するのは手
 
 ![1630464783034](Resources/1630464783034.png)
 
-\*\*注意：\*\* 最初のリクエストでは新しいディレクトリを作成します。以後は同じディレクトリに直接保存でき、新しく作る必要はありません。
+最初のリクエストでは新しいディレクトリを作成します。以後は同じディレクトリに直接保存でき、新しく作る必要はありません。
 
 <a id="section-4"></a>
 
 ## 4. リクエストとレスポンス :id=h-f4d3cb4f9745
 
-入門例を終えたので、SpringMVC を体系的に学びます。SpringMVC は Web 層のフレームワークで、リクエストとデータを受け取り、結果を返します。そのため、この章は SpringMVC の ==重要な内容== で、主に次の4つを説明します。
+入門例を終えたので、SpringMVC を体系的に学びます。SpringMVC は Web 層のフレームワークで、リクエストとデータを受け取り、結果を返します。そのため、この章は SpringMVC の 重要な内容 で、主に次の4つを説明します。
 
 - リクエストのマッピングパス
 - リクエストパラメーター
@@ -1397,7 +1397,7 @@ public String pojoParam(User user){
 **注意：**
 
 - POJO を受け取る場合も、フロントエンドの GET と POST の送信方法は変わりません。
-- \==リクエストのキー名と POJO のプロパティ名を一致させます。一致しないと格納できません。==
+- リクエストのキー名と POJO のプロパティ名を一致させます。一致しないと格納できません。
 
 #### 4.3.3 入れ子の POJO 型の引数 :id=h-51511b35b684
 
@@ -1446,7 +1446,7 @@ public String pojoParam(User user){
 
 **注意：**
 
-\==リクエストのキー名と POJO のプロパティ名を一致させます。一致しないと格納できません。==
+リクエストのキー名と POJO のプロパティ名を一致させます。一致しないと格納できません。
 
 #### 4.3.4 配列型の引数 :id=h-766c34e2907e
 
@@ -1534,7 +1534,7 @@ public String listParam(@RequestParam List<String> likes){
 
 ### 4.4 JSON データの受け渡し :id=h-cfb507da46bd
 
-前に説明したように、非同期呼び出しがよく使われます。フロントエンドとバックエンド間では ==JSON== 形式でデータを交換します。フロントエンドが JSON を送る場合、バックエンドはどう受け取ればよいでしょうか。
+前に説明したように、非同期呼び出しがよく使われます。フロントエンドとバックエンド間では JSON 形式でデータを交換します。フロントエンドが JSON を送る場合、バックエンドはどう受け取ればよいでしょうか。
 
 JSON のデータには、主に3つの形式があります。
 
@@ -1698,7 +1698,7 @@ SpringMVC で JSON データを受け取る手順：
 
 | 名称 | @EnableWebMvc           |
 | -- | ----------------------- |
-| 型  | ==設定クラスのアノテーション==       |
+| 型  | 設定クラスのアノテーション       |
 | 位置 | SpringMVC の設定クラス宣言の上    |
 | 役割 | SpringMVC の各種補助機能を有効にする |
 
@@ -1706,7 +1706,7 @@ SpringMVC で JSON データを受け取る手順：
 
 | 名称 | @RequestBody                                   |
 | -- | ---------------------------------------------- |
-| 型  | ==仮引数のアノテーション==                                |
+| 型  | 仮引数のアノテーション                                |
 | 位置 | SpringMVC コントローラーメソッドの仮引数の宣言の前                 |
 | 役割 | リクエスト本文のデータを仮引数に渡します。1つのハンドラーメソッドでは1回だけ使用できます。 |
 
@@ -1787,7 +1787,7 @@ PostMan で、異なる2つの日付形式を含むリクエストを送りま�
 
 送信すると、ページに400、コンソールにエラーが表示されます。
 
-Resolved \[org.springframework.web.method.annotation.==MethodArgumentTypeMismatchException==: Failed to convert value of type 'java.lang.String' to required type 'java.util.Date'; nested exception is org.springframework.core.convert.==ConversionFailedException==: Failed to convert from type \[java.lang.String] to type \[java.util.Date] for value '2088-08-08'; nested exception is java.lang.IllegalArgumentException]
+Resolved \[org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Failed to convert value of type 'java.lang.String' to required type 'java.util.Date'; nested exception is org.springframework.core.convert.ConversionFailedException: Failed to convert from type \[java.lang.String] to type \[java.util.Date] for value '2088-08-08'; nested exception is java.lang.IllegalArgumentException]
 
 エラーから、`2088-08-08` を日付型に変換できなかったことが分かります。SpringMVC が既定で対応する形式は `yyyy/MM/dd` ですが、送った値が一致しないため、SpringMVC は変換できません。
 
@@ -1841,7 +1841,7 @@ PostMan で、異なる2つの日付形式を含むリクエストを送りま�
 
 | 名称     | @DateTimeFormat             |
 | ------ | --------------------------- |
-| 型      | ==仮引数のアノテーション==             |
+| 型      | 仮引数のアノテーション             |
 | 位置     | SpringMVC コントローラーメソッドの仮引数の前 |
 | 役割     | 日付と時刻のデータ形式を設定する            |
 | 関連する属性 | pattern：日付と時刻の書式文字列         |
@@ -2133,7 +2133,7 @@ public class UserController {
 }
 ```
 
-戻り値をエンティティ型にしてオブジェクトを返すと、対応する json データを返せます。==@ResponseBody== と ==@EnableWebMvc== が必要です。
+戻り値をエンティティ型にしてオブジェクトを返すと、対応する json データを返せます。@ResponseBody と @EnableWebMvc が必要です。
 
 サーバーを再起動し、`http://localhost/toJsonPOJO` にアクセスします。
 
@@ -2176,7 +2176,7 @@ public class UserController {
 
 | 名称     | @ResponseBody                                              |
 | ------ | ---------------------------------------------------------- |
-| 型      | ==メソッド／クラスのアノテーション==                                       |
+| 型      | メソッド／クラスのアノテーション                                       |
 | 位置     | SpringMVC のコントローラーメソッドまたはクラス宣言の上                           |
 | 役割     | コントローラーの戻り値をレスポンス本文にします。<br/> をクラスに付けると、すべてのメソッドに適用されます。   |
 | 関連する属性 | なし。返却形式は HttpMessageConverter とレスポンスの Content-Type で決まります。 |
@@ -2184,8 +2184,8 @@ public class UserController {
 **説明：**
 
 - このアノテーションはクラスにもメソッドにも付けられます。
-- クラスに付けると、全メソッドに @ReponseBody の機能が適用されます。
-- メソッドに @ReponseBody がある場合：
+- クラスに付けると、全メソッドに @ResponseBody の機能が適用されます。
+- メソッドに @ResponseBody がある場合：
   - 戻り値が文字列なら、そのままテキストとしてフロントエンドへ返します。
   - 戻り値がオブジェクトなら、JSON に変換して返します。
 
@@ -2207,7 +2207,7 @@ REST スタイルでは、次の内容を学びます。
 
 ### 5.1 REST の概要 :id=h-1a51ac79ec3d
 
-- \==REST==（Representational State Transfer、表現状態転送）は、ソフトウェアアーキテクチャの ==スタイル== です。
+- REST（Representational State Transfer、表現状態転送）は、ソフトウェアアーキテクチャの スタイル です。
 
   ネットワークリソースの表し方には2つあります。
 
@@ -2229,7 +2229,7 @@ REST の利点は次のとおりです。
 
 ただし、同じ URL で追加、更新、検索ができるなら、どの操作なのかをどう区別すればよいでしょうか。
 
-- REST スタイルでは、==動作== でリソースへの操作を区別します。
+- REST スタイルでは、動作 でリソースへの操作を区別します。
   - `http://localhost/users` 全ユーザー情報の検索 GET（検索）
   - `http://localhost/users/1` 指定ユーザー情報の検索 GET（検索）
   - `http://localhost/users` ユーザー情報の追加 POST（追加／保存）
@@ -2245,7 +2245,7 @@ REST の利点は次のとおりです。
 - PUT リクエストは更新に使います。
 - DELETE リクエストは削除に使います。
 
-ただし、==注意してください。==
+ただし、注意してください。
 
 - REST はアーキテクチャのスタイルで、CRUD との対応は入門用の簡略化です。ただし HTTP メソッドの安全性と冪等性には標準の意味があり、守る必要があります。[HTTP メソッドの意味](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2)。
   - REST のアーキテクチャに従って設計すると、開発の複雑さを減らし、システムの拡張性を高められます。
@@ -2255,7 +2255,7 @@ REST の利点は次のとおりです。
 
 REST スタイルが分かったら、次によく出てくる `RESTful` という言葉を確認します。RESTful とは何でしょうか。
 
-- REST スタイルに従ったリソースへのアクセスを ==RESTful== と呼びます。
+- REST スタイルに従ったリソースへのアクセスを RESTful と呼びます。
 
 今後は REST スタイルに従ってバックエンドへアクセスすることが多く、主に RESTful に基づいて開発します。
 
@@ -2664,25 +2664,21 @@ public class UserController {
 
 RESTful の入門例では、次の内容を学びます。
 
-(1) HTTP リクエストの動作（動詞）の設定
+この設定では DELETE /users/42 の 42 が id に入ります。対応関係を確かめるため、ここでは ID をそのまま返します。
 
-@RequestMapping(value="",==method== = RequestMethod.==POST|GET|PUT|DELETE==)
-
-(2) リクエストパラメーター（パス変数）の設定
-
-@RequestMapping(value="/users/=={id}==",method = RequestMethod.DELETE)
-
-@ReponseBody
-
-public String delete(==@PathVariable== Integer ==id==){
-
+```java
+@RequestMapping(value = "/users/{id}", method = RequestMethod.DELETE)
+@ResponseBody
+public String delete(@PathVariable("id") Integer id) {
+    return id.toString();
 }
+```
 
 #### 重要事項1：@PathVariable :id=h-14ecd1ce5e54
 
 | 名称 | @PathVariable                                      |
 | -- | -------------------------------------------------- |
-| 型  | ==仮引数のアノテーション==                                    |
+| 型  | 仮引数のアノテーション                                    |
 | 位置 | SpringMVC コントローラーメソッドの仮引数の宣言の前                     |
 | 役割 | パスパラメーターとハンドラーメソッドの仮引数を結び付けます。名前を1対1で対応させる必要があります。 |
 
@@ -2699,7 +2695,7 @@ public String delete(==@PathVariable== Integer ==id==){
 
 ### 5.3 RESTful による簡単な開発 :id=h-2fa6e92cfc59
 
-RESTful を実装して、==手間がかかる== と感じたかもしれません。どこが問題でしょうか。
+RESTful を実装して、手間がかかる と感じたかもしれません。どこが問題でしょうか。
 
 ![1630507339724](Resources/1630507339724.png)
 
@@ -2712,7 +2708,7 @@ RESTful を実装して、==手間がかかる== と感じたかもしれませ�
 この3つの問題を、どう解決すればよいでしょうか。
 
 ```java
-@RestController //@Controller + ReponseBody
+@RestController //@Controller + ResponseBody
 @RequestMapping("/books")
 public class BookController {
 
@@ -2779,7 +2775,7 @@ public class BookController {
 
 | 名称 | @RestController                                                              |
 | -- | ---------------------------------------------------------------------------- |
-| 型  | ==クラスアノテーション==                                                               |
+| 型  | クラスアノテーション                                                               |
 | 位置 | SpringMVC に基づく RESTful コントローラークラス宣言の上                                        |
 | 役割 | コントローラーを RESTful スタイルに設定します。<br/> は @Controller と @ResponseBody を組み合わせた機能です。 |
 
@@ -2787,7 +2783,7 @@ public class BookController {
 
 | 名称     | @GetMapping @PostMapping @PutMapping @DeleteMapping                       |
 | ------ | ------------------------------------------------------------------------- |
-| 型      | ==メソッドアノテーション==                                                           |
+| 型      | メソッドアノテーション                                                           |
 | 位置     | SpringMVC に基づく RESTful コントローラーメソッド宣言の上                                    |
 | 役割     | リクエストパスと動作を設定します。それぞれ1つの動作に対応します。<br/> 例えば @GetMapping は GET リクエストに対応します。 |
 | 関連する属性 | value（既定）：リクエストパス                                                         |
@@ -2804,7 +2800,7 @@ public class BookController {
 
 ![1630508367105](Resources/1630508367105.png)
 
-\*\*説明：\*\* この例では、SpringMVC で RESTful を使ってフロントエンドとバックエンドを連携することが中心です。データベースには接続せず、すべて `假` データで開発します。
+この例では、SpringMVC で RESTful を使ってフロントエンドとバックエンドを連携することが中心です。データベースには接続せず、すべて `假` データで開発します。
 
 手順の整理：
 

@@ -74,7 +74,7 @@ Component tests use jsdom and do not establish correctness of browser layout, co
 
 ## Real API and browser tests :id=h-7721de07947c
 
-The backend must still be running locally on 8080. Use the same password as the backend:
+Keep the local Java test backend running on port 8080. Open a new PowerShell at the repository root and set the test password to the value used to start the backend.
 
 ```powershell
 Set-Location examples/react-taskboard
@@ -82,6 +82,8 @@ npx playwright install chromium
 $env:APP_PASSWORD = 'local-demo-change-me'
 npm run test:e2e
 ```
+
+Locally, Playwright can reuse this example’s React dev server on port 5174 or start it when the port is free. Keep that port free in CI.
 
 The flow uses the real Java API for login, creation, completion, logout, and route navigation; do not change the server to return fake success. Test databases and accounts must be separate from production; test records must not be written into real users' environments.
 

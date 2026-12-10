@@ -77,7 +77,7 @@ Spring は XML、@Component、@Bean でオブジェクトを登録できます�
 | @Autowired             | 規則に従って依存関係を注入する。required=false は任意であることを示す |
 | @Qualifier / @Primary  | 同じ型の候補が複数ある場合の選択を決める                       |
 
-これらのアノテーションは開発者向けの名前だけではありません。Controller は MVC の識別に、Repository は例外変換に関与します。アプリケーションでは BeanFactory を使用できますが、ApplicationContext はその上にイベント、リソース、国際化��どを提供するため、通常はより便利です。
+これらのアノテーションは開発者向けの名前だけではありません。Controller は MVC の識別に、Repository は例外変換に関与します。アプリケーションでは BeanFactory を使用できますが、ApplicationContext はその上にイベント、リソース、国際化などを提供するため、通常はより便利です。
 
 <a id="section-4"></a>
 
@@ -540,7 +540,7 @@ public void buyBook(Long bookId, Long userId) throws Exception {
 
 デフォルトのプロキシ方式では、Service が自身の別メソッドを直接呼ぶとプロキシを経由しません。@Transactional を付けるだけでは、その内部呼び出しによる新しいトランザクションの作成は保証されません。エラーを捕捉して黙って成功を返したり、トランザクション内で Spring 管理の接続を手動コミットしたりしないでください。
 
-| SQL ���準の分離レベル   | ダーティリード | 非再現読み取り | ファントムリード |
+| SQL 標準の分離レベル   | ダーティリード | 非再現読み取り | ファントムリード |
 | ---------------- | ------- | ------- | -------- |
 | READ UNCOMMITTED | 許容      | 許容      | 許容       |
 | READ COMMITTED   | 防止      | 許容      | 許容       |

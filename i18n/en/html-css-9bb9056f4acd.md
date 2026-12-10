@@ -23,7 +23,7 @@ Place code snippets in the appropriate part of an HTML file. Multiple tag exampl
 
 <a id="section-1"></a>
 
-# Chapter 1. HTML and CSS :id=h-a2285106b58f
+## Chapter 1. HTML and CSS :id=h-a2285106b58f
 
 What is HTML? It stands for HyperText Markup Language. Familiar web pages are written with it; HTML defines their content and structure.
 
@@ -34,7 +34,7 @@ What is CSS? It stands for Cascading Style Sheets and describes the presentation
 
 <a id="section-2"></a>
 
-## 1. HTML elements :id=h-f12b2d002a13
+### 1. HTML elements :id=h-f12b2d002a13
 
 HTML consists of a series of `elements`, for example:
 
@@ -82,7 +82,7 @@ Elements without content are called void elements, for example:
 
 <a id="section-3"></a>
 
-## 2. HTML pages :id=h-cef4c9cc0660
+### 2. HTML pages :id=h-cef4c9cc0660
 
 The individual HTML elements introduced above can form parts of a complete HTML page.
 
@@ -106,11 +106,11 @@ The individual HTML elements introduced above can form parts of a complete HTML 
 
 <a id="section-4"></a>
 
-## 3. Common elements :id=h-749873704944
+### 3. Common elements :id=h-749873704944
 
-### 1) Text :id=h-27194da8f7b2
+#### 1) Text :id=h-27194da8f7b2
 
-#### Heading :id=h-1567707263ac
+##### Heading :id=h-1567707263ac
 
 ```html
 <h1>1号标题</h1>
@@ -121,13 +121,13 @@ The individual HTML elements introduced above can form parts of a complete HTML 
 <h6>6号标题</h6>
 ```
 
-#### Paragraph :id=h-1603a541ab30
+##### Paragraph :id=h-1603a541ab30
 
 ```html
 <p>段落</p>
 ```
 
-#### List :id=h-82216a322882
+##### List :id=h-82216a322882
 
 Unordered list
 
@@ -171,7 +171,7 @@ Multilevel list
 </ul>
 ```
 
-#### Anchor :id=h-39e513a01eff
+##### Anchor :id=h-39e513a01eff
 
 Anchor, hyperlink
 
@@ -179,9 +179,9 @@ Anchor, hyperlink
 <a href="网页地址">超链接文本</a>
 ```
 
-### 2) Multimedia :id=h-498d75f4c32a
+#### 2) Multimedia :id=h-498d75f4c32a
 
-#### Image :id=h-63e9a21fe8be
+##### Image :id=h-63e9a21fe8be
 
 ```html
 <img src="文件路径">
@@ -199,21 +199,21 @@ src has three formats
 
 - object URL, used with JavaScript
 
-#### Video :id=h-57742c04bc4b
+##### Video :id=h-57742c04bc4b
 
 ```html
 <video src="文件路径"></video>
 ```
 
-#### Audio :id=h-d092c1fe90db
+##### Audio :id=h-d092c1fe90db
 
 ```html
 <audio src="文件路径"></audio>
 ```
 
-### 3) Forms :id=h-c7596abba6dd
+#### 3) Forms :id=h-c7596abba6dd
 
-#### Purpose and syntax :id=h-1a8c45148395
+##### Purpose and syntax :id=h-1a8c45148395
 
 A form **collects** the **data** entered by users and **submits it to the server**.
 
@@ -240,7 +240,7 @@ Example explanations:
 - Form controls offer various ways to collect data
   - Ordinary controls generally need a nonempty name to enter the submitted data. Disabled controls and unchecked checkboxes/radio buttons are omitted; having a name alone does not guarantee submission.
 
-#### Common form controls :id=h-e8023407856c
+##### Common form controls :id=h-e8023407856c
 
 Text field
 
@@ -289,9 +289,9 @@ File upload
 
 <a id="section-5"></a>
 
-## 4. HTTP requests :id=h-b0aa1ccb65cb
+### 4. HTTP requests :id=h-b0aa1ccb65cb
 
-### 1) Request structure :id=h-fb6ce57a7090
+#### 1) Request structure :id=h-fb6ce57a7090
 
 The following shows the textual format of an HTTP/1.1 request: a request line, headers, a blank line, and an optional body. Not every request has a body. HTTP/2 and HTTP/3 use different framing formats.
 
@@ -301,9 +301,9 @@ The following shows the textual format of an HTTP/1.1 request: a request line, h
 
 You can test with the telnet program
 
-### 2) Request methods and data formats :id=h-45af69c1a0da
+#### 2) Request methods and data formats :id=h-45af69c1a0da
 
-#### GET request example :id=h-7c79b517906a
+##### GET request example :id=h-7c79b517906a
 
 ```
 GET /test2?name=%E5%BC%A0&age=20 HTTP/1.1
@@ -312,7 +312,7 @@ Host: localhost
 
 - %E5%BC%A0 is the URL-encoded form of the character 张
 
-#### POST request example :id=h-ea84220e83cf
+##### POST request example :id=h-ea84220e83cf
 
 ```
 POST /test2 HTTP/1.1
@@ -329,7 +329,7 @@ application/x-www-form-urlencoded format details:
 - Separate multiple parameters with &
 - Form encoding turns 张 into %E5%BC%A0 and spaces into +. Prefer native form submission or URLSearchParams for application/x-www-form-urlencoded data rather than manually joining encodeURIComponent() results. See the [URL Standard](https://url.spec.whatwg.org/#application/x-www-form-urlencoded).
 
-#### JSON request example :id=h-f5e06406f056
+##### JSON request example :id=h-f5e06406f056
 
 ```
 POST /test3 HTTP/1.1
@@ -361,7 +361,7 @@ JSON array format
 [元素1, 元素2, ...]
 ```
 
-#### Multipart request example :id=h-928182d2d324
+##### Multipart request example :id=h-928182d2d324
 
 ```
 POST /test2 HTTP/1.1
@@ -384,7 +384,7 @@ Content-Disposition: form-data; name="age"
 - The opening delimiter is `--分隔符`
 - The closing delimiter is `--分隔符--`
 
-#### Data format summary :id=h-5fe40a07e974
+##### Data format summary :id=h-5fe40a07e974
 
 Sending from the client
 
@@ -401,7 +401,7 @@ Receiving on the server
 - Spring receives application/x-www-form-urlencoded and multipart/form-data data in the same way: match JavaBean property names to request parameter names.
 - To receive application/json data, Spring uses the @RequestBody annotation with a JavaBean.
 
-### 3) How sessions work :id=h-fc700102c3f0
+#### 3) How sessions work :id=h-fc700102c3f0
 
 HTTP is stateless, with sessions supported separately
 
@@ -449,7 +449,7 @@ i -->> -Client :
 end
 ```
 
-### 4) How JWT works :id=h-fd284e53e42b
+#### 4) How JWT works :id=h-fd284e53e42b
 
 Implement authentication with JWT
 
@@ -493,11 +493,11 @@ Authorization: Bearer <access-token>
 
 <a id="section-6"></a>
 
-## 5. CSS :id=h-ea8e39d54d32
+### 5. CSS :id=h-ea8e39d54d32
 
 Cascading Style Sheets describes the presentation and appearance of web pages
 
-### 1) Selectors :id=h-6083ad8d88fa
+#### 1) Selectors :id=h-6083ad8d88fa
 
 - Type selector: matches by tag name (element selector)
 
@@ -505,13 +505,13 @@ Cascading Style Sheets describes the presentation and appearance of web pages
 
 - ID selector: matches an element's id attribute
 
-### 2) Properties and values :id=h-10f5d043cfad
+#### 2) Properties and values :id=h-10f5d043cfad
 
 - background-color : red;
 - ...
 - display
 
-### 3) Layout :id=h-e146896582e1
+#### 3) Layout :id=h-e146896582e1
 
 HTML elements related to layout
 

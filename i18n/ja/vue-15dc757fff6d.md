@@ -70,11 +70,11 @@ Vue 2 のバインド、リアクティビティ、コンポーネント、ル�
 
 <a id="section-1"></a>
 
-# 1. Vue の基礎知識と仕組み :id=h-e11991c4bd73
+## 1. Vue の基礎知識と仕組み :id=h-e11991c4bd73
 
 <a id="section-2"></a>
 
-## 1.1 Vue 入門 :id=h-1c84f367c6c6
+### 1.1 Vue 入門 :id=h-1c84f367c6c6
 
 - Vue を動かすには、設定オブジェクトを渡して Vue インスタンスを作成する必要があります。
 - demo コンテナー内のコードは、特別な Vue 構文が加わっている以外は HTML の規則に従います。
@@ -116,7 +116,7 @@ Vue 2 のバインド、リアクティビティ、コンポーネント、ル�
 
 <a id="section-3"></a>
 
-## 1.2 テンプレート構文 :id=h-e96fd73b52d5
+### 1.2 テンプレート構文 :id=h-e96fd73b52d5
 
 Vue のテンプレート構文には 2 種類あります。
 
@@ -165,7 +165,7 @@ Vue のテンプレート構文には 2 種類あります。
 
 <a id="section-4"></a>
 
-## 1.3 データバインド :id=h-0543ffa8f7aa
+### 1.3 データバインド :id=h-0543ffa8f7aa
 
 Vue には 2 種類のデータバインドがあります。
 
@@ -209,7 +209,7 @@ Vue には 2 種類のデータバインドがあります。
 
 <a id="section-5"></a>
 
-## 1.4 el と data の 2 通りの書き方 :id=h-f5b34506063c
+### 1.4 el と data の 2 通りの書き方 :id=h-f5b34506063c
 
 el の 2 通りの指定方法
 
@@ -272,7 +272,7 @@ data の 2 通りの書き方
 
 <a id="section-6"></a>
 
-## 1.5 Vue の MVVM :id=h-a3554dd373e5
+### 1.5 Vue の MVVM :id=h-a3554dd373e5
 
 - M：モデル（Model）—data 内のデータ
 - V：ビュー（View）—テンプレートのコード
@@ -280,7 +280,7 @@ data の 2 通りの書き方
 
 <a id="section-7"></a>
 
-## 1.6 データプロキシ :id=h-a990fe752554
+### 1.6 データプロキシ :id=h-a990fe752554
 
 > データプロキシの理解には、Object.defineProperty()、プロパティのフラグ、記述子、getter、setter などの JavaScript の知識が必要です。
 
@@ -323,7 +323,7 @@ console.log(descriptor)
 
 > 出力結果
 
-![参考画像](Resources/vue2/09b4bf67bb7843388fecd7da1572901f.png)
+![コンソールに値 John と writable、enumerable、configurable の各フラグが表示されている。](Resources/vue2/09b4bf67bb7843388fecd7da1572901f.png)
 
 **Object.defineProperty**(obj, prop, descriptor)
 
@@ -509,7 +509,7 @@ Object.defineProperty(obj2, 'x', {
 
 new で作った vm をコンソールに出力します。
 
-![参考画像](Resources/vue2/ea14682958924e37bf950f3960ee998e.png)
+![Vue インスタンス上に name と address が表示されている。](Resources/vue2/ea14682958924e37bf950f3960ee998e.png)
 
 設定した data が vm にバインドされています。先に結果を言うと、Vue が \_data の name と address を vm 自体へプロキシしています。
 
@@ -517,7 +517,7 @@ new で作った vm をコンソールに出力します。
 
 まず \_data とは vm の \_data プロパティで、次の画像の部分です。
 
-![参考画像](Resources/vue2/bc4efbf50f414b1a9c1db2ff3581d228.png)
+![インスタンスの _data が監視対象のデータオブジェクトを指している。](Resources/vue2/bc4efbf50f414b1a9c1db2ff3581d228.png)
 
 この \_data はどこから来たのでしょうか。
 
@@ -561,13 +561,13 @@ new Vue の際、Vue は設定の data を処理して \_data に関連付け、
 
 1. Vue の初期化オプションに data プロパティを記述しました。
 
-![参考画像](Resources/vue2/e0051173ac224b408d037fda33de6410.png)
+![vm._data と渡した data の比較結果は true。](Resources/vue2/e0051173ac224b408d037fda33de6410.png)
 
 > 出力は true で、両方が同じオブジェクトと分かります。
 
 データプロキシに戻ると、**vm.\_data** の値を vm 自体へプロキシし、**vm.\_data.name** の代わりに vm.name を使えます。これが Vue のデータプロキシです。
 
-![参考画像](Resources/vue2/66b4020fbc5143aa8ddf3f6fd86af0ea.png)
+![学校名と住所を vm と vm._data から読むと、それぞれ同じ値になる。](Resources/vue2/66b4020fbc5143aa8ddf3f6fd86af0ea.png)
 
 すべて Object.defineProperty() で実現しています。この過程を再現してみます。
 
@@ -584,17 +584,17 @@ Object.defineProperty(vm, 'name', {
 
 > vm.\_data.name でも name にアクセスできるのに、なぜこの処理が必要なのでしょうか。
 
-補間の {{ name }} は {{ vm.name }} に相当します。データプロキシがないと、補間を次��ように書く必要があります。
+補間の {{ name }} は {{ vm.name }} に相当します。データプロキシがないと、補間を次のように書く必要があります。
 
 {{ \_data.name }} は直感的でなく、不自然です。Vue の設計は開発しやすい一方、仕組みを調べると少し複雑に感じますね。
 
 尚硅谷の張天禹先生による図です（説明が分かりやすいので、授業を強く勧めます）。
 
-![参考画像](Resources/vue2/8ccad88c5e40497587dadb3db07e1821.png)
+![Vue 2 がインスタンスのプロパティへのアクセスを _data の同名フィールドへ渡す。](Resources/vue2/8ccad88c5e40497587dadb3db07e1821.png)
 
 <a id="section-8"></a>
 
-## 1.7 イベント処理 :id=h-1cebd44af052
+### 1.7 イベント処理 :id=h-1cebd44af052
 
 イベントの基本的な使い方：
 
@@ -680,7 +680,7 @@ Object.defineProperty(vm, 'name', {
 
 <a id="section-9"></a>
 
-## 1.8 キーボードイベント :id=h-615e4918a5b0
+### 1.8 キーボードイベント :id=h-615e4918a5b0
 
 キーボードイベントの糖衣構文：@keydown、@keyup
 
@@ -721,7 +721,7 @@ Vue でよく使うキーの別名：
 
 <a id="section-10"></a>
 
-## 1.9 算出プロパティ :id=h-829c65b71d65
+### 1.9 算出プロパティ :id=h-829c65b71d65
 
 - 定義：必要なプロパティが存在しないため、既存のプロパティから計算して求める。
 - 仕組み：内部で Object.defineProperty の getter と setter を利用する。
@@ -780,7 +780,7 @@ Vue でよく使うキーの別名：
 4. set の呼び出し時点：fullName が変更されたとき。
 5. コンソールで fullName を変更して確認できます。
 
-![参考画像](Resources/vue2/0acfc64ee54d44418ff0a2750a6c4ffd.png)
+![コンソールで fullName に代入すると姓・名の欄と氏名表示が変わる。](Resources/vue2/0acfc64ee54d44418ff0a2750a6c4ffd.png)
 
 > 算出プロパティの省略形
 
@@ -815,7 +815,7 @@ Vue でよく使うキーの別名：
 
 <a id="section-11"></a>
 
-## 1.10 ウォッチャー :id=h-1cbcc016405c
+### 1.10 ウォッチャー :id=h-1cbcc016405c
 
 監視の watch：
 
@@ -967,7 +967,7 @@ Vue でよく使うキーの別名：
 4. 'numbers.a': {; handler() {; console.log('a が変わった'); } }
 5. 多階層の構造の全プロパティを監視する
 
-![参考画像](Resources/vue2/b5a0d88990404a5e90bea2788788ec39.png)
+![入れ子の値を変えると画面に 200 が表示され、numbers の変更がコンソールに記録される。](Resources/vue2/b5a0d88990404a5e90bea2788788ec39.png)
 
 > watch の省略形
 
@@ -1059,9 +1059,9 @@ Vue でよく使うキーの別名：
 
 <a id="section-12"></a>
 
-## 1.11 スタイルのバインド :id=h-0530418fc493
+### 1.11 スタイルのバインド :id=h-0530418fc493
 
-### **class のスタイル** :id=h-f5504096352f
+#### **class のスタイル** :id=h-f5504096352f
 
 書き方：:class="xxx"。xxx は文字列、オブジェクト、配列です。
 
@@ -1177,7 +1177,7 @@ Vue でよく使うキーの別名：
 1. コンテナーを用意する
 2. class のオブジェクトバインド：数と名前は確定し、使うかどうかを動的に決める場合に使う
 
-### **style のスタイル** :id=h-5565c1a19ede
+#### **style のスタイル** :id=h-5565c1a19ede
 
 オブジェクトと配列の 2 形式がある
 
@@ -1242,9 +1242,9 @@ Vue でよく使うキーの別名：
 
 <a id="section-13"></a>
 
-## 1.12 条件付きレンダリング :id=h-e27fbc2e3e34
+### 1.12 条件付きレンダリング :id=h-e27fbc2e3e34
 
-### v-if :id=h-fa7d81ae92c1
+#### v-if :id=h-fa7d81ae92c1
 
 - 記法：
 
@@ -1312,13 +1312,13 @@ Vue でよく使うキーの別名：
 5. 複数の条件を書く必要がなく、1 つで済みます。
 6. 考え方はイベント委譲の使い方に似ています。
 
-### **v-show** :id=h-25c217cabf44
+#### **v-show** :id=h-25c217cabf44
 
 - 書き方：v-show="式"
 - 切り替えの頻度が高い場合に適する
 - 表示しない DOM 要素は削除されず、display:none で隠すだけです。
 
-> v-if では要素を取得できない場合があ���ますが、v-show なら取得できます。
+> v-if では要素を取得できない場合がありますが、v-show なら取得できます。
 >
 > v-if は DOM 要素を実際に変更し、v-show は表示・非表示を切り替えます。
 
@@ -1338,9 +1338,9 @@ Vue でよく使うキーの別名：
 
 <a id="section-14"></a>
 
-## 1.13 リストのレンダリング :id=h-2d652a494f1a
+### 1.13 リストのレンダリング :id=h-2d652a494f1a
 
-### v-for ディレクティブ :id=h-4379a31173aa
+#### v-for ディレクティブ :id=h-4379a31173aa
 
 - リストデータを表示する
 - 構文：v-for="(item, index) in xxx" :key="yyy"
@@ -1408,7 +1408,7 @@ Vue でよく使うキーの別名：
 3. 文字列を走査する
 4. 指定回数だけ繰り返す
 
-### **key の仕組み** :id=h-e66d64abc180
+#### **key の仕組み** :id=h-e66d64abc180
 
 Vue の key の役割は何か（内部の仕組み）。
 
@@ -1424,17 +1424,17 @@ key は仮想 DOM の識別子です。
 
 まず前提として、実 DOM とは何か、実 DOM と仮想 DOM の違い、実 DOM と仮想 DOM のコード表現を見ます。
 
-#### 実 `DOM` とその解析の流れ :id=h-e622237fcab3
+##### 実 `DOM` とその解析の流れ :id=h-e622237fcab3
 
 参考にした「超级英雄」さんの記事：[https://juejin.cn/post/6844903895467032589](https://juejin.cn/post/6844903895467032589)
 
 `webkit` レンダリングエンジンの処理の流れ
 
-![img](Resources/vue2/b32d88931ee775d57b382d7585de3ad8.png)
+![WebKit の図。DOM ツリーとスタイル規則からレンダーツリーを作り、レイアウト・描画・表示へ進む。](Resources/vue2/b32d88931ee775d57b382d7585de3ad8.png)
 
 > 中国語版
 
-![img](Resources/vue2/cd1757feee540ef20c50b81af16d75ca.jpg)
+![中国語版の図。HTML と CSS の解析結果がレイアウトと描画につながる。](Resources/vue2/cd1757feee540ef20c50b81af16d75ca.jpg)
 
 ブラウザーの描画エンジンは大きく 5 段階で動きます。`DOM` ツリー作成 -> `Style Rules` 作成 -> `Render` ツリー構築 -> レイアウト（`Layout`）-> 描画（`Painting`）。
 
@@ -1452,7 +1452,7 @@ key は仮想 DOM の識別子です。
 
 - 第 3 段階は、DOM ツリーと CSS ルールから描画ツリーを作ることです。ブラウザーは DOM の表示対象ノードをたどり、対応する CSS ルールを適用します。各ノードには内容と対応するスタイルが含まれます。これが DOM ツリーとの大きな違いです。描画しない要素や display:none の要素は含まず、visibility:hidden の要素は含みます。
 
-- 第 4 段階は **レイアウト** です。描画ツリーのルートからたどり、各ノードの正確な大きさと位置を決めます。出力はボックスモデルで、画面内���各要素の位置とサイズを正確に表します。
+- 第 4 段階は **レイアウト** です。描画ツリーのルートからたどり、各ノードの正確な大きさと位置を決めます。出力はボックスモデルで、画面内の各要素の位置とサイズを正確に表します。
 
 - 第 5 段階は **描画ツリーのペイント** です。ツリーをたどり、レンダラーの paint() で内容を画面に表示します。この描画はブラウザーの UI バックエンドが担当します。
 
@@ -1464,7 +1464,7 @@ key は仮想 DOM の識別子です。
 
 **3、`CSS` 解析の注意点は何でしょうか。** `CSS` の照合は右から左で、入れ子が多いほど遅くなります。
 
-\*\*4、`JS` で実 `DOM` を操作するコストは何でしょうか。\*\* 従来の DOM 操作は性能に大きく影響します。DOM の頻繁な変更は reflow と repaint を起こし、レイアウト計算、再配置、描画を繰り返す負担が生じます。実 `DOM` の直接操作は性能を悪化させることがあります。実演してみます。
+二つの更新方法をコンソールで比較します。最初のループは同じ DOM 要素を書き換え続け、次のループはメモリー上で計算した値を最後に一度だけ書き込みます。
 
 ```html
 <div id="app"></div>
@@ -1496,21 +1496,17 @@ key は仮想 DOM の識別子です。
 
 1. DIV 要素を取得する
 2. 実 DOM の操作
-3. 仮想 DOM の操作
+3. 最後の計算結果を一度だけ書き込む
 
-![参考画像](Resources/vue2/0740cb16f1354358bed6ef638b90ebfe.png)
+![この実演で測定した二つの更新方法の所要時間がコンソールに並ぶ。](Resources/vue2/0740cb16f1354358bed6ef638b90ebfe.png)
 
-> 結果から実 DOM の操作は性能が低いと分かるため、なるべく再利用して DOM 操作を減らします。
+> 二つのループでは DOM の書き込み回数が異なります。ここで測定したのは繰り返し書き込むコストで、どちらもブラウザーを直接操作しています。
 
-#### **仮想 DOM の利点** :id=h-1ddd0ea78be0
+##### **仮想 DOM の利点** :id=h-1ddd0ea78be0
 
-```
-虚拟 `DOM` 就是为了解决浏览器性能问题而被设计出来的。如前，若一次操作中有 10 次更新 `DOM` 的动作，虚拟 `DOM` 不会立即操作 `DOM`，而是将这 10 次更新的 `diff` 内容保存到本地一个 `JS` 对象中，最终将这个 `JS` 对象一次性 `attch` 到 `DOM` 树上，再进行后续操作，避免大量无谓的计算量。所以，用 `JS` 对象模拟 `DOM` 节点的好处是，页面的更新可以先全部反映在 `JS` 对象(虚拟 `DOM` )上，操作内存中的 `JS` 对象的速度显然要更快，等更新完成后，再将最终的 `JS` 对象映射成真实的 `DOM`，交由浏览器去绘制。
+Vue 2 のレンダー関数は仮想ノードの木を生成します。データが変わると Vue が新旧のノードを比較し、必要な変更を実 DOM に反映します。安定した key によって、リストを更新しても同じレコードを識別できます。
 
-虽然这一个虚拟 DOM 带来的一个优势，但并不是全部。虚拟 DOM 最大的优势在于抽象了原本的渲染过程，实现了跨平台的能力，而不仅仅局限于浏览器的 DOM，可以是安卓和 IOS 的原生组件，可以是近期很火热的小程序，也可以是各种GUI。
-
-回到最开始的问题，虚拟 DOM 到底是什么，说简单点，就是一个普通的 JavaScript 对象，包含了 `tag`、`props`、`children` 三个属性。
-```
+次の例では `tag`、`props`、`children` を持つ簡略化したノードを作り、画面上の要素に変換します。[Vue 2 のレンダー関数](https://v2.vuejs.org/v2/guide/render-function.html)
 
 > 次に仮想 DOM を手動で実装します。
 >
@@ -1522,7 +1518,7 @@ key は仮想 DOM の識別子です。
 
 **アルゴリズムの実装**
 
-\*\*（1）\*\* JS オブジェクトで DOM ツリーを表す：
+（1） JS オブジェクトで DOM ツリーを表す：
 
 ```html
 <div id="virtual-dom">
@@ -1575,9 +1571,9 @@ let ul = el('div', { id: 'Virtual DOM' }, [
 
 これで `ul` は `JavaScript` オブジェクトで表した `DOM` 構造になります。`ul` を出力すると次の構造です。
 
-![参考画像](Resources/vue2/9fb2a6336a61477c8ea39677716d1f52.png)
+![展開した Element オブジェクトに tagName、props、children が表示される。](Resources/vue2/9fb2a6336a61477c8ea39677716d1f52.png)
 
-\*\*（2）\*\* JavaScript オブジェクトの仮想 DOM を実 DOM に変換します。標準の DOM 操作メソッドが必要です。
+（2） JavaScript オブジェクトの仮想 DOM を実 DOM に変換します。標準の DOM 操作メソッドが必要です。
 
 ```js
 /* See note 1 below. */
@@ -1624,7 +1620,7 @@ document.body.appendChild(ulRoot);
 
 これでページの `body` に実際の `DOM` 構造ができ、次のように表示されます。
 
-![参考画像](Resources/vue2/41bf566f214f4c1f943b9a3dddfc6f19.png)
+![画面の三つのリスト項目に対応する ul と li が開発者ツールに表示される。](Resources/vue2/41bf566f214f4c1f943b9a3dddfc6f19.png)
 
 > 仮想 DOM の利点と仮想 DOM の実装を理解したので、key の役割に進みます。
 >
@@ -1697,7 +1693,7 @@ document.body.appendChild(ulRoot);
 6. 子も仮想 DOM なら、再帰的に DOM ノードを作る
 7. テキストならテキストノードを作る
 
-#### **仮想 DOM の key の役割** :id=h-f561e54fd28e
+##### **仮想 DOM の key の役割** :id=h-f561e54fd28e
 
 key は仮想 DOM オブジェクトの識別子です。データが変わると Vue は新データから新しい仮想 DOM を生成し、Vue が新しい仮想 DOM と古い仮想 DOM を次の規則で比較します。
 
@@ -1709,7 +1705,7 @@ key は仮想 DOM オブジェクトの識別子です。データが変わる�
 
 > これが key の最も簡単な仕組みです。さらに調べると Vue の中核の 1 つである diff アルゴリズムに進みます。後で詳しく説明します。
 
-### index を key にする場合に起こり得る問題： :id=h-3f8328b42976
+#### index を key にする場合に起こり得る問題： :id=h-3f8328b42976
 
 **逆順の追加・削除など、順序を崩す操作をした場合：**
 
@@ -1780,7 +1776,7 @@ persons: \[
 
 **仮想 DOM を実 DOM に変換する**
 
-![参考画像](Resources/vue2/ac320c177da8496785f7b94e54dd938a.png)
+![追加前は三人の各行に一つずつ入力欄がある。](Resources/vue2/ac320c177da8496785f7b94e54dd938a.png)
 
 `this.persons.unshift({ id: '004', name: '老刘', age: 40 })`
 
@@ -1813,13 +1809,13 @@ persons: \[
 
 **仮想 DOM を実 DOM に変換する**
 
-![参考画像](Resources/vue2/2ec092bf1dca430c9d9b7bf932587501.png)
+![先頭に老劉を追加すると、それまでの三行が一つずつ下へ移る。](Resources/vue2/2ec092bf1dca430c9d9b7bf932587501.png)
 
 index を key にすると、Vue は位置に基づいてノードを再利用し、内容を更新し、必要に応じて追加・削除します。全ノードを作り直す意味ではありません。並べ替え後は入力欄や子コンポーネントの状態が元データではなく位置に対応することがあるため、安定した一意の業務 ID を優先します。
 
 > 尚硅谷の図
 
-![参考画像](Resources/vue2/ec80a7ae139642d09d70e77ca37e0a52.png)
+![配列の添字を key にすると、先頭への追加で同じ key が別の人を指す。](Resources/vue2/ec80a7ae139642d09d70e77ca37e0a52.png)
 
 **構造に入力用 DOM も含まれる場合：**
 
@@ -1827,20 +1823,20 @@ index を key にすると、Vue は位置に基づいてノードを再利用�
 
 > この場合は性能の無駄だけでなく、ページの誤動作に直接つながります。
 
-![参考画像](Resources/vue2/c89eb1802c7a4698ba5b14ab0ab654d8.png)
+![追加後、張三と入力した欄が老劉の隣に移り、後続の入力値もずれている。](Resources/vue2/c89eb1802c7a4698ba5b14ab0ab654d8.png)
 
-### 結論： :id=h-2898bf117fd4
+#### 結論： :id=h-2898bf117fd4
 
 - 各データの一意の識別子を key にするのがよく、例えば ID、電話番号、身分証番号、学籍番号などを使います。
 - 逆順の追加・削除など順序を崩す操作がなく、表示専用のリストなら index を key にしても問題ありません。
 
 > key の適切な使い方を示す尚硅谷の図
 
-![参考画像](Resources/vue2/e5b3f8a66d7441e5bcff0a2525266759.png)
+![人物の ID で新旧の行を対応付けると、新しい行だけが加わり、既存の入力欄は対応する人に残る。](Resources/vue2/e5b3f8a66d7441e5bcff0a2525266759.png)
 
 <a id="section-15"></a>
 
-## 1.14 Vue が data を監視する仕組み :id=h-30e0a183c7dd
+### 1.14 Vue が data を監視する仕組み :id=h-30e0a183c7dd
 
 導入の例を見ます。
 
@@ -1894,10 +1890,10 @@ index を key にすると、Vue は位置に基づいてノードを再利用�
 
 馬冬梅の情報更新をクリックしても、表示されるデータは変わりません。
 
-![参考画像](Resources/vue2/6f16b316d8824ca897e55c70884463de.png)
+![配列の添字でレコードを置き換えても、一覧には以前の内容が表示されている。](Resources/vue2/6f16b316d8824ca897e55c70884463de.png)
 
 コンソールを確認します。
-![ここに画像の説明を挿入](Resources/vue2/145a2298bba942c78f8d23f03fb21bdf.png)
+![コンソールの先頭レコードは変わったが、左側の一覧には元の値が残っている。](Resources/vue2/145a2298bba942c78f8d23f03fb21bdf.png)
 
 コンソールのデータは変わっているため、この変更を Vue が検知していないと分かります。
 
@@ -1942,7 +1938,7 @@ index を key にすると、Vue は位置に基づいてノードを再利用�
 1. コンテナーを用意する
 2. Vue の起動時の本番環境に関する案内を無効にする。
 
-![参考画像](Resources/vue2/024cbd8a706c451e9a1f6cc3916e426e.png)
+![元の data オブジェクトと Vue 2 による監視後の getter・setter を対比している。](Resources/vue2/024cbd8a706c451e9a1f6cc3916e426e.png)
 
 > テンプレート処理後の流れ：set の呼び出し -> テンプレート処理 -> 新しい仮想 DOM の生成 -> 新旧 DOM の比較 -> ページ更新。
 
@@ -1990,7 +1986,7 @@ Vue のデータ監視を再現する
 3. オブジェクトの全プロパティを配列にまとめる
 4. 走査する
 
-![参考画像](Resources/vue2/250a6e7fa0da45608997f2688e143d45.png)
+![展開した Observer に name と address の getter・setter が表示される。](Resources/vue2/250a6e7fa0da45608997f2688e143d45.png)
 
 **Vue.set の使用**
 
@@ -2045,7 +2041,7 @@ vm.$set(target，propertyName/index，value)
 
 Vue.set() と vm.$set には制限があります。
 
-![参考画像](Resources/vue2/954f0312289748c189bac545b4463c63.png)
+![Vue.set の対象に Vue インスタンスやルートのデータオブジェクトを指定できない旨の注意。](Resources/vue2/954f0312289748c189bac545b4463c63.png)
 
 > つまり vm と \_data
 
@@ -2101,13 +2097,13 @@ Vue.set() と vm.$set には制限があります。
 1. コンテナーを用意する
 2. Vue の起動時の本番環境に関する案内を無効にする。
 
-![参考画像](Resources/vue2/b2f270e6fed4408fb6709e960aea7953.png)
+![hobby 配列を展開すると各添字の要素と、配列オブジェクトの監視用マーカーが見える。](Resources/vue2/b2f270e6fed4408fb6709e960aea7953.png)
 
 > そのため vm.\_data.student.hobby\[0] = 'aaa' // Does not work
 >
 > Vue の配列ではこの位置に getter と setter がなく、変更を検知できないため、ページも更新されません。
 
-![参考画像](Resources/vue2/0e4c3d70f3e3492baaa2f391b0c26ec0.png)
+![添字で先頭の趣味を書き換えるとコンソールでは新しい値になり、画面には元の趣味が残る。](Resources/vue2/0e4c3d70f3e3492baaa2f391b0c26ec0.png)
 
 配列を getter と setter で監視できないなら、Vue はどのように配列の変更を検知するのでしょうか。
 
@@ -2115,7 +2111,7 @@ Vue は配列を変更する一般的なメソッドをラップして監視し�
 
 Vue 公式サイトの説明：
 
-![参考画像](Resources/vue2/b003a83d94dd44e0ae93a87da8ab43d9.png)
+![Vue 2 が検知する配列操作として push、splice、sort、reverse などが挙がっている。](Resources/vue2/b003a83d94dd44e0ae93a87da8ab43d9.png)
 
 **要点の確認：**
 
@@ -2151,7 +2147,7 @@ Vue のデータ監視の仕組み：
 
 <a id="section-16"></a>
 
-## 1.15 フォームデータの収集 :id=h-c4c4fce3c23b
+### 1.15 フォームデータの収集 :id=h-c4c4fce3c23b
 
 <input type="text"/> では、v-model は value、つまりユーザーの入力値を収集します。
 
@@ -2284,7 +2280,7 @@ Vue のデータ監視の仕組み：
 
 1. コンテナーを用意する
 
-![参考画像](Resources/vue2/74583240fa094967b19441921634b304.png)
+![フォームと Vue DevTools を並べ、チェックした項目と配列の値を対応付けている。](Resources/vue2/74583240fa094967b19441921634b304.png)
 
 > v-model の 3 つの修飾子：
 >
@@ -2296,7 +2292,7 @@ Vue のデータ監視の仕組み：
 
 <a id="section-17"></a>
 
-## 1.16 フィルター（重点外） :id=h-71ac16a83a91
+### 1.16 フィルター（重点外） :id=h-71ac16a83a91
 
 定義：表示データに特定の書式を適用して表示するもので、簡単な処理に適します。
 
@@ -2373,7 +2369,7 @@ Vue のデータ監視の仕組み：
 
 <a id="section-18"></a>
 
-## 1.17 組み込みディレクティブ :id=h-84208dd89593
+### 1.17 組み込みディレクティブ :id=h-84208dd89593
 
 **v-text：**（使用は比較的少ない）
 
@@ -2545,7 +2541,7 @@ Vue のデータ監視の仕組み：
 
 <a id="section-19"></a>
 
-## 1.18 カスタムディレクティブ :id=h-ddba23dcec10
+### 1.18 カスタムディレクティブ :id=h-ddba23dcec10
 
 要件 1：v-text に似て、バインドした数値を 10 倍にする v-big を定義します。
 
@@ -2695,38 +2691,38 @@ new Vue({
 
 <a id="section-20"></a>
 
-## 1.19 ライフサイクル :id=h-b23671dde004
+### 1.19 ライフサイクル :id=h-b23671dde004
 
-### ライフサイクルの概要 :id=h-b94e2371bd85
+#### ライフサイクルの概要 :id=h-b94e2371bd85
 
 Vue インスタンスには完全なライフサイクルがあります。new Vue()、イベント（.once）やライフサイクルの初期化、テンプレートのコンパイル、DOM のマウント -> 描画、更新 -> 描画、アンマウントなどの一連の処理を Vue のライフサイクルと呼びます。
 
 まず尚硅谷の図を見ます。
 
-![参考画像](Resources/vue2/e4a8169c832443f2a78c6a1ae42a87b3.png)
+![Vue 2 の生成・マウント・更新・破棄の各段階とフックの順序を示す。](Resources/vue2/e4a8169c832443f2a78c6a1ae42a87b3.png)
 
 1. **beforeCreate（作成前）**：データ監視（getter・setter）とイベント初期化はまだ始まっていません。data のリアクティブ追跡や event/watcher が設定されておらず、data、computed、watch、methods のデータやメソッドにはアクセスできません。
 2. **created（作成後）**：インスタンスが作成され、data、computed、watch、methods などの設定が完了しています。ただし描画ノードは DOM に未マウントで、`$el` は参照できません。
 3. **beforeMount（マウント前）**：マウント開始前に呼ばれ、render 関数が初めて動きます。Vue はテンプレートを解析し、メモリに仮想 DOM を作ります。仮想 DOM を実 DOM にしてページへ挿入する前なので、解析後の内容はまだ表示されません。
 4. **mounted（マウント後）**：el が新しい vm.$el（実 DOM のコピー）に置き換わり、インスタンスへマウントされた後に呼ばれます。メモリの仮想 DOM を実 DOM にし、実 DOM をページに挿入します。ページは Vue がコンパイルした DOM を表示しています。このフックで DOM 操作は有効ですが、なるべく避けます。一般にタイマーの開始、ネットワークリクエスト、メッセージの購読、カスタムイベントの登録などを行います。
 5. **beforeUpdate（更新前）**：リアクティブなデータが更新され、対応する実 DOM がまだ描画されていない時点で呼ばれます。データは新しく、ページは古いままで、まだ同期していません。
-6. **updated（更新後）**：データ変更による仮想 DOM の再描画とパッチ後に呼ばれ、DOM は新しいデータを反映しています。コンポーネントの DOM が更新済みなので DOM 依存の操作を行���ます。ただし状態を変更すると無限更新になる場合があり、通常は避けます。サーバー側の描画中は呼ばれません。
+6. **updated（更新後）**：データ変更による仮想 DOM の再描画とパッチ後に呼ばれ、DOM は新しいデータを反映しています。コンポーネントの DOM が更新済みなので DOM 依存の操作を行えます。ただし状態を変更すると無限更新になる場合があり、通常は避けます。サーバー側の描画中は呼ばれません。
 7. **beforeDestroy（破棄前）**：インスタンスの破棄前に呼ばれ、まだ完全に利用でき、`this` で参照できます。通常はタイマーの停止、メッセージの購読解除、カスタムイベントの解除を行います。
 8. **destroyed（破棄後）**：破棄後に呼ばれ、Vue インスタンスのバインドやイベントリスナーが解除され、子インスタンスも破棄されます。サーバーサイドレンダリング中は呼ばれません。
 
 > 次に図の中央の大きな枠を説明します。
 
-![参考画像](Resources/vue2/bf970362485848798ab093430b4162b8.png)
+![マウント前の el と template の分岐で、開始時期とコンパイル対象のテンプレートが決まる。](Resources/vue2/bf970362485848798ab093430b4162b8.png)
 
 まず **el** の設定を確認し、なければ vm.$mount(el) を呼びます。両方なければ処理は待機し、元のコンテナーが表示されます。**el** があれば template を確認し、なければ el のコンテナーを Vue テンプレートとしてコンパイルします。次の図で比較します。
 
 コンパイル前：
 
-![参考画像](Resources/vue2/d2242a275b1c4abe98fbcf9623ff8152.png)
+![コンパイル前は見出しに二重波括弧の式がそのまま表示される。](Resources/vue2/d2242a275b1c4abe98fbcf9623ff8152.png)
 
 コンパイル後：
 
-![参考画像](Resources/vue2/2c59b4bb3820404f87adf366e8582f91.png)
+![マウント後は画面と開発者ツールの見出しに値 1 が現れる。](Resources/vue2/2c59b4bb3820404f87adf366e8582f91.png)
 
 template は何のためにあるのでしょうか。
 
@@ -2734,9 +2730,9 @@ template は何のためにあるのでしょうか。
 
 el のコンテナーが空でも、Vue インスタンスに template があれば、その内容をコンパイルして仮想 DOM を作り、仮想 DOM を実 DOM に変換して挿入します。template が el のコンテナーの内容を置き換えると考えられます。
 
-![参考画像](Resources/vue2/b6de87cd2e44480a8cbe1ec82b867ca3.png)
+![HTML ファイルでは id が root のマウント先が空になっている。](Resources/vue2/b6de87cd2e44480a8cbe1ec82b867ca3.png)
 
-![参考画像](Resources/vue2/23762cb8feb340449fb0033abcff0a6d.png)
+![Vue インスタンスの template に n を表示する見出しと加算ボタンがある。](Resources/vue2/23762cb8feb340449fb0033abcff0a6d.png)
 
 **2 つ目：template がない場合**
 
@@ -2744,9 +2740,9 @@ template がなければ el のコンテナーを解析して仮想 DOM を生�
 
 <a id="section-21"></a>
 
-## 1.20 単一ファイルではないコンポーネント :id=h-5e61a2bbd043
+### 1.20 単一ファイルではないコンポーネント :id=h-5e61a2bbd043
 
-### 基本的な使い方 :id=h-f4705c779923
+#### 基本的な使い方 :id=h-f4705c779923
 
 Vue でコンポーネントを使う 3 段階：
 
@@ -2945,7 +2941,7 @@ console.log(x === y); // false
 2. 第 3 段階：コンポーネントのタグを書く
 3. 第 3 段階：コンポーネントのタグを書く
 
-### **注意点：** :id=h-2332f13c3820
+#### **注意点：** :id=h-2332f13c3820
 
 コンポーネント名について：
 
@@ -2977,7 +2973,7 @@ console.log(x === y); // false
 
 const school = Vue.extend(options) は const school = options と省略できます。
 
-### コンポーネントの入れ子 :id=h-e6753be9eec9
+#### コンポーネントの入れ子 :id=h-e6753be9eec9
 
 簡単なので、コードを示します。
 
@@ -3075,7 +3071,7 @@ const school = Vue.extend(options) は const school = options と省略できま
 8. vmを作成
 9. コンポーネントをローカル登録する
 
-### VueComponent :id=h-dd997785166f
+#### VueComponent :id=h-dd997785166f
 
 - school コンポーネントの本質は VueComponent というコンストラクターで、開発者の定義ではなく Vue.extend が生成します。
 - <school/> または <school></school> と書くだけで、Vue が解析時に school インスタンスを作ります。つまり Vue が new VueComponent(options) を実行します。
@@ -3087,18 +3083,18 @@ const school = Vue.extend(options) は const school = options と省略できま
 
 Vue が VueComponent を管理する場所
 
-![参考画像](Resources/vue2/4039bc27eaff4463be9dd5c037993b77.png)
+![コンソールの $children に二つの VueComponent 子インスタンスが並ぶ。](Resources/vue2/4039bc27eaff4463be9dd5c037993b77.png)
 
-### 重要な組み込みの関係 :id=h-6d9bb4f71112
+#### 重要な組み込みの関係 :id=h-6d9bb4f71112
 
 - 重要な組み込みの関係：VueComponent.prototype.**proto** === Vue.prototype
 - この関係により、コンポーネントインスタンス（vc）は Vue のプロトタイプ上のプロパティやメソッドにアクセスできます。
 
-![参考画像](Resources/vue2/9f3398cb2cfb4b169951adb53236ad60.png)
+![コンポーネントのインスタンスから VueComponent.prototype、Vue.prototype へと原型チェーンがつながる。](Resources/vue2/9f3398cb2cfb4b169951adb53236ad60.png)
 
 <a id="section-22"></a>
 
-## 1.21 単一ファイルコンポーネント :id=h-1a3d9bc8e286
+### 1.21 単一ファイルコンポーネント :id=h-1a3d9bc8e286
 
 単一ファイルコンポーネントは、コンポーネントのコードを .vue ファイルにまとめ、webpack が HTML、CSS、JavaScript に解析します。
 
@@ -3233,11 +3229,11 @@ Vue をバインドするコンテナーをここに書く
 
 <a id="section-23"></a>
 
-# 2. Vue のプロジェクト作成ツール、カスタムイベント、スロットなどの応用 :id=h-da7b0c7cba20
+## 2. Vue のプロジェクト作成ツール、カスタムイベント、スロットなどの応用 :id=h-da7b0c7cba20
 
 <a id="section-24"></a>
 
-## 2.1 プロジェクト作成ツール :id=h-87f55ae3a1a8
+### 2.1 プロジェクト作成ツール :id=h-87f55ae3a1a8
 
 > 使用前の準備：
 >
@@ -3253,7 +3249,7 @@ Vue をバインドするコンテナーをここに書く
 >
 > npm run serve
 
-### 作成されたファイル構成 :id=h-8606faaa97f7
+#### 作成されたファイル構成 :id=h-8606faaa97f7
 
 ```
 ├── node_modules
@@ -3274,7 +3270,7 @@ Vue をバインドするコンテナーをここに書く
 ├── package-lock.json：包版本控制文件
 ```
 
-### プロジェクト作成ツールのデモ :id=h-96a5e57fc61a
+#### プロジェクト作成ツールのデモ :id=h-96a5e57fc61a
 
 components:
 
@@ -3335,7 +3331,7 @@ new Vue({
 
 次に main.js の render 関数を詳しく説明します。
 
-### render 関数 :id=h-b82353325fdb
+#### render 関数 :id=h-b82353325fdb
 
 > 補足知識：
 
@@ -3357,7 +3353,7 @@ from 'vue' に `'./'` が不要なのは、外部ライブラリの node_modules
 
 import で外部ライブラリを取り込むとき、どのファイルを読むかはその package.json で決まります。
 
-![参考画像](Resources/vue2/de478c338b1643d4898b8eddbf489197.png)
+![package.json の module フィールドが dist/vue.runtime.esm.js を指している。](Resources/vue2/de478c338b1643d4898b8eddbf489197.png)
 
 module で取り込むファイルを指定しています。
 
@@ -3377,7 +3373,7 @@ new Vue({
 
 この書き方で実行すると、次のエラーが出ます。
 
-![参考画像](Resources/vue2/b2b8ecbfb1784360a12057d3c019a726.png)
+![実行時専用ビルドにテンプレートコンパイラーがないとコンソールに表示される。](Resources/vue2/b2b8ecbfb1784360a12057d3c019a726.png)
 
 実行時専用の Vue を使っており、テンプレートコンパイラーがないというエラーです。
 
@@ -3410,7 +3406,7 @@ new Vue({
 5. 実行時専用 Vue は template を解析できないため、render がその問題を解決します。
 6. createElement は具体的な要素を作成できます。
 
-![参考画像](Resources/vue2/4c32e5e48f2d493a94976a4810abc5fd.png)
+![render 関数で生成した画面に hello が表示される。](Resources/vue2/4c32e5e48f2d493a94976a4810abc5fd.png)
 
 render 内で this を使わないため、アロー関数に省略できます。
 
@@ -3492,12 +3488,12 @@ Vue のビルドの違い
   - vue.runtime.xxx.js は Vue の実行時版で、コア機能のみを含み、テンプレートコンパイラーはありません。
 - vue.runtime.xxx.js にはコンパイラーがなく template オプションを使えないため、render が受け取る createElement で具体的な内容を指定します。
 
-### プロジェクト作成ツールのデフォルト設定を変更する :id=h-6508711ced43
+#### プロジェクト作成ツールのデフォルト設定を変更する :id=h-6508711ced43
 
 - vue inspect > output.js で、Vue のデフォルト設定を確認できます。
 - vue.config.js でカスタマイズできます。詳細：[https://cli.vuejs.org/zh](https://cli.vuejs.org/zh)
 
-### プロジェクトの index.html :id=h-68e2a818f6c8
+#### プロジェクトの index.html :id=h-68e2a818f6c8
 
 ```html
 <!DOCTYPE html>
@@ -3540,9 +3536,9 @@ Vue のビルドの違い
 
 <a id="section-25"></a>
 
-## 2.2 Vue の補足知識 :id=h-f266ec2fa3c1
+### 2.2 Vue の補足知識 :id=h-f266ec2fa3c1
 
-### ref 属性 :id=h-c2924789fa5e
+#### ref 属性 :id=h-c2924789fa5e
 
 - 要素や子コンポーネントの参照情報を登録し、id の代わりに使います。
 - HTML タグでは実 DOM 要素、コンポーネントのタグではインスタンス（vc）を取得します。
@@ -3592,7 +3588,7 @@ Vue のビルドの違い
 3. 実 DOM 要素
 4. School コンポーネントのインスタンス（vc）
 
-### props オプション :id=h-41f6ef90aaa4
+#### props オプション :id=h-41f6ef90aaa4
 
 1. コンポーネントが外部からのデータを受け取れるようにする
 
@@ -3607,18 +3603,13 @@ Vue のビルドの違い
    3. 3 つ目（型、必須かどうか、デフォルト値を指定）：
 
       ```js
+      const componentOptions = {
+        props: {
+          name: { type: String, required: true },
+          greeting: { type: String, default: 'Hello' }
+        }
+      };
       ```
-
-const componentOptions = {
-props:{
-name:{
-type:String, // See note 1 below.
-required:true, // See note 2 below.
-default:'老王' // See note 3 below.
-}
-}
-};
-\`\`\`
 
 例の説明：
 
@@ -3626,7 +3617,7 @@ default:'老王' // See note 3 below.
 2. 必須かどうか
 3. 既定値
 
-   > props は読み取り専用です。Vue は props の変更を検知して警告します。業務上変更が必要なら、props を data にコピーし、そのデータ���変更してください。
+   > props は読み取り専用です。Vue は props の変更を検知して警告します。業務上変更が必要なら、props を data にコピーし、そのデータを変更してください。
 
 サンプルコード：
 
@@ -3725,7 +3716,7 @@ export default {
 1. 最も簡単な形：props: \['name', 'age']
 2. 必ず渡す必要がある
 
-### mixin（ミックスイン） :id=h-239b26aa430a
+#### mixin（ミックスイン） :id=h-239b26aa430a
 
 mixin は、Vue コンポーネントの再利用可能な機能を柔軟に共有します。任意のコンポーネントオプションを含められ、コンポーネントが使うと、すべてのオプションがその設定に統合されます。
 
@@ -3844,7 +3835,7 @@ vm.conflicting() // => "from self"
 
 > グローバル mixin は推奨しません。
 
-### プラグイン :id=h-3f36b708810c
+#### プラグイン :id=h-3f36b708810c
 
 プラグインは通常 Vue にグローバル機能を追加します。機能の範囲に厳密な制限はありません。
 
@@ -3967,7 +3958,7 @@ Vue.use(plugin)
 
 これで他のコンポーネントでもプラグインの機能を使用できます。
 
-### スコープ付きスタイル :id=h-819df990ff37
+#### スコープ付きスタイル :id=h-819df990ff37
 
 1. 役割：スタイルを局所的に適用し、競合を防ぎます。
 2. 記法：`<style scoped>`
@@ -3985,39 +3976,18 @@ Vue.use(plugin)
 </style>
 ```
 
-### TodoListの例のまとめ :id=h-cf7ca991ea78
+#### TodoListの例のまとめ :id=h-cf7ca991ea78
 
-1. コンポーネントによる実装の流れ：
-
-   ```
-   (1).拆分静态组件：组件要按照功能点拆分，命名不要与html元素冲突。
-
-   (2).实现动态组件：考虑好数据的存放位置，数据是一个组件在用，还是一些组件在用：
-
-           1).一个组件在用：放在组件自身即可。
-
-           2). 一些组件在用：放在他们共同的父组件上（<span style="color:red">状态提升</span>）。
-
-   (3).实现交互：从绑定事件开始。
-   ```
-
-2. propsが適する用途：
-
-   ```
-   (1).父组件 ==> 子组件 通信
-
-   (2).子组件 ==> 父组件 通信（要求父先给子一个函数）
-   ```
-
-3. v-modelでは、propsから渡された値をバインドしないことを忘れないでください。propsは変更してはいけません。
-
-4. propsがオブジェクトの場合、そのプロパティを変更してもVueはエラーにしませんが、推奨しません。
+1. 機能ごとにコンポーネントを分け、HTML の組み込み要素と区別できる名前を付けます。
+2. 一つのコンポーネントだけで使う状態はそこに置きます。共有状態は最も近い共通の親に置き、props で子に渡します。
+3. 子が更新を依頼するには、イベントを発行するか、親から受け取ったコールバックを呼び出します。
+4. v-model には書き込み可能なローカル状態を結び付けます。オブジェクト型 prop の内部の値も、データを所有するコンポーネントが更新します。
 
 <a id="section-26"></a>
 
-## 2.3 ブラウザーのローカルストレージ :id=h-d3bd6553c6d5
+### 2.3 ブラウザーのローカルストレージ :id=h-d3bd6553c6d5
 
-### Cookie :id=h-e1a7251daccc
+#### Cookie :id=h-e1a7251daccc
 
 Cookieは最初に提案されたローカル保存の方式です。それ以前は、サーバーはネットワーク上の2つのリクエストが同じユーザーからか判断できず、この問題を解決するためにCookieが生まれました。Cookieはユーザーのブラウザーに保存する4 KB以下の文字列で、名前（Name）、値（Value）、有効期限、安全性、適用範囲を制御する任意の属性から成ります。異なるドメインのCookieは独立しています。ブラウザーはDomain、Path、Secure、SameSite、有効期限、リクエストの認証情報などに従って送信を判断し、現在のドメインの全Cookieを送るわけではありません。
 
@@ -4035,7 +4005,7 @@ Cookieは最初に提案されたローカル保存の方式です。それ以�
 
 その後、送信条件に合うリクエストには Cookie ヘッダーが付きます。サーバーはセッション識別子と有効期限を検証する必要があり、Cookie が届くだけでログイン済みとは判断できません。
 
-![ここに画像の説明を挿入](Resources/vue2/e29b7e0bef784bc5b6b8ed50b0d8a509.png)
+![サーバーが応答で Cookie を設定し、ブラウザーが条件に合う後続のリクエストで返す。](Resources/vue2/e29b7e0bef784bc5b6b8ed50b0d8a509.png)
 
 **Cookie の安全性の境界**
 
@@ -4043,7 +4013,7 @@ Cookie は検証が必要なクライアント入力です。HttpOnly はペー�
 
 > 注意：ユーザーの識別情報やパスワードなど、重要な個人データをCookieに保存してはいけません。
 
-### Session :id=h-0d0817606198
+#### Session :id=h-0d0817606198
 
 Sessionはクライアントの状態を記録する別の仕組みです。Cookieはクライアントのブラウザーに、Sessionはサーバーに保存されます。ブラウザーがアクセスすると、サーバーはクライアントの情報を何らかの形で記録し、これをSessionと呼びます。再訪時はSessionから状態を検索できます。Sessionは特殊なCookieではなく、Cookieはサーバー側Sessionを検索する識別子を保持できます。Cookieはクライアント側、Sessionはサーバー側に保存されます。
 
@@ -4053,17 +4023,17 @@ Sessionはクライアントの状態を記録する別の仕組みです。Cook
 
 > 図：
 
-![ここに画像の説明を挿入](Resources/vue2/18768cbd3ece4e73b98c8e3be8cec422.png)
+![ブラウザーがセッション ID を保持し、サーバーがその ID でセッションデータを検索する。](Resources/vue2/18768cbd3ece4e73b98c8e3be8cec422.png)
 
 > Sessionは、Cookieで渡された値を使って内容を検索するテーブルと考えると分かりやすいと思います。
 
 **Sessionの標準的な処理フロー**
 
-![ここに画像の説明を挿入](Resources/vue2/10472e8e03924340a452523ae678de02.png)
+![ログイン、応答でのセッション Cookie の設定、次のリクエストでのセッション検索の順を示す。](Resources/vue2/10472e8e03924340a452523ae678de02.png)
 
-node.jsでSessionの使い方を詳しく実演しました。別の記事を参照してください：[https://blog.csdn.net/hangao233/article/details/123089029](https://blog.csdn.net/hangao233/article/details/123089029)
+[ログインとセッションの演習](登录认证与权限控制.md#section-2)で、ブラウザーのネットワークパネルを開きます。ログインの応答と次のリクエストを比較し、サーバーがセッション Cookie を設定する箇所と、ブラウザーがそれを送り返す箇所を確認しましょう。
 
-### LocalStorage :id=h-f3bcde9bedac
+#### LocalStorage :id=h-f3bcde9bedac
 
 LocalStorageはHTML5で導入された機能です。保存する情報が大きくCookieでは足りない場合、LocalStorageが役立ちます。
 
@@ -4111,7 +4081,7 @@ localStorage.key(index)
 - テーマを変更できるサイトでは、その情報をローカルのLocalStorageに保存し、変更時にLocalStorageを直接操作できます。
 - サイトの閲覧情報や、あまり変わらない一部の個人情報も、ローカルのLocalStorageやLocalStorageに保存できます。
 
-### SessionStorage :id=h-11f276f06e86
+#### SessionStorage :id=h-11f276f06e86
 
 SessionStorageとLocalStorageはHTML5で導入された保存方式です。SessionStorageは主に同じウィンドウやタブのデータを一時保存し、再読み込みでは消えず、ウィンドウやタブを閉じると削除されます。
 
@@ -4254,7 +4224,7 @@ SessionStorageは一時的なので、ゲストのログイン情報や一時的
 
 <a id="section-27"></a>
 
-## 2.4 コンポーネントのカスタムイベント :id=h-4939c07521b4
+### 2.4 コンポーネントのカスタムイベント :id=h-4939c07521b4
 
 カスタムイベントはコンポーネント間の通信方法で、<strong style="color:red">子 ===> 親</strong>に適しています。
 
@@ -4486,7 +4456,7 @@ this.$off('atguigu') // See note 1 below.
 
 <a id="section-28"></a>
 
-## 2.5 グローバルイベントバス :id=h-222cce5d5a54
+### 2.5 グローバルイベントバス :id=h-222cce5d5a54
 
 1. <span style="color:red">任意のコンポーネント間の通信</span>に適した方法です。
 
@@ -4511,19 +4481,20 @@ this.$off('atguigu') // See note 1 below.
    1. 受信：Aがデータを受け取るには、Aで$busにカスタムイベントを登録し、<span style="color:red">コールバックはA自身に置きます。</span>
 
       ```js
+      const componentOptions = {
+        methods: {
+          demo(data) { console.log(data); }
+        },
+        mounted() {
+          this.$bus.$on('xxxx', this.demo);
+        },
+        beforeDestroy() {
+          this.$bus.$off('xxxx', this.demo);
+        }
+      };
       ```
 
-const componentOptions = {
-methods:{
-demo(data){ console.log(data); }
-},
-mounted() {
-this.$bus.$on('xxxx',this.demo)
-}
-};
-\`\`\`
-
-2. データの提供：`this.$bus.$emit('xxxx',数据)`
+   2. データの提供：`this.$bus.$emit('xxxx',数据)`
 
 3. beforeDestroyフックで$offを使い、<span style="color:red">現在のコンポーネントが使用する</span>イベントを解除するとよいでしょう。
 
@@ -4612,13 +4583,13 @@ Student.vue
 
 ```
 
-![ここに画像の説明を挿入](Resources/vue2/86238df578224c798ab772db2798b85c.png)
+![複数のコンポーネントが共通のイベントバスで同名のイベントを購読する。](Resources/vue2/86238df578224c798ab772db2798b85c.png)
 
-![ここに画像の説明を挿入](Resources/vue2/5aeffb62c4f3462ea9b5fb7b98a1b0da.png)
+![イベント名ごとにリスナーが対応し、発火時に該当するコールバックが呼ばれる。](Resources/vue2/5aeffb62c4f3462ea9b5fb7b98a1b0da.png)
 
 <a id="section-29"></a>
 
-## 2.6 メッセージの購読と発行 :id=h-1679fce16b39
+### 2.6 メッセージの購読と発行 :id=h-1679fce16b39
 
 1. <span style="color:red">任意のコンポーネント間の通信</span>に適した方法です。
 
@@ -4631,17 +4602,18 @@ Student.vue
    3. 受信：Aがデータを受け取るにはAでメッセージを購読し、<span style="color:red">購読のコールバックはA自身に置きます。</span>
 
       ```js
+      const componentOptions = {
+        methods: {
+          demo(topic, data) { console.log(topic, data); }
+        },
+        mounted() {
+          this.pid = pubsub.subscribe('xxx', this.demo);
+        },
+        beforeDestroy() {
+          pubsub.unsubscribe(this.pid);
+        }
+      };
       ```
-
-const componentOptions = {
-methods:{
-demo(data){/\* Add other options here. \*/}
-},
-mounted() {
-this.pid = pubsub.subscribe('xxx',this.demo) // See note 1 below.
-}
-};
-\`\`\`
 
 例の説明：
 
@@ -4649,7 +4621,7 @@ this.pid = pubsub.subscribe('xxx',this.demo) // See note 1 below.
 
    4. データの提供：`pubsub.publish('xxx',数据)`
 
-   5. beforeDestroyフックで`PubSub.unsubscribe(pid)`を使って<span style="color:red">購読を解除</span>するとよいでしょう。
+   5. beforeDestroyフックで`pubsub.unsubscribe(this.pid)`を使って<span style="color:red">購読を解除</span>するとよいでしょう。
 
 > サンプルコード
 
@@ -4750,7 +4722,7 @@ this.pid = pubsub.subscribe('xxx',this.demo) // See note 1 below.
 
 <a id="section-30"></a>
 
-## 2.7 nextTick :id=h-57b5575babdb
+### 2.7 nextTick :id=h-57b5575babdb
 
 1. 構文：`this.$nextTick(回调函数)`
 2. 役割：次のDOM更新が完了した後に、指定のコールバックを実行します。
@@ -4766,11 +4738,11 @@ this.$nextTick(() => {
 
 <a id="section-31"></a>
 
-## 2.8 Vueが提供するトランジションとアニメーション :id=h-3bd90532b19e
+### 2.8 Vueが提供するトランジションとアニメーション :id=h-3bd90532b19e
 
 1. 役割：DOM要素の挿入、更新、削除時に、適切なタイミングでスタイルのクラスを付けます。
 
-2. 図：![ここに画像の説明を挿入](Resources/vue2/9ce811248ee34fb8aa96fa0d1e6e2747.png)
+2. 図：![開始・実行中・終了のクラスを切り替え、表示時と退出時に透明度を変える。](Resources/vue2/9ce811248ee34fb8aa96fa0d1e6e2747.png)
 
 3. 記法：
 
@@ -4976,13 +4948,13 @@ this.$nextTick(() => {
 
 <a id="section-32"></a>
 
-## 2.9 Vue CLIのプロキシ設定 :id=h-e1b1613463f0
+### 2.9 Vue CLIのプロキシ設定 :id=h-e1b1613463f0
 
-クロスオリジンの問題を解決できます。![ここに画像の説明を挿入](Resources/vue2/01ae5e73323a4c83b097ea9705c90dbf.png)
+クロスオリジンの問題を解決できます。![ブラウザーが同一オリジンのポート 8080 に送り、開発プロキシがポート 5000 へ転送する。](Resources/vue2/01ae5e73323a4c83b097ea9705c90dbf.png)
 
 > AJAXはフロントエンドの技術で、ブラウザーがあって初めてwindowとXHRが存在し、AJAXリクエストを送れます。サーバー間の通信には通常のHTTPリクエストを使えばよいです。
 
-### 方法1 :id=h-31b8201e30a9
+#### 方法1 :id=h-31b8201e30a9
 
 ```
 在vue.config.js中添加如下配置：
@@ -5000,7 +4972,7 @@ devServer:{
 2. 欠点：複数のプロキシを設定できず、プロキシを使うか柔軟に制御できません。
 3. 動作：上記のプロキシ設定では、フロントエンドに存在しないリソースの要求をサーバーへ転送します。フロントエンドのリソースが優先されます。
 
-### 方法2 :id=h-ec74fd4a626c
+#### 方法2 :id=h-ec74fd4a626c
 
 ```
 编写vue.config.js配置具体代理规则：
@@ -5042,7 +5014,7 @@ module.exports = {
 
 <a id="section-33"></a>
 
-## 2.10 スロット :id=h-75eccf4cdc99
+### 2.10 スロット :id=h-75eccf4cdc99
 
 1. 役割：親が子の指定位置にHTML構造を挿入できます。コンポーネント間の通信方法でもあり、<strong style="color:red">親 ===> 子</strong>に適します。
 
@@ -5151,23 +5123,21 @@ module.exports = {
 
 <a id="section-34"></a>
 
-# 3. VUEX :id=h-c27862ebda15
+## 3. VUEX :id=h-c27862ebda15
 
 仕組みの図：
 
-![ここに画像の説明を挿入](Resources/vue2/b892bbf299b94d1db68bf657b5e0746a.png)
+![Vuex でコンポーネントが action を dispatch し、mutation の commit による状態更新が次の描画に反映される。](Resources/vue2/b892bbf299b94d1db68bf657b5e0746a.png)
 
 <a id="section-35"></a>
 
-## 3.1 概念 :id=h-e9270bf4ee42
+### 3.1 概念 :id=h-e9270bf4ee42
 
-```
-    在Vue中实现集中式状态（数据）管理的一个Vue插件，对vue应用中多个组件的共享状态进行集中式的管理（读/写），也是一种组件间通信的方式，且适用于任意组件间通信。
-```
+Vuex のストアはコンポーネント間で共有する状態を持ちます。各コンポーネントが同じ状態を読み、mutation を commit して更新します。
 
 <a id="section-36"></a>
 
-## 3.2 使用する場面 :id=h-66423436124d
+### 3.2 使用する場面 :id=h-66423436124d
 
 ```
     多个组件需要共享数据时
@@ -5175,7 +5145,7 @@ module.exports = {
 
 <a id="section-37"></a>
 
-## 3.3 Vuex環境の構築 :id=h-c1efe3d2143d
+### 3.3 Vuex環境の構築 :id=h-c1efe3d2143d
 
 1. ファイル作成：`src/store/index.js`
 
@@ -5241,7 +5211,7 @@ module.exports = {
 
 <a id="section-38"></a>
 
-## 3.4 基本的な使用方法 :id=h-67b4612fb71b
+### 3.4 基本的な使用方法 :id=h-67b4612fb71b
 
 1. `store.js`でデータを初期化し、`actions`と`mutations`を設定
 
@@ -5439,7 +5409,7 @@ Count.vue
 
 <a id="section-39"></a>
 
-## 3.5 gettersの使用 :id=h-82703922c5ef
+### 3.5 gettersの使用 :id=h-82703922c5ef
 
 1. 概念：state内のデータを加工して使う場合にgettersを利用できます。
 
@@ -5468,108 +5438,26 @@ Count.vue
 
 <a id="section-40"></a>
 
-## 3.6 4つのmapメソッドの使用 :id=h-929b2578a959
+### 3.6 4つのmapメソッドの使用 :id=h-929b2578a959
 
-インポート
-
-```js
-import {mapState, mapGetters, mapActions, mapMutations} from 'vuex'
-```
-
-1. <strong>mapStateメソッド</strong>は、`state`のデータを算出プロパティに対応付けます。
-
-   ```js
-   ```
-
-const componentOptions = {
-computed: {
-// See note 1 below.
-...mapState({sum:'sum',school:'school',subject:'subject'}),
-
-```
-   // See note 2 below.
-   ...mapState(['sum','school','subject']),
-```
-
-},
-};
-
-````
-
-示例说明：
-
-1. 借助mapState生成计算属性：sum、school、subject（对象写法）
-2. 借助mapState生成计算属性：sum、school、subject（数组写法）
-
-
-2. <strong>mapGetters方法：</strong>用于帮助我们映射```getters```中的数据为计算属性
+ストアの state と getter は computed に、mutation の commit と action の dispatch は methods に対応付けます。
 
 ```js
-const componentOptions = {
-computed: {
-    // See note 1 below.
-    ...mapGetters({bigSum:'bigSum'}),
+import { mapState, mapGetters, mapMutations, mapActions } from 'vuex';
 
-    // See note 2 below.
-    ...mapGetters(['bigSum'])
-},
+export default {
+  computed: {
+    ...mapState(['sum', 'school', 'subject']),
+    ...mapGetters({ bigSum: 'bigSum' })
+  },
+  methods: {
+    ...mapMutations({ increment: 'JIA', decrement: 'JIAN' }),
+    ...mapActions(['jiaOdd', 'jiaWait'])
+  }
 };
-````
-
-例の説明：
-
-1. mapGettersで算出プロパティbigSumを生成（オブジェクト形式）
-
-2. mapGettersで算出プロパティbigSumを生成（配列形式）
-
-3. <strong>mapActionsメソッド</strong>は`actions`を呼び出すメソッド、つまり`$store.dispatch(xxx)`を含む関数を生成します。
-
-   ```js
-   ```
-
-const componentOptions = {
-methods:{
-// See note 1 below.
-...mapActions({incrementOdd:'jiaOdd',incrementWait:'jiaWait'}),
-
-```
-   // See note 2 below.
-   ...mapActions(['jiaOdd','jiaWait'])
 ```
 
-}
-};
-
-````
-
-示例说明：
-
-1. 靠mapActions生成：incrementOdd、incrementWait（对象形式）
-2. 靠mapActions生成：incrementOdd、incrementWait（数组形式）
-
-
-4. <strong>mapMutations方法：</strong>用于帮助我们生成与```mutations```对话的方法，即：包含```$store.commit(xxx)```的函数
-
-```js
-const componentOptions = {
-methods:{
-    // See note 1 below.
-    ...mapMutations({increment:'JIA',decrement:'JIAN'}),
-
-    // See note 2 below.
-    ...mapMutations(['JIA','JIAN']),
-}
-};
-````
-
-例の説明：
-
-1. mapActionsでincrement、decrementを生成（オブジェクト形式）
-2. mapMutationsでJIA、JIANを生成（オブジェクト形式）
-
-> 補足：mapActionsやmapMutationsで引数が必要な場合は、テンプレートのイベント登録で指定します。指定しないとイベントオブジェクトが渡されます。
-
-具体例：
+配列で指定するとストアでの名前を引き継ぎ、オブジェクトでは別名を指定できます。ここで increment は JIA を commit します。ボタンから数値を渡すには @click="increment(1)" と書きます。
 
 ```html
 <template>
@@ -5629,7 +5517,7 @@ button {
 
 <a id="section-41"></a>
 
-## 3.7 モジュール化と名前空間 :id=h-e508d8d01851
+### 3.7 モジュール化と名前空間 :id=h-e508d8d01851
 
 1. 目的：保守しやすくし、各種データの分類を明確にします。
 
@@ -6021,14 +5909,14 @@ person.vue
 
 <a id="section-42"></a>
 
-# 4. ルーティング :id=h-6223adc27b5c
+## 4. ルーティング :id=h-6223adc27b5c
 
 1. 理解：ルート（route）はkey-valueの対応関係で、複数のルートをルーター（router）が管理します。
 2. フロントエンドのルートでは、keyがパス、valueがコンポーネントです。
 
 <a id="section-43"></a>
 
-## 4.1 基本的な使用方法 :id=h-73fd3f12c2d8
+### 4.1 基本的な使用方法 :id=h-73fd3f12c2d8
 
 1. vue-routerのインストール：`npm i vue-router@3`
 
@@ -6085,7 +5973,7 @@ person.vue
 
 <a id="section-44"></a>
 
-## 4.2 注意点 :id=h-49a4dd40ec62
+### 4.2 注意点 :id=h-49a4dd40ec62
 
 1. ルートコンポーネントは通常`pages`、一般のコンポーネントは通常`components`フォルダーに置きます。
 2. 切り替えで「非表示」になったルートコンポーネントは、既定で破棄され、必要時に再マウントされます。
@@ -6094,7 +5982,7 @@ person.vue
 
 <a id="section-45"></a>
 
-## 4.3 入れ子のルート（複数階層） :id=h-675ddfe7eca1
+### 4.3 入れ子のルート（複数階層） :id=h-675ddfe7eca1
 
 1. children設定でルーティング規則を記述します。
 
@@ -6143,7 +6031,7 @@ person.vue
 
 <a id="section-46"></a>
 
-## 4.4 ルートのqueryパラメーター :id=h-8aa08feb60b5
+### 4.4 ルートのqueryパラメーター :id=h-8aa08feb60b5
 
 1. パラメーターを渡す
 
@@ -6178,141 +6066,51 @@ person.vue
 
 <a id="section-47"></a>
 
-## 4.5 名前付きルート :id=h-1c5407bc3b5f
+### 4.5 名前付きルート :id=h-1c5407bc3b5f
 
-1. 役割：ルートへの移動を簡略化します。
+子ルートに名前を付けると、リンクからその名前で指定できます。Demo、Test、Hello をインポートし、次の定義をルート配列に入れます。
 
-2. 使用方法
-
-   1. ルートに名前を付けます。
-
-      ```js
-      ```
-
-const route =       {
-path:'/demo',
-component:Demo,
-children:\[
-{
-path:'test',
-component:Test,
-children:\[
-{
-name:'hello', // See note 1 below.
-path:'welcome',
-component:Hello,
-}
-]
-}
-]
+```js
+const route = {
+  path: '/demo', component: Demo,
+  children: [{
+    path: 'test', component: Test,
+    children: [{ name: 'hello', path: 'welcome', component: Hello }]
+  }]
 };
-\`\`\`
+```
 
-例の説明：
+どちらのリンクも /demo/test/welcome を開きます。名前による移動でも `{ name: 'hello', query: { tab: 'info' } }` のようにクエリーを渡せます。
 
-1. ルートに名前を付ける
-
-   2. 移動を簡略化します。
-
-      ```html
-      <!-- See note 1 below. -->
-      <router-link to="/demo/test/welcome">跳转</router-link>
-
-      <!-- See note 2 below. -->
-      <router-link :to="{name:'hello'}">跳转</router-link>
-
-      <!-- See note 3 below. -->
-      <router-link
-          :to="{
-              name:'hello',
-              query:{
-                 id:666,
-                  title:'你好'
-              }
-          }"
-      >跳转</router-link>
-      ```
-
-例の説明：
-
-1. 簡略化前は完全なパスが必要
-2. 簡略化後は名前で直接移動
-3. パラメーターを渡す簡略記法
+```html
+<router-link to="/demo/test/welcome">Hello</router-link>
+<router-link :to="{ name: 'hello' }">Hello</router-link>
+```
 
 <a id="section-48"></a>
 
-## 4.6 ルートのparamsパラメーター :id=h-2f88916c7fd5
+### 4.6 ルートのparamsパラメーター :id=h-2f88916c7fd5
 
-1. ルートを設定し、受け取るparamsパラメーターを宣言
+パス内の動的な部分はコロンで宣言します。このルート定義ではインポート済みの Detail コンポーネントを使います。
 
-   ```js
-   ```
-
-const route =    {
-path:'/home',
-component:Home,
-children:\[
-{
-path:'news',
-component:News
-},
-{
-path:'message',
-component:Message,
-children:\[
-{
-name:'xiangqing',
-path:'detail/:id/:title', // See note 1 below.
-component:Detail
-}
-]
-}
-]
+```js
+const route = {
+  name: 'xiangqing',
+  path: '/home/message/detail/:id/:title',
+  component: Detail
 };
+```
 
-````
-
-示例说明：
-
-1. 使用占位符声明接收params参数
-
-
-2. 传递参数
+固定 URL は to、オブジェクトは :to に指定します。後者では名前と二つの引数を渡します。移動先では `this.$route.params.id` と `this.$route.params.title` から URL 上の文字列を取得します。
 
 ```html
-<!-- See note 1 below. -->
-<router-link :to="/home/message/detail/666/你好">跳转</router-link>
-
-<!-- See note 2 below. -->
-<router-link
-    :to="{
-        name:'xiangqing',
-        params:{
-           id:666,
-            title:'你好'
-        }
-    }"
->跳转</router-link>
-````
-
-例の説明：
-
-1. params付きの移動、toの文字列形式
-
-2. params付きの移動、toのオブジェクト形式
-
-   > 特に注意：paramsを渡す際にtoのオブジェクト形式を使う場合、path設定は使えず、必ずnameを指定します。
-
-3. パラメーターの受け取り：
-
-   ```js
-   $route.params.id
-   $route.params.title
-   ```
+<router-link to="/home/message/detail/666/hello">Detail</router-link>
+<router-link :to="{ name: 'xiangqing', params: { id: 666, title: 'hello' } }">Detail</router-link>
+```
 
 <a id="section-49"></a>
 
-## 4.7 ルートのprops設定 :id=h-4e4f89cdad7a
+### 4.7 ルートのprops設定 :id=h-4e4f89cdad7a
 
 役割：ルートコンポーネントがパラメーターを受け取りやすくする
 
@@ -6378,7 +6176,7 @@ export default {
 
 <a id="section-50"></a>
 
-## 4.8 `<router-link>`のreplace属性 :id=h-d2f9b5a528f5
+### 4.8 `<router-link>`のreplace属性 :id=h-d2f9b5a528f5
 
 1. 役割：ルート移動時のブラウザー履歴の操作方式を制御
 2. ブラウザー履歴の書き込みには`push`と`replace`があり、`push`は履歴を追加し、`replace`は現在の履歴を置換します。ルート移動の既定は`push`です。
@@ -6386,7 +6184,7 @@ export default {
 
 <a id="section-51"></a>
 
-## 4.9 プログラムによるナビゲーション :id=h-bda74fe5c6b7
+### 4.9 プログラムによるナビゲーション :id=h-bda74fe5c6b7
 
 1. 役割：`<router-link> `を使わず、柔軟にルートを移動する
 
@@ -6423,7 +6221,7 @@ export default {
 
 <a id="section-52"></a>
 
-## 4.10 ルートコンポーネントのキャッシュ :id=h-468de23e0eab
+### 4.10 ルートコンポーネントのキャッシュ :id=h-468de23e0eab
 
 1. 役割：非表示のルートコンポーネントを破棄せずマウントしたままにします。
 
@@ -6439,7 +6237,7 @@ export default {
 
 <a id="section-53"></a>
 
-## 4.11 2つの新しいライフサイクルフック :id=h-ab2c62bebae2
+### 4.11 2つの新しいライフサイクルフック :id=h-ab2c62bebae2
 
 役割：KeepAliveがキャッシュしたコンポーネントのアクティブ状態の開始、終了で発生し、ルートコンポーネントに限定されません。具体的な名前：
 
@@ -6450,7 +6248,7 @@ export default {
 
 <a id="section-54"></a>
 
-## 4.12 ナビゲーションガード :id=h-4e877c542d97
+### 4.12 ナビゲーションガード :id=h-4e877c542d97
 
 1. 役割：ルートのアクセス権を制御
 
@@ -6616,7 +6414,7 @@ beforeEnter(to,from,next){
 
 1. 現在のルートにアクセス制御が必要か判断
 
-![ここに画像の説明を挿入](Resources/vue2/d8b1f996e81a48a2a33a41fce71c25d5.png)
+![ルート定義の beforeEnter が対象ルートに入る条件を確認する。](Resources/vue2/d8b1f996e81a48a2a33a41fce71c25d5.png)
 
 5. コンポーネント内のガード：
 
@@ -6638,11 +6436,11 @@ beforeRouteLeave (to, from, next) {
 1. 進入ガード：ルーティング規則によりコンポーネントへ入るときに呼び出す
 2. 離脱ガード：ルーティング規則によりコンポーネントを離れるときに呼び出す
 
-![ここに画像の説明を挿入](Resources/vue2/a1180709cc80417c9266343e7ec1637e.png)
+![コンポーネント内にルートへ入る際と離れる際のガードが定義されている。](Resources/vue2/a1180709cc80417c9266343e7ec1637e.png)
 
 <a id="section-55"></a>
 
-## 4.13 ルーターの2つの動作モード :id=h-97de4f68c7f0
+### 4.13 ルーターの2つの動作モード :id=h-97de4f68c7f0
 
 1. URLのhash値とは、#とそれ以降の内容です。
 
@@ -6660,7 +6458,7 @@ beforeRouteLeave (to, from, next) {
    2. hashモードより互換性がやや劣ります。
    3. 本番へのデプロイには、ページ再読み込み時のサーバー404を解決するためバックエンド側の対応が必要です。
 
-![ここに画像の説明を挿入](Resources/vue2/f0f05b4791944844a8ea9d496e2710f9.png)
+![Vue Router の mode を history に設定し、ハッシュなしの URL を使う。](Resources/vue2/f0f05b4791944844a8ea9d496e2710f9.png)
 
 参考記事：
 

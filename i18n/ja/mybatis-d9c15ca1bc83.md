@@ -1,4 +1,4 @@
-# Mybatis の概要 :id=h-06be47b199d6
+# MyBatis の使い方 :id=h-d37be995fea3
 
 Mapper インターフェースを通して、パラメーターのバインド、結果マッピング、動的 SQL、キャッシュを学びます。
 
@@ -12,6 +12,7 @@ Mapper インターフェースを通して、パラメーターのバインド�
 
 **目次**
 
+- [Mybatis の概要](#chapter-intro)
 - [MyBatis の歴史](#section-1)
 - [MyBatis の特徴](#section-2)
 - [MyBatis のダウンロード](#section-3)
@@ -71,15 +72,19 @@ Mapper インターフェースを通して、パラメーターのバインド�
 - [ページングプラグインの使用手順](#section-57)
 - [ページングプラグインの使用](#section-58)
 
+<a id="chapter-intro"></a>
+
+## Mybatis の概要 :id=h-06be47b199d6
+
 <a id="section-1"></a>
 
-## MyBatis の歴史 :id=h-d61adf6e4ae3
+### MyBatis の歴史 :id=h-d61adf6e4ae3
 
 - MyBatis は、Apache のオープンソースプロジェクト iBatis として始まりました。2010年6月に Apache Software Foundation から Google Code へ移行し、開発チームの移動に伴って iBatis3.x は正式に MyBatis に改称されました。コードは2013年11月に Github へ移行しました。
 - iBatis という名前は「internet」と「abatis」の組み合わせに由来します。Java ベースの永続化フレームワークで、iBatis が提供する永続化の仕組みには SQL Maps と Data Access Objects（DAO）があります。
   <a id="section-2"></a>
 
-## MyBatis の特徴 :id=h-2683846c18cd
+### MyBatis の特徴 :id=h-2683846c18cd
 
 1. MyBatis は、独自の SQL、ストアドプロシージャ、高度なマッピングをサポートする優れた永続化フレームワークです。
 2. MyBatis は、ほぼすべての JDBC コードと、パラメーター設定や結果セット取得の手作業を不要にします。
@@ -87,13 +92,13 @@ Mapper インターフェースを通して、パラメーターのバインド�
 4. MyBatis は、半自動の ORM（Object Relation Mapping）フレームワークです。
    <a id="section-3"></a>
 
-## MyBatis のダウンロード :id=h-236c83b28a0a
+### MyBatis のダウンロード :id=h-236c83b28a0a
 
 - [MyBatis のダウンロード先](https://github.com/mybatis/mybatis-3)
 - ![](Resources/MyBatis下载.png)
   <a id="section-4"></a>
 
-## ほかの永続化技術との比較 :id=h-9941aa49403c
+### ほかの永続化技術との比較 :id=h-9941aa49403c
 
 - JDBC
   - SQL が Java コードに混在し、結合が強くなってハードコーディングの問題が生じます。
@@ -111,11 +116,11 @@ Mapper インターフェースを通して、パラメーターのバインド�
   - 開発効率は HIbernate よりやや劣りますが、十分に許容できる範囲です。
     <a id="section-5"></a>
 
-# MyBatis の構築 :id=h-98f56da232e1
+## MyBatis の構築 :id=h-98f56da232e1
 
 <a id="section-6"></a>
 
-## 開発環境 :id=h-473cdb4c81e5
+### 開発環境 :id=h-473cdb4c81e5
 
 - IDE：idea 2019.2
 - ビルドツール：maven 3.5.4
@@ -123,7 +128,7 @@ Mapper インターフェースを通して、パラメーターのバインド�
 - MyBatis のバージョン：MyBatis 3.5.7
   <a id="section-7"></a>
 
-## maven プロジェクトの作成 :id=h-906b3b90afa5
+### maven プロジェクトの作成 :id=h-906b3b90afa5
 
 - パッケージ形式：jar
 - 依存関係を導入する
@@ -160,7 +165,7 @@ Mapper インターフェースを通して、パラメーターのバインド�
 
 <a id="section-8"></a>
 
-## MyBatis のコア設定ファイルの作成 :id=h-ef9e8b98f66b
+### MyBatis のコア設定ファイルの作成 :id=h-ef9e8b98f66b
 
 > 慣例では `mybatis-config.xml` という名前にしますが、推奨にすぎず必須ではありません。後で Spring と連携すれば省略できるファイルなので、演習ではコピーして使用して構いません。
 > コア設定ファイルは主にデータベース接続環境と MyBatis のグローバル設定に使用します。
@@ -198,7 +203,7 @@ PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
 
 <a id="section-9"></a>
 
-## mapper インターフェースの作成 :id=h-17819eeee969
+### mapper インターフェースの作成 :id=h-17819eeee969
 
 > MyBatis の mapper インターフェースは、以前の dao に相当します。ただし、mapper はインターフェースだけで、実装クラスを用意しない点が異なります。
 
@@ -217,7 +222,7 @@ public interface UserMapper {
 
 <a id="section-10"></a>
 
-## MyBatis のマッピングファイルの作成 :id=h-0fe2930a5b14
+### MyBatis のマッピングファイルの作成 :id=h-0fe2930a5b14
 
 - 関連概念：ORM（Object Relationship Mapping、オブジェクト関係マッピング）。
   - オブジェクト：Java のエンティティオブジェクト
@@ -256,7 +261,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
 <a id="section-11"></a>
 
-## junit による機能のテスト :id=h-9004e3348326
+### junit による機能のテスト :id=h-9004e3348326
 
 - SqlSession は Java プログラムとデータベース間のセッションを表します。（HttpSession は Java プログラムとブラウザー間のセッションです。）
 - SqlSessionFactory は SqlSession を生成する「工場」です。
@@ -301,7 +306,7 @@ public class UserMapperTest {
 - ここでは トランザクション の手動コミットが必要です。トランザクション を自動コミットするには、sqlSession の取得時に `SqlSession sqlSession = sqlSessionFactory.openSession(true);` を使用し、Boolean 型の値 true を渡します。
   <a id="section-12"></a>
 
-## log4j のログ機能の追加 :id=h-97c7fe2b6219
+### log4j のログ機能の追加 :id=h-97c7fe2b6219
 
 1. 依存関係を追加する
    ```xml
@@ -345,7 +350,7 @@ public class UserMapperTest {
 
 <a id="section-13"></a>
 
-# コア設定ファイルの詳細 :id=h-689a1539915c
+## コア設定ファイルの詳細 :id=h-689a1539915c
 
 > コア設定ファイルのタグには固定の順序があります（一部は省略できますが、順序は変更できません）。
 > properties、settings、typeAliases、typeHandlers、objectFactory、objectWrapperFactory、reflectorFactory、plugins、environments、databaseIdProvider、mappers
@@ -422,7 +427,7 @@ public class UserMapperTest {
 
 <a id="section-14"></a>
 
-# 既定の型エイリアス :id=h-53a3bd5aca0c
+## 既定の型エイリアス :id=h-53a3bd5aca0c
 
 マッピング設定の `resultType` 属性には、データを格納する型（クラスの完全修飾名）を指定します。毎回記述するのは手間がかかるため、Mybatis は簡略化のための `类型别名`（typeAliases）を提供します。
 
@@ -455,7 +460,7 @@ public class UserMapperTest {
 
 <a id="section-15"></a>
 
-# MyBatis による CRUD :id=h-5d6ba39e92cb
+## MyBatis による CRUD :id=h-5d6ba39e92cb
 
 1. 追加
    ```xml
@@ -502,7 +507,7 @@ public class UserMapperTest {
 
 <a id="section-16"></a>
 
-## 1. 設定ファイルによる CRUD の実装 :id=h-29cc920636af
+### 1. 設定ファイルによる CRUD の実装 :id=h-29cc920636af
 
 ![image-20210729111159534](Resources/image-20210729111159534.png)
 
@@ -522,7 +527,7 @@ public class UserMapperTest {
 
 まず必要な環境を準備します。
 
-### 1.1 環境の準備 :id=h-c9f69e29eca9
+#### 1.1 環境の準備 :id=h-c9f69e29eca9
 
 - データベースのテーブル（tb_brand）とデータの準備
 
@@ -628,7 +633,7 @@ public class UserMapperTest {
 
     ![image-20210729165337223](Resources/image-20210729165337223.png)
 
-### 1.2 全データの検索 :id=h-879eee9890f2
+#### 1.2 全データの検索 :id=h-879eee9890f2
 
 <img src="Resources/image-20210729165724838.png" alt="image-20210729165724838" style="zoom:80%;" />
 
@@ -650,7 +655,7 @@ public class UserMapperTest {
 
   - メソッドを実行してテストする
 
-#### 1.2.1 インターフェースのメソッドの作成 :id=h-c371505186d4
+##### 1.2.1 インターフェースのメソッドの作成 :id=h-c371505186d4
 
 `com.itheima.mapper` パッケージに `BrandMapper` インターフェースを作成し、`List<Brand> selectAll()` メソッドを定義します。
 
@@ -666,7 +671,7 @@ public interface BrandMapper {
 
 1. 全件検索
 
-#### 1.2.2 SQL 文の記述 :id=h-36af81fae153
+##### 1.2.2 SQL 文の記述 :id=h-36af81fae153
 
 `reources` の下に `com/itheima/mapper` というディレクトリ構成を作成し、その中に `BrandMapper.xml` マッピング設定ファイルを作成します。
 
@@ -684,7 +689,7 @@ public interface BrandMapper {
 </mapper>
 ```
 
-#### 1.2.3 テストメソッドの作成 :id=h-a2d4e460ff88
+##### 1.2.3 テストメソッドの作成 :id=h-a2d4e460ff88
 
 `MybatisTest` クラスに、全件検索をテストするメソッドを作成します。
 
@@ -733,7 +738,7 @@ public void testSelectAll() throws IOException {
 - カラムに別名を付ける
 - resultMap でカラムとプロパティの対応を定義する
 
-#### 1.2.4 別名による解決 :id=h-a39ecf704a06
+##### 1.2.4 別名による解決 :id=h-a39ecf704a06
 
 `brandName` と `companyName` のデータが格納されていません。エンティティのプロパティ名は `brandName` と `companyName` ですが、テーブルのカラム名は `brand_name` と `company_name` です。下図のこの2組の名前を一致させれば解決します。
 
@@ -775,7 +780,7 @@ SQL 文で、この2つのカラムにプロパティ名と同じ別名を付け
   </select>
   ```
 
-#### 1.2.5 resultMap による解決 :id=h-589d45f8ce86
+##### 1.2.5 resultMap による解決 :id=h-589d45f8ce86
 
 別名と SQL フラグメントで解決できますが、制約もあります。一部のカラムだけを検索する機能では、別の SQL フラグメントを定義する必要があり、柔軟性に欠けます。
 
@@ -806,13 +811,13 @@ SQL 文で、この2つのカラムにプロパティ名と同じ別名を付け
   </select>
   ```
 
-#### 1.2.6 まとめ :id=h-d8a9f9970f47
+##### 1.2.6 まとめ :id=h-d8a9f9970f47
 
 エンティティのプロパティ名とテーブルのカラム名が異なると、自動でデータを格納できません。
 
-- \==別名：== SQL 文で、異なるカラム名にエンティティのプロパティ名と同じ別名を付けます。
+- 別名： SQL 文で、異なるカラム名にエンティティのプロパティ名と同じ別名を付けます。
   - <sql> フラグメントを定義して再利用性を高められます。
-- \==resultMap：== <resultMap> を定義し、異なるプロパティ名とカラム名を対応付けます。
+- resultMap： <resultMap> を定義し、異なるプロパティ名とカラム名を対応付けます。
 
 最終的に resultMap を使用します。マッピング設定ファイルの全件検索用の statement は次のとおりです。
 
@@ -835,7 +840,7 @@ SQL 文で、この2つのカラムにプロパティ名と同じ別名を付け
 
 1. id：主キーカラムをマッピングする。column：テーブルのカラム名。property：エンティティのプロパティ名。result：通常のカラムをマッピングする。column：テーブルのカラム名。property：エンティティのプロパティ名。
 
-### 1.3 詳細の検索 :id=h-19e09cd0e83a
+#### 1.3 詳細の検索 :id=h-19e09cd0e83a
 
 <img src="Resources/image-20210729180118287.png" alt="image-20210729180118287" style="zoom:80%;" />
 
@@ -861,7 +866,7 @@ SQL 文で、この2つのカラムにプロパティ名と同じ別名を付け
 
 - メソッドを実行してテストする
 
-#### 1.3.1 インターフェースのメソッドの作成 :id=h-2e55a7139a87
+##### 1.3.1 インターフェースのメソッドの作成 :id=h-2e55a7139a87
 
 `BrandMapper` インターフェースに、id で検索するメソッドを定義します。
 
@@ -874,7 +879,7 @@ Brand selectById(int id);
 
 1. 詳細表示：Id による検索
 
-#### 1.3.2 SQL 文の記述 :id=h-30559ef666b1
+##### 1.3.2 SQL 文の記述 :id=h-30559ef666b1
 
 `BrandMapper.xml` マッピング設定ファイルに `statement` を記述し、`resultType` ではなく `resultMap` を使用します。
 
@@ -887,7 +892,7 @@ Brand selectById(int id);
 
 > 注意：上の SQL 内の #{id} は、今はこのまま記述します。後ほど詳しく説明します。
 
-#### 1.3.3 テストメソッドの作成 :id=h-651cf6f7004c
+##### 1.3.3 テストメソッドの作成 :id=h-651cf6f7004c
 
 `test/java` の下の `com.itheima.mapper` パッケージにある `MybatisTest类中` にテストメソッドを定義します。
 
@@ -930,7 +935,7 @@ public void testSelectById() throws IOException {
 
 <img src="Resources/image-20210729182223137.png" alt="image-20210729182223137" style="zoom:70%;" />
 
-#### 1.3.4 パラメーターのプレースホルダー :id=h-a7586c9f2b5e
+##### 1.3.4 パラメーターのプレースホルダー :id=h-a7586c9f2b5e
 
 結果は id が1の行です。コンソールの SQL 文を見ると、? がプレースホルダーとして使われています。つまり、マッピング設定ファイルの `#{id}` は最終的に ? になります。次に、このパラメーターのプレースホルダーを説明します。
 
@@ -951,9 +956,9 @@ mybatis は2種類のパラメータープレースホルダーを提供しま�
 
   <img src="Resources/image-20210729184156019.png" alt="image-20210729184156019" style="zoom:70%;" />
 
-> \==注意：== この2つの例から、今後の開発では #{} のパラメータープレースホルダーを使用します。
+> 注意： この2つの例から、今後の開発では #{} のパラメータープレースホルダーを使用します。
 
-#### 1.3.5 parameterType の使用 :id=h-a1b22b887c47
+##### 1.3.5 parameterType の使用 :id=h-a1b22b887c47
 
 引数のある mapper メソッドでは、マッピング設定ファイルの `ParameterType` で引数の型を指定します。ただし、下図のようにこの属性は省略できます。
 
@@ -964,7 +969,7 @@ mybatis は2種類のパラメータープレースホルダーを提供しま�
 </select>
 ```
 
-#### 1.3.6 SQL 文の特殊文字の扱い :id=h-3ea4f26bd133
+##### 1.3.6 SQL 文の特殊文字の扱い :id=h-3ea4f26bd133
 
 SQL 文では、下図のようにカラムがある値より大きいかを比較するなど、特殊文字を使用する場合があります。
 
@@ -982,7 +987,7 @@ SQL 文では、下図のようにカラムがある値より大きいかを比�
 
   <img src="Resources/image-20210729185030318.png" alt="image-20210729185030318" style="zoom:60%;" />
 
-### 1.4 複数条件の検索 :id=h-307c99fc650c
+#### 1.4 複数条件の検索 :id=h-307c99fc650c
 
 ![image-20210729203804276](Resources/image-20210729203804276.png)
 
@@ -1005,7 +1010,7 @@ SQL 文では、下図のようにカラムがある値より大きいかを比�
 
 - テストメソッドを作成して実行する
 
-#### 1.4.1 インターフェースのメソッドの作成 :id=h-26dbe9979403
+##### 1.4.1 インターフェースのメソッドの作成 :id=h-26dbe9979403
 
 `BrandMapper` インターフェースに、複数条件で検索するメソッドを定義します。
 
@@ -1029,7 +1034,7 @@ SQL 文では、下図のようにカラムがある値より大きいかを比�
   List<Brand> selectByCondition(Map map);
   ```
 
-#### 1.4.2 SQL 文の記述 :id=h-195ad6e98b54
+##### 1.4.2 SQL 文の記述 :id=h-195ad6e98b54
 
 `BrandMapper.xml` マッピング設定ファイルに `statement` を記述し、`resultType` ではなく `resultMap` を使用します。
 
@@ -1043,7 +1048,7 @@ SQL 文では、下図のようにカラムがある値より大きいかを比�
 </select>
 ```
 
-#### 1.4.3 テストメソッドの作成 :id=h-025bfbfed913
+##### 1.4.3 テストメソッドの作成 :id=h-025bfbfed913
 
 `test/java` の下の `com.itheima.mapper` パッケージにある `MybatisTest类中` にテストメソッドを定義します。
 
@@ -1107,7 +1112,7 @@ public void testSelectByCondition() throws IOException {
 10. 方法3：引数が map オブジェクトのメソッドを呼ぶ
 11. 5. リソースを解放する
 
-#### 1.4.4 動的 SQL :id=h-22435506342f
+##### 1.4.4 動的 SQL :id=h-22435506342f
 
 上の実装には大きな問題があります。ユーザーがすべての条件を入力するとは限らないため、SQL 文を固定したままにはできません。
 
@@ -1212,7 +1217,7 @@ select * from tb_brand where status = #{status} and company_name like #{companNa
 
   > 注意：各条件の前に and を付ける必要があります。
 
-### 1.5 単一条件（動的 SQL） :id=h-1ba926a2538b
+#### 1.5 単一条件（動的 SQL） :id=h-1ba926a2538b
 
 <img src="Resources/image-20210729213613029.png" alt="image-20210729213613029" style="zoom:80%;" />
 
@@ -1222,7 +1227,7 @@ select * from tb_brand where status = #{status} and company_name like #{companNa
 
 例を通してこれらのタグを使ってみます。
 
-#### 1.5.1 インターフェースのメソッドの作成 :id=h-b68476efb750
+##### 1.5.1 インターフェースのメソッドの作成 :id=h-b68476efb750
 
 `BrandMapper` インターフェースに、単一条件で検索するメソッドを定義します。
 
@@ -1235,7 +1240,7 @@ List<Brand> selectByConditionSingle(Brand brand);
 
 1. 単一条件の動的な検索；@param brand；@return
 
-#### 1.5.2 SQL 文の記述 :id=h-211e1f6c9637
+##### 1.5.2 SQL 文の記述 :id=h-211e1f6c9637
 
 `BrandMapper.xml` マッピング設定ファイルに `statement` を記述し、`resultType` ではなく `resultMap` を使用します。
 
@@ -1266,7 +1271,7 @@ List<Brand> selectByConditionSingle(Brand brand);
 3. case に相当する
 4. case に相当する
 
-#### 1.5.3 テストメソッドの作成 :id=h-af0b7c4dfd73
+##### 1.5.3 テストメソッドの作成 :id=h-af0b7c4dfd73
 
 `test/java` の下の `com.itheima.mapper` パッケージにある `MybatisTest类中` にテストメソッドを定義します。
 
@@ -1320,7 +1325,7 @@ public void testSelectByConditionSingle() throws IOException {
 
 <img src="Resources/image-20210729214548756.png" alt="image-20210729214548756" style="zoom:70%;" />
 
-### 1.6 データの追加 :id=h-87c7dd18b6f7
+#### 1.6 データの追加 :id=h-87c7dd18b6f7
 
 <img src="Resources/image-20210729214917317.png" alt="image-20210729214917317" style="zoom:70%;" />
 
@@ -1330,7 +1335,7 @@ public void testSelectByConditionSingle() throws IOException {
 
   <img src="Resources/image-20210729215351651.png" alt="image-20210729215351651" style="zoom:80%;" />
 
-  引数：id 以外のすべてのデータ。id はテーブルの主キーで、==自動採番== で生成します。
+  引数：id 以外のすべてのデータ。id はテーブルの主キーで、自動採番 で生成します。
 
 - SQL 文を記述する
 
@@ -1340,7 +1345,7 @@ public void testSelectByConditionSingle() throws IOException {
 
 実装手順が分かったので、具体的な操作に進みます。
 
-#### 1.6.1 インターフェースのメソッドの作成 :id=h-36f6c58b02d0
+##### 1.6.1 インターフェースのメソッドの作成 :id=h-36f6c58b02d0
 
 `BrandMapper` インターフェースに追加メソッドを定義します。
 
@@ -1353,7 +1358,7 @@ void add(Brand brand);
 
 1. 追加
 
-#### 1.6.2 SQL 文の記述 :id=h-21b31ff5c4a6
+##### 1.6.2 SQL 文の記述 :id=h-21b31ff5c4a6
 
 `BrandMapper.xml` マッピング設定ファイルに、データを追加する `statement` を記述します。
 
@@ -1364,7 +1369,7 @@ void add(Brand brand);
 </insert>
 ```
 
-#### 1.6.3 テストメソッドの作成 :id=h-dfc1f7b9d89d
+##### 1.6.3 テストメソッドの作成 :id=h-dfc1f7b9d89d
 
 `test/java` の下の `com.itheima.mapper` パッケージにある `MybatisTest类中` にテストメソッドを定義します。
 
@@ -1420,7 +1425,7 @@ public void testAdd() throws IOException {
 
 ![image-20210729220348255](Resources/image-20210729220348255.png)
 
-#### 1.6.4 追加：主キーの取得 :id=h-dd906c42cf11
+##### 1.6.4 追加：主キーの取得 :id=h-dd906c42cf11
 
 データの追加後に、自動採番された主キーを取得する必要がある場合があります。
 
@@ -1454,7 +1459,7 @@ public void testAdd() throws IOException {
 > - useGeneratedKeys：自動採番された主キーを取得するかどうか。true で取得する
 > - keyProperty：取得した主キーを格納するプロパティ
 
-### 1.7 更新 :id=h-d6a08d1b2003
+#### 1.7 更新 :id=h-d6a08d1b2003
 
 <img src="Resources/image-20210729222642700.png" alt="image-20210729222642700" style="zoom:80%;" />
 
@@ -1462,7 +1467,7 @@ public void testAdd() throws IOException {
 
 次に実装します。
 
-#### 1.7.1 インターフェースのメソッドの作成 :id=h-422bef540f96
+##### 1.7.1 インターフェースのメソッドの作成 :id=h-422bef540f96
 
 `BrandMapper` インターフェースに更新メソッドを定義します。
 
@@ -1477,7 +1482,7 @@ void update(Brand brand);
 
 > 引数 Brand は更新するデータを保持します。追加メソッドと異なり、id にも必ず値があります。
 
-#### 1.7.2 SQL 文の記述 :id=h-bac4984faaec
+##### 1.7.2 SQL 文の記述 :id=h-bac4984faaec
 
 `BrandMapper.xml` マッピング設定ファイルに、更新用の `statement` を記述します。
 
@@ -1507,7 +1512,7 @@ void update(Brand brand);
 
 > *set* タグは、更新するカラムを動的に含め、更新しないカラムを除外できます。
 
-#### 1.7.3 テストメソッドの作成 :id=h-a47ee1dfdcd2
+##### 1.7.3 テストメソッドの作成 :id=h-a47ee1dfdcd2
 
 `test/java` の下の `com.itheima.mapper` パッケージにある `MybatisTest类中` にテストメソッドを定義します。
 
@@ -1567,7 +1572,7 @@ public void testUpdate() throws IOException {
 
 結果の SQL 文を見ると、Brand の `status` プロパティだけに値を設定したため、`status` だけが更新されています。これが `set` タグの役割です。
 
-### 1.8 1行の削除 :id=h-a5b7f9512a90
+#### 1.8 1行の削除 :id=h-a5b7f9512a90
 
 ![image-20210729224549305](Resources/image-20210729224549305.png)
 
@@ -1575,7 +1580,7 @@ public void testUpdate() throws IOException {
 
 次に、この機能を実装します。
 
-#### 1.8.1 インターフェースのメソッドの作成 :id=h-2cfe338844f2
+##### 1.8.1 インターフェースのメソッドの作成 :id=h-2cfe338844f2
 
 `BrandMapper` インターフェースに、id で削除するメソッドを定義します。
 
@@ -1588,7 +1593,7 @@ void deleteById(int id);
 
 1. id による削除
 
-#### 1.8.2 SQL 文の記述 :id=h-0453e7c196ba
+##### 1.8.2 SQL 文の記述 :id=h-0453e7c196ba
 
 `BrandMapper.xml` マッピング設定ファイルに、1行削除用の `statement` を記述します。
 
@@ -1598,7 +1603,7 @@ void deleteById(int id);
 </delete>
 ```
 
-#### 1.8.3 テストメソッドの作成 :id=h-7348a39c258c
+##### 1.8.3 テストメソッドの作成 :id=h-7348a39c258c
 
 `test/java` の下の `com.itheima.mapper` パッケージにある `MybatisTest类中` にテストメソッドを定義します。
 
@@ -1638,13 +1643,13 @@ public void testDeleteById() throws IOException {
 
 実行中にエラーがなければ、データベースを直接検索し、データが残っているか確認します。
 
-### 1.9 一括削除 :id=h-580ff9dad357
+#### 1.9 一括削除 :id=h-580ff9dad357
 
 <img src="Resources/image-20210729225713894.png" alt="image-20210729225713894" style="zoom:70%;" />
 
 上図では複数のデータを選択し、上部の `删除` ボタンを押すと、対応する複数行をデータベースから削除できます。
 
-#### 1.9.1 インターフェースのメソッドの作成 :id=h-30918aa86815
+##### 1.9.1 インターフェースのメソッドの作成 :id=h-30918aa86815
 
 `BrandMapper` インターフェースに、複数行を削除するメソッドを定義します。
 
@@ -1659,7 +1664,7 @@ void deleteByIds(int[] ids);
 
 > 引数は、複数のデータの id を格納する配列です。
 
-#### 1.9.2 SQL 文の記述 :id=h-6362a5f02f31
+##### 1.9.2 SQL 文の記述 :id=h-6362a5f02f31
 
 `BrandMapper.xml` マッピング設定ファイルに、複数行削除用の `statement` を記述します。
 
@@ -1695,7 +1700,7 @@ SQL を記述するときは、配列を反復して SQL 文を組み立てま�
 > delete from tb_brand where id in (1,2,3);
 > ```
 
-#### 1.9.3 テストメソッドの作成 :id=h-b34189b09df5
+##### 1.9.3 テストメソッドの作成 :id=h-b34189b09df5
 
 `test/java` の下の `com.itheima.mapper` パッケージにある `MybatisTest类中` にテストメソッドを定義します。
 
@@ -1733,7 +1738,7 @@ public void testDeleteByIds() throws IOException {
 6. トランザクション をコミットする
 7. 5. リソースを解放する
 
-### 1.10 Mybatis の引数の受け渡し :id=h-e2d53169bf09
+#### 1.10 Mybatis の引数の受け渡し :id=h-e2d53169bf09
 
 Mybatis のインターフェースメソッドは、次のような引数を受け取れます。
 
@@ -1746,7 +1751,7 @@ Mybatis のインターフェースメソッドは、次のような引数を受
   - Array 型
   - その他の型
 
-#### 1.10.1 複数の引数 :id=h-2b516aec3036
+##### 1.10.1 複数の引数 :id=h-2b516aec3036
 
 次のコードは2つの引数を受け取ります。複数の引数では `@Param` アノテーションが必要ですが、なぜでしょうか。Mybatis 内部の引数処理を確認します。
 
@@ -1864,9 +1869,9 @@ Mybatis は複数の引数を Map に格納します。値は各引数の値で�
 
   ![image-20210805231727206](Resources/image-20210805231727206.png)
 
-\==結論：インターフェースに複数の引数がある場合は、各引数に `@Param` を付けて可読性を高めます。==
+結論：インターフェースに複数の引数がある場合は、各引数に `@Param` を付けて可読性を高めます。
 
-#### 1.10.2 単一の引数 :id=h-6b3e7abb2d1e
+##### 1.10.2 単一の引数 :id=h-6b3e7abb2d1e
 
 - POJO 型
 
@@ -1884,7 +1889,7 @@ Mybatis は複数の引数を Map に格納します。値は各引数の値で�
   >
   > map.put("collection", collection コレクション;
 
-  \==単一のコレクションや配列に `@Param` を付けたら、foreach の collection には指定した名前を使います。collection、list、array の別名が残ると仮定しないでください。未指定の場合も arg0 はコンパイル設定をまたいで保証されません。==
+  単一のコレクションや配列に `@Param` を付けたら、foreach の collection には指定した名前を使います。collection、list、array の別名が残ると仮定しないでください。未指定の場合も arg0 はコンパイル設定をまたいで保証されません。
 
 - List コレクション型
 
@@ -1896,7 +1901,7 @@ Mybatis は複数の引数を Map に格納します。値は各引数の値で�
   >
   > map.put("list", list コレクション);
 
-  \==単一のコレクションや配列に `@Param` を付けたら、foreach の collection には指定した名前を使います。collection、list、array の別名が残ると仮定しないでください。未指定の場合も arg0 はコンパイル設定をまたいで保証されません。==
+  単一のコレクションや配列に `@Param` を付けたら、foreach の collection には指定した名前を使います。collection、list、array の別名が残ると仮定しないでください。未指定の場合も arg0 はコンパイル設定をまたいで保証されません。
 
 - Array 型
 
@@ -1906,7 +1911,7 @@ Mybatis は複数の引数を Map に格納します。値は各引数の値で�
   >
   > map.put("array", 配列);
 
-  \==単一のコレクションや配列に `@Param` を付けたら、foreach の collection には指定した名前を使います。collection、list、array の別名が残ると仮定しないでください。未指定の場合も arg0 はコンパイル設定をまたいで保証されません。==
+  単一のコレクションや配列に `@Param` を付けたら、foreach の collection には指定した名前を使います。collection、list、array の別名が残ると仮定しないでください。未指定の場合も arg0 はコンパイル設定をまたいで保証されません。
 
 - その他の型
 
@@ -1914,7 +1919,7 @@ Mybatis は複数の引数を Map に格納します。値は各引数の値で�
 
 <a id="section-17"></a>
 
-## 2. アノテーションによる CRUD の実装 :id=h-780a0c79de5e
+### 2. アノテーションによる CRUD の実装 :id=h-780a0c79de5e
 
 設定ファイルよりも、アノテーションを使う方が簡単に開発できます。例を示します。
 
@@ -1923,7 +1928,7 @@ Mybatis は複数の引数を Map に格納します。値は各引数の値で�
 public User select(int id);
 ```
 
-> \==注意：==
+> 注意：
 >
 > - アノテーションはマッピング設定ファイルの代替なので、対応する `statement` をマッピングファイルに記述する必要はありません。
 
@@ -1950,11 +1955,11 @@ Mybatis は CURD 操作用に、名前から意味が分かるアノテーショ
 
 ここでは検索のアノテーションだけを実演します。ほかの操作も同様に簡単なので、練習として実装してみてください。
 
-\==注意：== 公式ドキュメントの `入门` には、次の説明があります。
+注意： 公式ドキュメントの `入门` には、次の説明があります。
 
 ![image-20210805234302849](Resources/image-20210805234302849.png)
 
-そのため、==単純な機能にはアノテーション、複雑な機能には設定ファイルを使用します。==
+そのため、単純な機能にはアノテーション、複雑な機能には設定ファイルを使用します。
 
 以前の動的 SQL は複雑な機能です。アノテーションで実装するには、Mybatis の SQL ビルダーを使い、次のように記述します。
 
@@ -1964,14 +1969,14 @@ Mybatis は CURD 操作用に、名前から意味が分かるアノテーショ
 
 <a id="section-18"></a>
 
-# MyBatis でパラメーター値を取得する2つの方法（重要） :id=h-6637756c2de2
+## MyBatis でパラメーター値を取得する2つの方法（重要） :id=h-6637756c2de2
 
 - MyBatis でパラメーター値を取得する方法は、${} と #{} の2つです。
 - ${} は文字列の連結、#{} はプレースホルダーへの値のバインドです。
 - ${} はテキストを SQL に直接挿入するため、文字列や日付のリテラルには引用符の処理が必要で、未検証のユーザー入力は危険です。#{} は ? プレースホルダーを生成し、TypeHandler と JDBC で値をバインドします。SQL 文字列に単一引用符を追加する仕組みではなく、'#{name}' と書いてはいけません。通常の値には #{} を優先します。
   <a id="section-19"></a>
 
-## 単一のリテラル型パラメーター :id=h-2fb02fd1ec44
+### 単一のリテラル型パラメーター :id=h-2fb02fd1ec44
 
 - mapper メソッドの引数が単一のリテラル型なら、${} と #{} で任意の名前を使って値を取得できます。意味の分かる名前が望ましく、${} には手動の単一引用符が必要です。
 
@@ -1991,7 +1996,7 @@ Mybatis は CURD 操作用に、名前から意味が分かるアノテーショ
 
 <a id="section-20"></a>
 
-## 複数のリテラル型パラメーター :id=h-c6aab81f35d9
+### 複数のリテラル型パラメーター :id=h-c6aab81f35d9
 
 - mapper メソッドの引数が複数ある場合、MyBatis は自動で map に格納します。
 
@@ -2016,7 +2021,7 @@ Mybatis は CURD 操作用に、名前から意味が分かるアノテーショ
 
 <a id="section-21"></a>
 
-## map 型のパラメーター :id=h-3b3b1f89d892
+### map 型のパラメーター :id=h-3b3b1f89d892
 
 - mapper メソッドに複数の値を渡す場合、自分で map を作成して格納できます。${} または #{} でキーにアクセスすれば値を取得でき、${} には手動の単一引用符が必要です。
 
@@ -2042,7 +2047,7 @@ public void checkLoginByMap() {
 
 <a id="section-22"></a>
 
-## エンティティ型のパラメーター :id=h-cd15ba511ba1
+### エンティティ型のパラメーター :id=h-cd15ba511ba1
 
 - 引数がエンティティオブジェクトなら、${} または #{} でプロパティ名にアクセスして値を取得できます。${} には手動の単一引用符が必要です。
 
@@ -2065,7 +2070,7 @@ public void insertUser() {
 
 <a id="section-23"></a>
 
-## @Param による引数の識別 :id=h-7ab544ea7ee2
+### @Param による引数の識別 :id=h-7ab544ea7ee2
 
 - mapper メソッドの引数を @Param で識別すると、map に格納されます。
 
@@ -2091,7 +2096,7 @@ public void checkLoginByParam() {
 
 <a id="section-24"></a>
 
-## まとめ :id=h-babcaf88289f
+### まとめ :id=h-babcaf88289f
 
 - 次の2種類に分けて扱うことを推奨します。
 
@@ -2100,7 +2105,7 @@ public void checkLoginByParam() {
 
 <a id="section-25"></a>
 
-# MyBatis の各種検索機能 :id=h-2ad26506c580
+## MyBatis の各種検索機能 :id=h-2ad26506c580
 
 1. 検索結果が1件だけの場合、次の方法で受け取れます。
    1. エンティティオブジェクト
@@ -2112,7 +2117,7 @@ public void checkLoginByParam() {
    3. mapper メソッドに @MapKey を追加します。
       <a id="section-26"></a>
 
-## エンティティオブジェクトの検索 :id=h-125c6169b04f
+### エンティティオブジェクトの検索 :id=h-125c6169b04f
 
 ```java
 /* See note 1 below. */
@@ -2132,7 +2137,7 @@ User getUserById(@Param("id") int id);
 
 <a id="section-27"></a>
 
-## List コレクションの検索 :id=h-9bd352533f4e
+### List コレクションの検索 :id=h-9bd352533f4e
 
 ```java
 /* See note 1 below. */
@@ -2152,7 +2157,7 @@ List<User> getUserList();
 
 <a id="section-28"></a>
 
-## 単一の値の検索 :id=h-9ffbd7ff6b0b
+### 単一の値の検索 :id=h-9ffbd7ff6b0b
 
 ```java
 /* See note 1 below. */
@@ -2172,7 +2177,7 @@ int getCount();
 
 <a id="section-29"></a>
 
-## 1件のデータを map として検索 :id=h-829d8666e7c2
+### 1件のデータを map として検索 :id=h-829d8666e7c2
 
 ```java
 /* See note 1 below. */
@@ -2197,9 +2202,9 @@ Map<String, Object> getUserToMap(@Param("id") int id);
 
 <a id="section-30"></a>
 
-## 複数のデータを map として検索 :id=h-a5b278759a22
+### 複数のデータを map として検索 :id=h-a5b278759a22
 
-### 方法1 :id=h-7367f8d69ba3
+#### 方法1 :id=h-7367f8d69ba3
 
 ```java
 /* See note 1 below. */
@@ -2222,7 +2227,7 @@ List<Map<String, Object>> getAllUserToMap();
 
 1. 結果：\[{password=123456, sex=男性, id=1, age=23, username=admin}, {password=123456, sex=男性, id=2, age=23, username=張三}, {password=123456, sex=男性, id=3, age=23, username=張三}]
 
-### 方法2 :id=h-2f8870fcb873
+#### 方法2 :id=h-2f8870fcb873
 
 ```java
 /* See note 1 below. */
@@ -2248,11 +2253,11 @@ Map<String, Object> getAllUserToMap();
 
 <a id="section-31"></a>
 
-# 特殊な SQL の実行 :id=h-9cf1ed312fd7
+## 特殊な SQL の実行 :id=h-9cf1ed312fd7
 
 <a id="section-32"></a>
 
-## あいまい検索 :id=h-1a32c5b91283
+### あいまい検索 :id=h-1a32c5b91283
 
 ```java
 /* See note 1 below. */
@@ -2275,7 +2280,7 @@ List<User> getUserByLike(@Param("username") String username);
 - 最もよく使われるのは `select * from t_user where username like concat('%', #{username}, '%')` です。
   <a id="section-33"></a>
 
-## 一括削除 :id=h-054feb479839
+### 一括削除 :id=h-054feb479839
 
 1つの #{} は1つの値だけをバインドし、文字列 "1,2,3" を3つの引数には展開できません。ID コレクションを渡し、foreach で各 ID のプレースホルダーを作成します。ユーザーが渡した ID のテキストを直接連結してはいけません。
 
@@ -2316,7 +2321,7 @@ public void deleteMore() {
 
 <a id="section-34"></a>
 
-## テーブル名の動的な設定 :id=h-19d8c4095183
+### テーブル名の動的な設定 :id=h-19d8c4095183
 
 - テーブル名はデータの値ではないため、#{} でバインドできません。${} による置き換えが必要なら、プログラムで事前に許可したテーブル名だけに入力を制限します。リクエストパラメーターを直接 SQL に連結してはいけません。固定のテーブルごとにメソッドを作る方法を優先してください。
 
@@ -2338,7 +2343,7 @@ List<User> getUserByTable(@Param("tableName") String tableName);
 
 <a id="section-35"></a>
 
-## 追加時に自動採番された主キーを取得 :id=h-b285e80ffcc4
+### 追加時に自動採番された主キーを取得 :id=h-b285e80ffcc4
 
 - 使用場面
   - t_clazz(clazz_id,clazz_name)
@@ -2386,11 +2391,11 @@ public void insertUser() {
 
 <a id="section-36"></a>
 
-# resultMap による独自のマッピング :id=h-7deb5025be51
+## resultMap による独自のマッピング :id=h-7deb5025be51
 
 <a id="section-37"></a>
 
-## resultMap によるカラムとプロパティの対応付け :id=h-eb38e63cd456
+### resultMap によるカラムとプロパティの対応付け :id=h-eb38e63cd456
 
 - resultMap：独自のマッピングを設定する
   - 属性：
@@ -2427,18 +2432,17 @@ public void insertUser() {
          select eid,emp_name empName,age,sex,email from t_emp
      </select>
      ```
-  2. MyBatis のコア設定の `setting` タグで、グローバル設定 mapUnderscoreToCamelCase を指定すると、検索時に \_ 区切りのカラム名を自動でキャメルケースに変換します。例えば user_name は、mapUnderscoreToCamelCase を設定すると userName になります。[コア設定ファイルの詳細](#核心配置文件详解)
-     ```xml
-     ```
+  2. <a id="mapUnderscoreToCamelCase"></a>コア設定ファイルの `<settings>` 内で `mapUnderscoreToCamelCase` を有効にすると、結果列 `user_name` がプロパティ `userName` に自動で対応します。[コア設定ファイルの詳細](#核心配置文件详解)
 
-    <settings>
-        <setting name="mapUnderscoreToCamelCase" value="true"/>
-    </settings>
-        ```
+     ```xml
+     <settings>
+         <setting name="mapUnderscoreToCamelCase" value="true"/>
+     </settings>
+     ```
 
 <a id="section-38"></a>
 
-## 多対一のマッピング :id=h-a2740435ad51
+### 多対一のマッピング :id=h-a2740435ad51
 
 > 従業員情報と、所属する部門の情報を検索する
 
@@ -2458,7 +2462,7 @@ public class Emp {
 
 1. …コンストラクター、get、set メソッドなど
 
-### プロパティパスによるマッピング :id=h-a3d5aa93bd8f
+#### プロパティパスによるマッピング :id=h-a3d5aa93bd8f
 
 ```xml
 <resultMap id="empAndDeptResultMapOne" type="Emp">
@@ -2476,7 +2480,7 @@ public class Emp {
 </select>
 ```
 
-### association によるマッピング :id=h-59ffb20af231
+#### association によるマッピング :id=h-59ffb20af231
 
 - association：多対一のマッピングを処理する
 - property：多対一のマッピング対象のプロパティ名
@@ -2500,9 +2504,9 @@ public class Emp {
 </select>
 ```
 
-### 段階的な検索 :id=h-1bc23c5b87ff
+#### 段階的な検索 :id=h-1bc23c5b87ff
 
-#### 1. 従業員情報の検索 :id=h-7e1cfb776e7b
+##### 1. 従業員情報の検索 :id=h-7e1cfb776e7b
 
 - select：段階的な検索に使う SQL の一意の識別子（namespace.SQLId または mapper インターフェースの完全修飾名.メソッド名）
 - column：段階的な検索に使用する条件
@@ -2535,7 +2539,7 @@ Emp getEmpAndDeptByStepOne(@Param("eid") Integer eid);
 </select>
 ```
 
-#### 2. 部門情報の検索 :id=h-c84619b94812
+##### 2. 部門情報の検索 :id=h-c84619b94812
 
 ```java
 // See note 1 below.
@@ -2566,7 +2570,7 @@ Dept getEmpAndDeptByStepTwo(@Param("did") Integer did);
 
 <a id="section-39"></a>
 
-## 一対多のマッピング :id=h-47403238bad0
+### 一対多のマッピング :id=h-47403238bad0
 
 ```java
 public class Dept {
@@ -2581,7 +2585,7 @@ public class Dept {
 
 1. …コンストラクター、get、set メソッドなど
 
-### collection :id=h-b95033f02065
+#### collection :id=h-b95033f02065
 
 - collection：一対多のマッピングを処理する
 - ofType：このプロパティのコレクションに格納するデータの型
@@ -2604,9 +2608,9 @@ public class Dept {
 </select>
 ```
 
-### 段階的な検索 :id=h-38bf91a4fc50
+#### 段階的な検索 :id=h-38bf91a4fc50
 
-#### 1. 部門情報の検索 :id=h-c78a01805cfc
+##### 1. 部門情報の検索 :id=h-c78a01805cfc
 
 ```java
 /* See note 1 below. */
@@ -2631,7 +2635,7 @@ Dept getDeptAndEmpByStepOne(@Param("did") Integer did);
 </select>
 ```
 
-#### 2. 部門 id により、部門内の全従業員を検索する :id=h-35933fac8856
+##### 2. 部門 id により、部門内の全従業員を検索する :id=h-35933fac8856
 
 ```java
 /* See note 1 below. */
@@ -2651,7 +2655,7 @@ List<Emp> getDeptAndEmpByStepTwo(@Param("did") Integer did);
 
 <a id="section-40"></a>
 
-## 遅延読み込み :id=h-556efc5e5ef2
+### 遅延読み込み :id=h-556efc5e5ef2
 
 - マッピングのネストした select は、関連データにアクセスするときまで実行を遅らせられます。次の設定で既定の動作を決めます。
   - lazyLoadingEnabled は、ネストした select を既定で遅延読み込みするかどうかを決めます。
@@ -2714,12 +2718,12 @@ public void getEmpAndDeptByStepOne() {
 
 <a id="section-41"></a>
 
-# 動的 SQL :id=h-6d8d59c7efc5
+## 動的 SQL :id=h-6d8d59c7efc5
 
 - Mybatis の動的 SQL は、特定の条件に応じて SQL 文を組み立てる機能です。SQL 文の文字列連結に伴う問題を解決します。
   <a id="section-42"></a>
 
-## if :id=h-6be7f7d5e886
+### if :id=h-6be7f7d5e886
 
 - if タグは test 属性の式（渡されたデータを使う式）を評価します。結果が true ならタグ内の内容を実行し、そうでなければ実行しません。
 - where の後に、常に真になる条件 `1=1` を追加します。
@@ -2749,7 +2753,7 @@ public void getEmpAndDeptByStepOne() {
 
 <a id="section-43"></a>
 
-## where :id=h-83aa14bd6e3e
+### where :id=h-83aa14bd6e3e
 
 - where と if は、通常組み合わせて使用します。
   - where 内の if 条件がすべて不成立なら、where タグは何もせず、where キーワードを追加しません。
@@ -2794,7 +2798,7 @@ public void getEmpAndDeptByStepOne() {
 
 <a id="section-44"></a>
 
-## trim :id=h-d1a5fe79a597
+### trim :id=h-d1a5fe79a597
 
 - trim は、タグ内の内容を削除または追加します。
 - よく使う属性
@@ -2843,7 +2847,7 @@ public void getEmpByCondition() {
 ![](Resources/trim测试结果.png)
 <a id="section-45"></a>
 
-## choose、when、otherwise :id=h-fea6026f0d75
+### choose、when、otherwise :id=h-fea6026f0d75
 
 - `choose、when、otherwise` は `if...else if..else` に相当します。
 - when は少なくとも1つ、otherwise は最大1つです。
@@ -2888,7 +2892,7 @@ public void getEmpByChoose() {
 - `if a else if b else if c else d` と同様に、いずれか1つだけを実行します。
   <a id="section-46"></a>
 
-## foreach :id=h-2e85a5bd268b
+### foreach :id=h-2e85a5bd268b
 
 - 属性：
   - collection：反復処理する配列またはコレクション
@@ -2948,7 +2952,7 @@ public void getEmpByChoose() {
   ![](Resources/foreach测试结果2.png)
   <a id="section-47"></a>
 
-## SQL フラグメント :id=h-14529b4dcfe2
+### SQL フラグメント :id=h-14529b4dcfe2
 
 - sql フラグメントは共通の SQL を記述し、必要な場所で include タグにより読み込めます。
 - sql フラグメントの宣言：`<sql>` タグ
@@ -2968,11 +2972,11 @@ public void getEmpByChoose() {
 
 <a id="section-48"></a>
 
-# MyBatis のキャッシュ :id=h-d9aca8ba120b
+## MyBatis のキャッシュ :id=h-d9aca8ba120b
 
 <a id="section-49"></a>
 
-## 第1レベルキャッシュ：同じ SqlSession 内で結果を再利用 :id=h-482405da9e9a
+### 第1レベルキャッシュ：同じ SqlSession 内で結果を再利用 :id=h-482405da9e9a
 
 キャッシュの既定の範囲は SESSION です。同じ SqlSession で同じ検索を繰り返すと、結果を直接再利用する場合があります。キャッシュキーには、文、引数、ページングなどの情報も含まれます。
 
@@ -2985,7 +2989,7 @@ public void getEmpByChoose() {
 
 <a id="section-50"></a>
 
-## 第2レベルキャッシュ：Mapper の namespace ごとに管理 :id=h-31b4738608c4
+### 第2レベルキャッシュ：Mapper の namespace ごとに管理 :id=h-31b4738608c4
 
 SqlSessionFactory はキャッシュ管理を提供しますが、既定の第2レベルキャッシュは namespace ごとに分かれています。アプリケーション全体の任意の検索で共有するものではありません。
 
@@ -3010,7 +3014,7 @@ SqlSessionFactory はキャッシュ管理を提供しますが、既定の第2�
 
 <a id="section-51"></a>
 
-## 検索の参照順序 :id=h-9db972ee86ff
+### 検索の参照順序 :id=h-9db972ee86ff
 
 キャッシュが有効な文は、通常、第2レベルキャッシュ、第1レベルキャッシュ、データベースの順に参照します。第2レベルキャッシュはキャッシュ可能な検索結果を集めるもので、第1レベルキャッシュ全体のコピーではありません。
 
@@ -3018,7 +3022,7 @@ SqlSessionFactory はキャッシュ管理を提供しますが、既定の第2�
 
 <a id="section-52"></a>
 
-# 外部キャッシュ EHCache の連携（概要） :id=h-9709e6b7cbd2
+## 外部キャッシュ EHCache の連携（概要） :id=h-9709e6b7cbd2
 
 ### 依存関係を追加する :id=h-5578613a99fd
 
@@ -3139,7 +3143,7 @@ SqlSessionFactory はキャッシュ管理を提供しますが、既定の第2�
 | memoryStoreEvictionPolicy       | いいえ | メモリーキャッシュが上限に達して新しい要素が追加されたときの削除方針。既定は LRU（最も長く使われていないもの）。ほかに LFU（使用頻度が最も低いもの）と FIFO（先入れ先出し）があります。                                                 |
 | <a id="section-53"></a>         |
 
-# MyBatis によるリバースエンジニアリング :id=h-dea02743a849
+## MyBatis によるリバースエンジニアリング :id=h-dea02743a849
 
 - フォワードエンジニアリング：まず Java のエンティティクラスを作り、フレームワークがそれをもとにテーブルを生成します。Hibernate はこれに対応します。
 - リバースエンジニアリング：まずデータベースのテーブルを作り、フレームワークがそれをもとに次のリソースを生成します。
@@ -3148,9 +3152,9 @@ SqlSessionFactory はキャッシュ管理を提供しますが、既定の第2�
   - Mapper マッピングファイル
     <a id="section-54"></a>
 
-## リバースエンジニアリングの設定手順 :id=h-19ab7acbfe40
+### リバースエンジニアリングの設定手順 :id=h-19ab7acbfe40
 
-### 依存関係とプラグインを追加する :id=h-b0bf45bbac6a
+#### 依存関係とプラグインを追加する :id=h-b0bf45bbac6a
 
 ```xml
 <dependencies>
@@ -3229,7 +3233,7 @@ SqlSessionFactory はキャッシュ管理を提供しますが、既定の第2�
 10. データベース接続プール
 11. MySQL ドライバー
 
-### MyBatis のコア設定ファイルの作成 :id=h-d91e7b3768a2
+#### MyBatis のコア設定ファイルの作成 :id=h-d91e7b3768a2
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
@@ -3258,7 +3262,7 @@ SqlSessionFactory はキャッシュ管理を提供しますが、既定の第2�
 </configuration>
 ```
 
-### リバースエンジニアリングの設定ファイルを作成する :id=h-91c8bcfe2600
+#### リバースエンジニアリングの設定ファイルを作成する :id=h-91c8bcfe2600
 
 - Maven プラグインは既定で generatorConfig.xml を読み込みます。configurationFile で別のファイルを指定することもできます。下の replace-with-your-local-password は仮の値です。実行前に自分のローカルデータベースのパスワードへ置き換え、実際のパスワードはリポジトリにコミットしないでください。
 
@@ -3311,7 +3315,7 @@ SqlSessionFactory はキャッシュ管理を提供しますが、既定の第2�
 7. tableName を \* にすると全テーブルに対応します。この場合、domainObjectName は記述しません。
 8. domainObjectName 属性は、生成するエンティティクラス名を指定します。
 
-### MBG プラグインの generate ゴールを実行する :id=h-44212a13bb65
+#### MBG プラグインの generate ゴールを実行する :id=h-44212a13bb65
 
 - ![](Resources/执行MBG插件的generate目标.png)
 - `Exception getting JDBC Driver` エラーが発生した場合、pom.xml のデータベースドライバー設定が誤っている可能性があります。
@@ -3321,9 +3325,9 @@ SqlSessionFactory はキャッシュ管理を提供しますが、既定の第2�
 - 実行結果 ![](Resources/逆向执行结果.png)
   <a id="section-55"></a>
 
-## QBC :id=h-42c616ff3e5b
+### QBC :id=h-42c616ff3e5b
 
-### 検索 :id=h-e273b35e1005
+#### 検索 :id=h-e273b35e1005
 
 - `selectByExample`：条件付き検索。example オブジェクトまたは null を渡す。null は条件なし、つまり全件検索を意味する。
 - `example.createCriteria().xxx`：条件オブジェクトを作成する。andXXX メソッドで SQL に検索条件を追加し、各条件は and で結合する。
@@ -3354,7 +3358,7 @@ SqlSessionFactory はキャッシュ管理を提供しますが、既定の第2�
 
 ![](Resources/example测试结果.png)
 
-### 追加と更新 :id=h-652bf9f91963
+#### 追加と更新 :id=h-652bf9f91963
 
 - `updateByPrimaryKey`：主キーで更新する。値が null の場合も、対応するカラムを null に変更する。
   - `mapper.updateByPrimaryKey(new Emp(1,"admin",22,null,"456@qq.com",3));`
@@ -3364,13 +3368,13 @@ SqlSessionFactory はキャッシュ管理を提供しますが、既定の第2�
   - ![](Resources/增删改测试结果2.png)
     <a id="section-56"></a>
 
-# ページングプラグイン :id=h-62de265465d7
+## ページングプラグイン :id=h-62de265465d7
 
 <a id="section-57"></a>
 
-## ページングプラグインの使用手順 :id=h-f7470b97a97b
+### ページングプラグインの使用手順 :id=h-f7470b97a97b
 
-### 依存関係を追加する :id=h-2cf1e5c4e42b
+#### 依存関係を追加する :id=h-2cf1e5c4e42b
 
 ```xml
 <!-- https://mvnrepository.com/artifact/com.github.pagehelper/pagehelper -->
@@ -3381,7 +3385,7 @@ SqlSessionFactory はキャッシュ管理を提供しますが、既定の第2�
 </dependency>
 ```
 
-### ページングプラグインを設定する :id=h-6c519ef0c70a
+#### ページングプラグインを設定する :id=h-6c519ef0c70a
 
 - MyBatis のコア設定ファイル（mybatis-config.xml）でプラグインを設定します。
 - ![](Resources/配置分页插件.png)
@@ -3399,9 +3403,9 @@ SqlSessionFactory はキャッシュ管理を提供しますが、既定の第2�
 
 <a id="section-58"></a>
 
-## ページングプラグインの使用 :id=h-4c3a9b7ef898
+### ページングプラグインの使用 :id=h-4c3a9b7ef898
 
-### ページングを有効にする :id=h-533feb82d2de
+#### ページングを有効にする :id=h-533feb82d2de
 
 - 検索処理の前に `PageHelper.startPage(int pageNum, int pageSize)` を使用し、ページングを有効にします。
   - pageNum：現在のページ番号
@@ -3428,9 +3432,9 @@ public void testPageHelper() throws IOException {
 
 ![](Resources/分页测试结果.png)
 
-### ページングに関するデータ :id=h-6a2a694b79a7
+#### ページングに関するデータ :id=h-6a2a694b79a7
 
-#### 方法1：直接出力する :id=h-1bd342b4c1b4
+##### 方法1：直接出力する :id=h-1bd342b4c1b4
 
 ```java
 @Test
@@ -3459,7 +3463,7 @@ public void testPageHelper() throws IOException {
   Page{count=true, pageNum=1, pageSize=4, startRow=0, endRow=4, total=8, pages=2, reasonable=false, pageSizeZero=false}[Emp{eid=1, empName='admin', age=22, sex='男', email='456@qq.com', did=3}, Emp{eid=2, empName='admin2', age=22, sex='男', email='456@qq.com', did=3}, Emp{eid=3, empName='王五', age=12, sex='女', email='123@qq.com', did=3}, Emp{eid=4, empName='赵六', age=32, sex='男', email='123@qq.com', did=1}]
   ```
 
-#### 方法2：PageInfo を使用する :id=h-8f1140a93985
+##### 方法2：PageInfo を使用する :id=h-8f1140a93985
 
 - list を検索した後、`PageInfo<T> pageInfo = new PageInfo<>(List<T> list, intnavigatePages)` でページングに関するデータを取得します。
   - list：ページング後のデータ
@@ -3490,7 +3494,7 @@ public void testPageHelper() throws IOException {
   ```
 - list 内のデータは、方法1で直接出力した page のデータと同じです。
 
-#### よく使うデータ： :id=h-e1102932cedf
+##### よく使うデータ： :id=h-e1102932cedf
 
 - pageNum：現在のページ番号
 - pageSize：1ページあたりの件数

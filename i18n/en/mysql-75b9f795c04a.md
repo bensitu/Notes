@@ -1,4 +1,4 @@
-# MySQL Databases :id=h-aeb5ddfd0fb2
+# Working with MySQL databases and tables :id=h-abfc258202bd
 
 Learn database and table creation, column types, and insert/update/delete operations; check syntax and transaction effects during development.
 
@@ -10,6 +10,7 @@ Learn database and table creation, column types, and insert/update/delete operat
 
 **Contents**
 
+- [MySQL Databases](#chapter-intro)
 - [Comments](#section-1)
 - [Naming rules](#section-2)
 - [Data import commands](#section-3)
@@ -23,9 +24,13 @@ Learn database and table creation, column types, and insert/update/delete operat
 - [Further table topics](#section-11)
 - [Other commands](#section-12)
 
+<a id="chapter-intro"></a>
+
+## MySQL Databases :id=h-aeb5ddfd0fb2
+
 <a id="section-1"></a>
 
-## Comments :id=h-cd57bc57c579
+### Comments :id=h-cd57bc57c579
 
 Single-line comment: # Comment text (MySQL-specific)
 Single-line comment: -- Comment text (a space is required after --)
@@ -33,7 +38,7 @@ Multiline comment: /\* Comment text \*/
 
 <a id="section-2"></a>
 
-## Naming rules :id=h-81458ffb7afa
+### Naming rules :id=h-81458ffb7afa
 
 - Database, table, and column names generally allow up to 64 characters. Limits vary by object; do not apply another database's rules to MySQL.
 
@@ -83,7 +88,7 @@ Example explanations:
 
 <a id="section-3"></a>
 
-## Data import commands :id=h-b1be3c2bb395
+### Data import commands :id=h-b1be3c2bb395
 
 Log in to MySQL with the command-line client and import using source.
 
@@ -93,13 +98,13 @@ mysql> source d:\mysqldb.sql
 
 <a id="section-4"></a>
 
-# Basic database operations :id=h-15ced04ab640
+## Basic database operations :id=h-15ced04ab640
 
 <a id="section-5"></a>
 
-## Background concepts :id=h-b21704bece99
+### Background concepts :id=h-b21704bece99
 
-### Data type :id=h-bb7ea6eeca19
+#### Data type :id=h-bb7ea6eeca19
 
 | Type                 | Example types                                                                                                                   |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -138,9 +143,9 @@ Reference: [MySQL data types and storage requirements](https://dev.mysql.com/doc
 
 <a id="section-6"></a>
 
-## Creating and managing databases :id=h-4ea9e97d7442
+### Creating and managing databases :id=h-4ea9e97d7442
 
-### Create a database :id=h-f445aab59866
+#### Create a database :id=h-f445aab59866
 
 - Method 1: create a database
 
@@ -164,7 +169,7 @@ CREATE DATABASE IF NOT EXISTS 数据库名;
 
 > A DATABASE cannot be renamed directly. Some graphical tools emulate renaming by creating a new database, copying every table, then deleting the old database.
 
-### Inspect and use databases :id=h-e1b94c588595
+#### Inspect and use databases :id=h-e1b94c588595
 
 - List all current databases
 
@@ -217,7 +222,7 @@ USE 数据库名;
 
 > Before operating on tables and data, specify the target database; otherwise prefix every object with databaseName.
 
-### Modify a database :id=h-bfdfdc0ac2fb
+#### Modify a database :id=h-bfdfdc0ac2fb
 
 - Change the database character set
 
@@ -229,7 +234,7 @@ Example explanations:
 
 1. For example: gbk, utf8, and so on
 
-### Delete a database :id=h-431a5d26916b
+#### Delete a database :id=h-431a5d26916b
 
 - Method 1: delete a specified database
 
@@ -245,13 +250,13 @@ DROP DATABASE IF EXISTS 数据库名;
 
 <a id="section-7"></a>
 
-# Basic table operations :id=h-334ae323778e
+## Basic table operations :id=h-334ae323778e
 
 <a id="section-8"></a>
 
-## Creating and managing tables :id=h-7a0229b08e6e
+### Creating and managing tables :id=h-7a0229b08e6e
 
-### Create a new table :id=h-88cc829db8a1
+#### Create a new table :id=h-88cc829db8a1
 
 Syntax:
 
@@ -287,7 +292,7 @@ CREATE TABLE [IF NOT EXISTS] 表名(
 
 Older tools may display INT as int(11). The 11 is a display width, not a bound on numeric range or storage bytes; modern MySQL generally omits it. Integer display widths have been deprecated since MySQL 8.0.17; declare new columns as INT.
 
-### Show the table creation statement :id=h-e07100eb4d75
+#### Show the table creation statement :id=h-e07100eb4d75
 
 Syntax:
 
@@ -295,7 +300,7 @@ Syntax:
 SHOW CREATE TABLE 表名;
 ```
 
-### Show table structure :id=h-e3a269dbd059
+#### Show table structure :id=h-e3a269dbd059
 
 DESCRIBE or DESC displays the table structure.
 
@@ -312,9 +317,9 @@ Key: PRI marks primary-key columns; UNI and MUL generally mark the first column 
 Default: the default value; use SHOW CREATE TABLE for the detailed definition.
 Extra: additional information such as auto_increment or generated-column attributes.
 
-### Modify a table :id=h-2c0ba8104f59
+#### Modify a table :id=h-2c0ba8104f59
 
-#### Add a column :id=h-95123f7d2c72
+##### Add a column :id=h-95123f7d2c72
 
 Use **ALTER ... ADD ...** with this syntax:
 
@@ -328,7 +333,7 @@ Example:
 ALTER TABLE dept80 ADD job_id varchar(15);
 ```
 
-#### Modify a column :id=h-4f4dbc924a37
+##### Modify a column :id=h-4f4dbc924a37
 
 Use **ALTER ... MODIFY ...**:
 
@@ -347,7 +352,7 @@ ALTER TABLE dept80 MODIFY last_name VARCHAR(30);
 
 Note: this cannot rename the column.
 
-#### Rename a column :id=h-c3a85dff78e4
+##### Rename a column :id=h-c3a85dff78e4
 
 Rename a column with **CHANGE** old_column new_column dataType. Syntax:
 
@@ -361,7 +366,7 @@ Example:
 ALTER TABLE dept80 CHANGE department_name dept_name varchar(15);
 ```
 
-#### Delete a column :id=h-c3a6210eae22
+##### Delete a column :id=h-c3a6210eae22
 
 Delete a column with **ALTER ... DROP ...**. Syntax:
 
@@ -375,7 +380,7 @@ Example:
 ALTER TABLE dept80 DROP COLUMN job_id;
 ```
 
-### Delete a table :id=h-80576b5e623b
+#### Delete a table :id=h-80576b5e623b
 
 - DROP TABLE requires appropriate privileges. A table referenced by foreign keys generally cannot be dropped directly. Check dependencies and data-retention plans first rather than disabling foreign-key checks by default.
 - Both data and structure are deleted.
@@ -396,7 +401,7 @@ DROP TABLE IF EXISTS 表名1 [, 表名2, …, 表名n];
 
 > IF EXISTS deletes the table if it exists in the current database. Otherwise, it ignores the statement without attempting deletion.
 
-### Empty a table :id=h-f79a27946aba
+#### Empty a table :id=h-f79a27946aba
 
 TRUNCATE TABLE:
 
@@ -409,7 +414,7 @@ TRUNCATE TABLE detail_dept;
 
 **Ordinary TRUNCATE TABLE implicitly commits and cannot be rolled back like ordinary DML. DELETE can be rolled back only for transaction-capable tables before commit.**
 
-### Rename a table :id=h-bac3b7acd5ef
+#### Rename a table :id=h-bac3b7acd5ef
 
 - Method 1: RENAME
 
@@ -430,11 +435,11 @@ Example explanations:
 
 <a id="section-9"></a>
 
-## Basic operations on table data :id=h-3da510a5dab0
+### Basic operations on table data :id=h-3da510a5dab0
 
-### Insert data :id=h-59caba76d8d4
+#### Insert data :id=h-59caba76d8d4
 
-#### 1. Insert with VALUES :id=h-49cac083daee
+##### 1. Insert with VALUES :id=h-49cac083daee
 
 VALUES accepts one or more value groups: one group inserts one row, and multiple groups are separated by commas.
 
@@ -493,7 +498,7 @@ VALUES
 
 A multirow INSERT usually reduces round trips and statement overhead, but is not equivalent to independently committed inserts. In InnoDB, failure of an ordinary statement generally rolls back that statement; rollback across separate statements depends on transaction boundaries. Size batches with packet and locking costs in mind.
 
-#### 2. Insert query results into a table :id=h-1c34b607d041
+##### 2. Insert query results into a table :id=h-1c34b607d041
 
 INSERT can insert SELECT query results. Rather than entering each record's values separately, combine INSERT and SELECT to quickly insert multiple rows from one or more source tables.
 
@@ -512,7 +517,7 @@ FROM 源表名
 - No VALUES clause is needed.
 - The subquery's value list must correspond to the columns in INSERT.
 
-#### 3. Insert or replace :id=h-44f963078284
+##### 3. Insert or replace :id=h-44f963078284
 
 To insert a new record (INSERT) but **delete** the original first if it already exists, use `REPLACE`. This avoids querying first and deciding whether to delete before insertion.
 
@@ -525,7 +530,7 @@ VALUES
 
 If the new row conflicts with neither the primary key nor a UNIQUE index, `REPLACE` inserts it. Otherwise, records conflicting with the primary key or UNIQUE index are deleted before the new row is inserted.
 
-#### 4. Insert or update :id=h-ec27b57ad315
+##### 4. Insert or update :id=h-ec27b57ad315
 
 To insert a new record (INSERT) or **update** it if it already exists, use `INSERT INTO ... ON DUPLICATE KEY UPDATE ...`:
 
@@ -539,7 +544,7 @@ ON DUPLICATE KEY UPDATE column3=value3, column4=value4, column5=value5;
 
 If there is no primary-key or UNIQUE conflict, `INSERT ` inserts the row. Otherwise, the record conflicting with the primary key or UNIQUE index is updated, using the columns specified by `UPDATE`.
 
-#### 5. Insert or ignore :id=h-b1680e9fa550
+##### 5. Insert or ignore :id=h-b1680e9fa550
 
 To insert a new record (INSERT) but do nothing if it already exists, use `INSERT IGNORE INTO ...`:
 
@@ -552,7 +557,7 @@ VALUES
 
 If no primary-key or UNIQUE conflict occurs, `INSERT` inserts the row. Primary-key or UNIQUE conflicts normally skip the row. IGNORE can also convert some other errors into warnings, so it is more than simply skip-if-existing.
 
-### Updating data :id=h-6cb20d470a80
+#### Updating data :id=h-6cb20d470a80
 
 Update data with UPDATE. Syntax:
 
@@ -575,7 +580,7 @@ WHERE id = 00001;
 
 WHERE specifies the rows to update. Without WHERE, every row in the table is updated.
 
-### Delete data :id=h-0992366a99e7
+#### Delete data :id=h-0992366a99e7
 
 Delete data with DELETE. Syntax:
 
@@ -585,9 +590,9 @@ DELETE FROM 目标表名 [WHERE <condition>];
 
 The target table name specifies the table to delete from. \[WHERE ] is optional and specifies the condition. Without WHERE, DELETE deletes every record.
 
-### Query data :id=h-579d716ba32f
+#### Query data :id=h-579d716ba32f
 
-#### Basic queries :id=h-7c09abecd8ce
+##### Basic queries :id=h-7c09abecd8ce
 
 Syntax: **SELECT … FROM ...**
 
@@ -612,7 +617,7 @@ FROM departments;
 
 MySQL SQL keywords are case-insensitive, so SELECT and select are equivalent. Database and table name case rules depend on platform and configuration; string comparisons also depend on collation. Do not treat every part of a SQL statement as case-insensitive.
 
-#### Query filtering :id=h-11e8b5797810
+##### Query filtering :id=h-11e8b5797810
 
 Syntax:
 
@@ -636,7 +641,7 @@ SELECT employee_id, last_name, job_id, department_id FROM employees WHERE depart
 SELECT employee_id, last_name, job_id, department_id FROM employees WHERE department_id=90 ORDER BY employee_id DESC;
 ```
 
-#### Column aliases :id=h-585fa328310e
+##### Column aliases :id=h-585fa328310e
 
 **... AS name**
 
@@ -662,7 +667,7 @@ SELECT last_name "Name", salary*12 "Annual Salary"
 FROM employees;
 ```
 
-#### Remove duplicate rows :id=h-0f2589414df0
+##### Remove duplicate rows :id=h-0f2589414df0
 
 Queries return all rows by default, including duplicates. Use DISTINCT in SELECT to remove duplicates.
 
@@ -683,7 +688,7 @@ FROM employees;
 > 1. DISTINCT must precede all column names. SELECT salary, DISTINCT department_id FROM employees causes an error.
 > 2. DISTINCT deduplicates the whole selected-column combination. For example, two rows merge only if both (department_id, salary) match. The row count depends on the data and is not a department count. To count distinct departments, select only DISTINCT department_id.
 
-#### Null values in operations :id=h-e60638450768
+##### Null values in operations :id=h-e60638450768
 
 NULL represents a missing or unknown value. Ordinary arithmetic and comparisons usually yield NULL. IS NULL, the NULL-safe equality operator <=>, COALESCE, and some logical operations have their own rules; not every operation returns NULL.
 
@@ -695,7 +700,7 @@ FROM employees;
 
 In MySQL, a null value is not an empty string. An empty string has length 0, while LENGTH(NULL) returns NULL. Null values also consume space in MySQL. null is not 0, ' ', or 'null'.
 
-#### Backticks :id=h-ba45bed8d6b8
+##### Backticks :id=h-ba45bed8d6b8
 
 **Enclose in a pair of backticks (\`).**
 
@@ -714,7 +719,7 @@ SELECT * FROM `ORDER`;
 Conclusion:
 Ensure column and table names do not conflict with reserved words, database system names, or common functions. If they do, enclose them in backticks (\`\`) in SQL.
 
-#### Query constants :id=h-210d96bdef0d
+##### Query constants :id=h-210d96bdef0d
 
 SELECT can also query constants: add a fixed-value column to SELECT results. Its value is specified explicitly rather than retrieved dynamically from the table.
 Why query constants?
@@ -727,7 +732,7 @@ FROM employees;
 
 <a id="section-10"></a>
 
-## Generated columns (supported from MySQL 5.7) :id=h-2542a404e7ad
+### Generated columns (supported from MySQL 5.7) :id=h-2542a404e7ad
 
 MySQL 8.0 supports computed columns in both CREATE TABLE and ALTER TABLE.
 
@@ -758,7 +763,7 @@ NULL	100	200	300
 
 <a id="section-11"></a>
 
-## Further table topics :id=h-d4ec4b50a6ae
+### Further table topics :id=h-d4ec4b50a6ae
 
 The following are optional team design conventions, not universal MySQL requirements: use consistent lowercase letters, digits, and underscores, avoiding leading digits and unclear combinations. Column renames require application and migration coordination; compatible expansion and staged releases are possible.
 
@@ -779,9 +784,9 @@ A team can choose to avoid reserved words; check the target MySQL version list. 
 
 <a id="section-12"></a>
 
-## Other commands :id=h-9d51b0abe7e0
+### Other commands :id=h-9d51b0abe7e0
 
-### Commands for inspecting encoding :id=h-7d708124ba1c
+#### Commands for inspecting encoding :id=h-7d708124ba1c
 
 ```sql
 SHOW variables like 'character_%';
@@ -789,7 +794,7 @@ SHOW variables like 'character_%';
 SHOW variables like 'collation_%';
 ```
 
-### Encoding issues :id=h-f1c848142a34
+#### Encoding issues :id=h-f1c848142a34
 
 Identify the configuration file actually read by the running MySQL service. Windows commonly uses my.ini and other environments may use my.cnf; its location depends on installation and startup options, not necessarily the data directory.
 

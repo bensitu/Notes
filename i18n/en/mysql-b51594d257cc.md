@@ -1,4 +1,4 @@
-# Basic MySQL queries :id=h-86c5eed5b9ad
+# MySQL queries, sorting, pagination and joins :id=h-023a5d291e44
 
 Look up SELECT, duplicate removal, sorting, joins, subqueries, and pagination syntax.
 
@@ -10,6 +10,7 @@ Look up SELECT, duplicate removal, sorting, joins, subqueries, and pagination sy
 
 **Contents**
 
+- [Basic MySQL queries](#chapter-intro)
 - [Basic SELECT statements](#section-1)
 - [Sorting data](#section-2)
 - [Sorting rules](#section-3)
@@ -18,9 +19,13 @@ Look up SELECT, duplicate removal, sorting, joins, subqueries, and pagination sy
 - [Further examples](#section-6)
 - [Multi-table queries in MySQL](#section-7)
 
+<a id="chapter-intro"></a>
+
+## Basic MySQL queries :id=h-86c5eed5b9ad
+
 <a id="section-1"></a>
 
-## Basic SELECT statements :id=h-ae9c59852b89
+### Basic SELECT statements :id=h-ae9c59852b89
 
 **SELECT … FROM ...**
 
@@ -47,7 +52,7 @@ FROM departments;
 
 MySQL SQL keywords are case-insensitive, so SELECT and select are equivalent. Database and table name case rules depend on platform and configuration; string comparisons also depend on collation. Do not treat every part of a SQL statement as case-insensitive.
 
-### Column aliases :id=h-e6401fa4956b
+#### Column aliases :id=h-e6401fa4956b
 
 **... AS name**
 
@@ -73,7 +78,7 @@ SELECT last_name "Name", salary*12 "Annual Salary"
 FROM employees;
 ```
 
-### Removing duplicate rows :id=h-706d16c17479
+#### Removing duplicate rows :id=h-706d16c17479
 
 By default, a query returns all rows, including duplicates. Use DISTINCT in a SELECT statement to remove duplicate rows.
 
@@ -94,7 +99,7 @@ FROM employees;
 > 1. DISTINCT must precede all column names. Writing SELECT salary, DISTINCT department_id FROM employees causes an error.
 > 2. DISTINCT removes duplicates across the entire combination of selected columns. For example, two rows are merged only when both (department_id, salary) values match. The row count depends on the current data and cannot be interpreted as the number of departments. To obtain distinct departments only, select just DISTINCT department_id.
 
-### Calculations involving null values :id=h-4d86365ec917
+#### Calculations involving null values :id=h-4d86365ec917
 
 NULL represents a missing or unknown value. Ordinary arithmetic and comparisons usually produce NULL. IS NULL, the NULL-safe equality operator <=>, COALESCE, and some logical operations have their own rules, so it is incorrect to say that all operations return NULL.
 
@@ -106,7 +111,7 @@ FROM employees;
 
 In MySQL, a null value is not an empty string. An empty string has length 0, whereas LENGTH(NULL) returns NULL. Null values also occupy storage in MySQL. null is not equivalent to 0, ' ', or 'null'.
 
-### Backticks :id=h-9c925b35ff1f
+#### Backticks :id=h-9c925b35ff1f
 
 **Enclose the name in a pair of backticks (\`).**
 
@@ -125,7 +130,7 @@ SELECT * FROM `ORDER`;
 Conclusion:
 Ensure that column names, table names, and similar identifiers do not conflict with reserved words, database system names, or commonly used methods. If they do, enclose them in backticks in the SQL statement.
 
-### Querying constants :id=h-eea6772d1b49
+#### Querying constants :id=h-eea6772d1b49
 
 A SELECT query can also select constants, adding a column with a fixed value to the SELECT result. We specify this value rather than retrieve it dynamically from a table.
 Why query a constant?
@@ -136,7 +141,7 @@ SELECT 'Atguigu' as corporation, last_name
 FROM employees;
 ```
 
-### Displaying table structure :id=h-2ae081dcedc6
+#### Displaying table structure :id=h-2ae081dcedc6
 
 Use DESCRIBE or DESC to display a table's structure.
 
@@ -153,7 +158,7 @@ Key: PRI marks primary-key columns; UNI and MUL generally mark the first column 
 Default: the default value; use SHOW CREATE TABLE for the detailed definition.
 Extra: additional information such as auto_increment or generated-column attributes.
 
-### Filtering queries :id=h-1ca61c5d832c
+#### Filtering queries :id=h-1ca61c5d832c
 
 Syntax:
 
@@ -177,13 +182,13 @@ SELECT employee_id, last_name, job_id, department_id FROM employees WHERE depart
 
 <a id="section-2"></a>
 
-# Sorting data :id=h-feddc492322c
+## Sorting data :id=h-feddc492322c
 
 <a id="section-3"></a>
 
-## Sorting rules :id=h-18252eb7e2a4
+### Sorting rules :id=h-18252eb7e2a4
 
-### Sorting by one column :id=h-644641584086
+#### Sorting by one column :id=h-644641584086
 
 Sort using ORDER BY:
 
@@ -198,7 +203,7 @@ SELECT last_name, job_id, department_id, hire_date
 FROM employees ORDER BY hire_date ;
 ```
 
-### Sorting by multiple columns :id=h-e3e4854e97d6
+#### Sorting by multiple columns :id=h-e3e4854e97d6
 
 - An ordinary SELECT can sort by columns absent from its select list. DISTINCT and set operations impose additional restrictions, so this rule does not apply universally.
 - When sorting by multiple columns, the second column determines order only among rows with equal values in the first column. If every value in the first column is unique, the second column does not affect the order.
@@ -210,11 +215,11 @@ FROM employees ORDER BY department_id, salary DESC;
 
 <a id="section-4"></a>
 
-# Pagination :id=h-03953991f1e1
+## Pagination :id=h-03953991f1e1
 
 <a id="section-5"></a>
 
-## How pagination works :id=h-cab99cc8b7e6
+### How pagination works :id=h-cab99cc8b7e6
 
 Pagination displays a database result set in successive portions according to the specified limits.
 
@@ -247,7 +252,7 @@ SELECT * FROM employees ORDER BY employee_id LIMIT 20, 10;
 
 <a id="section-6"></a>
 
-## Further examples :id=h-0f9a32202131
+### Further examples :id=h-0f9a32202131
 
 Row-limiting syntax differs by DBMS. MySQL, PostgreSQL, MariaDB, and SQLite support LIMIT, usually after ORDER BY in ordinary queries. Check product documentation for full clause ordering, including locking clauses and other special cases.
 
@@ -271,7 +276,7 @@ Row-limiting syntax differs by DBMS. MySQL, PostgreSQL, MariaDB, and SQLite supp
 
 <a id="section-7"></a>
 
-# Multi-table queries in MySQL :id=h-26bef0493dcf
+## Multi-table queries in MySQL :id=h-26bef0493dcf
 
 ### Equijoins :id=h-e8ecf5600447
 

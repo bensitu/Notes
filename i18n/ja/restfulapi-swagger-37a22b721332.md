@@ -34,6 +34,10 @@ uv run --locked uvicorn task_tools.app:create_app --factory --host 127.0.0.1 --p
 {"title": "Read the API contract"}
 ~~~
 
+![両方のクライアントがバージョン 0 を取得し、A の更新後はバージョン 1 になる。B が古い 0 で更新すると 409 が返る。](Resources/diagrams/rest-version-conflict.svg)
+
+時間は上から下へ進みます。二つのタブを A と B に見立て、両方で同じタスクを取得してから順に更新してみましょう。
+
 ## 作成時の応答から次のリクエスト先を読み取る :id=h-c8df609498a3
 
 Swagger UI の作成操作で、Request body は空行に続く JSON、Request URL はホスト、ポート、パスに対応します。同じ操作を HTTP/1.1 で表した例をブラウザーの Network パネルと照合してください。本文は末尾改行のない UTF-8 で、Content-Length はそのバイト数です。

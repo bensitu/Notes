@@ -1,4 +1,4 @@
-# Introduction to Mybatis :id=h-06be47b199d6
+# Working with MyBatis :id=h-d37be995fea3
 
 Learn parameter binding, result mapping, dynamic SQL, and caching through Mapper interfaces.
 
@@ -12,6 +12,7 @@ Learn parameter binding, result mapping, dynamic SQL, and caching through Mapper
 
 **Contents**
 
+- [Introduction to Mybatis](#chapter-intro)
 - [History of MyBatis](#section-1)
 - [MyBatis features](#section-2)
 - [Downloading MyBatis](#section-3)
@@ -71,15 +72,19 @@ Learn parameter binding, result mapping, dynamic SQL, and caching through Mapper
 - [Steps for using the pagination plugin](#section-57)
 - [Using the pagination plugin](#section-58)
 
+<a id="chapter-intro"></a>
+
+## Introduction to Mybatis :id=h-06be47b199d6
+
 <a id="section-1"></a>
 
-## History of MyBatis :id=h-d61adf6e4ae3
+### History of MyBatis :id=h-d61adf6e4ae3
 
 - MyBatis began as Apache's open-source project iBatis. In June 2010 it moved from the Apache Software Foundation to Google Code. As the development team moved to Google Code, iBatis3.x was officially renamed MyBatis. The code moved to Github in November 2013.
 - The name iBatis combines “internet” and “abatis.” It is a Java-based persistence framework. The persistence framework provided by iBatis includes SQL Maps and Data Access Objects (DAO).
   <a id="section-2"></a>
 
-## MyBatis features :id=h-2683846c18cd
+### MyBatis features :id=h-2683846c18cd
 
 1. MyBatis is an excellent persistence framework supporting custom SQL, stored procedures, and advanced mappings.
 2. MyBatis eliminates almost all JDBC code, manual parameter setting, and manual result-set retrieval.
@@ -87,13 +92,13 @@ Learn parameter binding, result mapping, dynamic SQL, and caching through Mapper
 4. MyBatis is a semi-automatic ORM (Object Relation Mapping) framework.
    <a id="section-3"></a>
 
-## Downloading MyBatis :id=h-236c83b28a0a
+### Downloading MyBatis :id=h-236c83b28a0a
 
 - [MyBatis download link](https://github.com/mybatis/mybatis-3)
 - ![](Resources/MyBatis下载.png)
   <a id="section-4"></a>
 
-## Comparison with other persistence technologies :id=h-9941aa49403c
+### Comparison with other persistence technologies :id=h-9941aa49403c
 
 - JDBC
   - Mixing SQL into Java code creates tight coupling and hard-coding problems.
@@ -111,11 +116,11 @@ Learn parameter binding, result mapping, dynamic SQL, and caching through Mapper
   - Development productivity is slightly lower than HIbernate, but entirely acceptable.
     <a id="section-5"></a>
 
-# Setting up MyBatis :id=h-98f56da232e1
+## Setting up MyBatis :id=h-98f56da232e1
 
 <a id="section-6"></a>
 
-## Development environment :id=h-473cdb4c81e5
+### Development environment :id=h-473cdb4c81e5
 
 - IDE：idea 2019.2
 - Build tool: maven 3.5.4
@@ -123,7 +128,7 @@ Learn parameter binding, result mapping, dynamic SQL, and caching through Mapper
 - MyBatis version: MyBatis 3.5.7
   <a id="section-7"></a>
 
-## Creating a maven project :id=h-906b3b90afa5
+### Creating a maven project :id=h-906b3b90afa5
 
 - Packaging: jar
 - Add dependencies
@@ -160,7 +165,7 @@ Example notes:
 
 <a id="section-8"></a>
 
-## Creating the MyBatis core configuration file :id=h-ef9e8b98f66b
+### Creating the MyBatis core configuration file :id=h-ef9e8b98f66b
 
 > Conventionally named `mybatis-config.xml`, though this is only a suggestion, not a requirement. After Spring integration, this file can be omitted, so you can copy and paste it for this exercise.
 > The core configuration file mainly configures the database connection environment and global MyBatis settings.
@@ -198,7 +203,7 @@ Example notes:
 
 <a id="section-9"></a>
 
-## Creating a mapper interface :id=h-17819eeee969
+### Creating a mapper interface :id=h-17819eeee969
 
 > A mapper interface in MyBatis corresponds to the earlier dao. Unlike before, however, mapper is only an interface; we do not supply an implementation class.
 
@@ -217,7 +222,7 @@ Example notes:
 
 <a id="section-10"></a>
 
-## Creating a MyBatis mapping file :id=h-0fe2930a5b14
+### Creating a MyBatis mapping file :id=h-0fe2930a5b14
 
 - Related concept: ORM (Object Relationship Mapping).
   - Object: an entity object in Java
@@ -256,7 +261,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
 <a id="section-11"></a>
 
-## Testing features with junit :id=h-9004e3348326
+### Testing features with junit :id=h-9004e3348326
 
 - SqlSession represents the session between a Java program and the database. (HttpSession represents the session between a Java program and the browser.)
 - SqlSessionFactory is the factory that produces SqlSession objects.
@@ -301,7 +306,7 @@ Example notes:
 - Here, commit the transaction manually. To commit the transaction automatically, call `SqlSession sqlSession = sqlSessionFactory.openSession(true);` when obtaining sqlSession and pass the Boolean value true.
   <a id="section-12"></a>
 
-## Adding log4j logging :id=h-97c7fe2b6219
+### Adding log4j logging :id=h-97c7fe2b6219
 
 1. Add the dependency
    ```xml
@@ -345,7 +350,7 @@ Example notes:
 
 <a id="section-13"></a>
 
-# Core configuration file in detail :id=h-689a1539915c
+## Core configuration file in detail :id=h-689a1539915c
 
 > Elements in the core configuration file must follow a fixed order (some may be omitted, but the order must not change):
 > properties, settings, typeAliases, typeHandlers, objectFactory, objectWrapperFactory, reflectorFactory, plugins, environments, databaseIdProvider, mappers
@@ -422,7 +427,7 @@ Example notes:
 
 <a id="section-14"></a>
 
-# Default type aliases :id=h-53a3bd5aca0c
+## Default type aliases :id=h-53a3bd5aca0c
 
 The `resultType` attribute in a mapping configuration specifies the result type (the fully qualified class name). Repeating this is cumbersome; Mybatis provides `类型别名` (typeAliases) to simplify it.
 
@@ -455,7 +460,7 @@ This configuration simplifies the `resultType` attribute values in mapping files
 
 <a id="section-15"></a>
 
-# CRUD with MyBatis :id=h-5d6ba39e92cb
+## CRUD with MyBatis :id=h-5d6ba39e92cb
 
 1. Add
    ```xml
@@ -502,7 +507,7 @@ This configuration simplifies the `resultType` attribute values in mapping files
 
 <a id="section-16"></a>
 
-## 1. Implementing CRUD with configuration files :id=h-29cc920636af
+### 1. Implementing CRUD with configuration files :id=h-29cc920636af
 
 ![image-20210729111159534](Resources/image-20210729111159534.png)
 
@@ -522,7 +527,7 @@ The product prototype above includes brand-data features such as `查询`, `按�
 
 First, prepare the required environment.
 
-### 1.1 Preparing the environment :id=h-c9f69e29eca9
+#### 1.1 Preparing the environment :id=h-c9f69e29eca9
 
 - Prepare the database table (tb_brand) and data
 
@@ -628,7 +633,7 @@ Example notes:
 
     ![image-20210729165337223](Resources/image-20210729165337223.png)
 
-### 1.2 Querying all data :id=h-879eee9890f2
+#### 1.2 Querying all data :id=h-879eee9890f2
 
 <img src="Resources/image-20210729165724838.png" alt="image-20210729165724838" style="zoom:80%;" />
 
@@ -650,7 +655,7 @@ The data displayed on the page above must be queried from the database. Implemen
 
   - Execute the method and test
 
-#### 1.2.1 Writing the interface method :id=h-c371505186d4
+##### 1.2.1 Writing the interface method :id=h-c371505186d4
 
 Create the `BrandMapper` interface in the `com.itheima.mapper` package and define `List<Brand> selectAll()` in it.
 
@@ -666,7 +671,7 @@ Example notes:
 
 1. Query all records
 
-#### 1.2.2 Writing the SQL statement :id=h-36af81fae153
+##### 1.2.2 Writing the SQL statement :id=h-36af81fae153
 
 Create the `com/itheima/mapper` directory structure under `reources`, then create the mapping file `BrandMapper.xml` inside it.
 
@@ -684,7 +689,7 @@ Create the `com/itheima/mapper` directory structure under `reources`, then creat
 </mapper>
 ```
 
-#### 1.2.3 Writing the test method :id=h-a2d4e460ff88
+##### 1.2.3 Writing the test method :id=h-a2d4e460ff88
 
 In `MybatisTest`, write a method to test querying all records.
 
@@ -733,7 +738,7 @@ There are two ways to solve this:
 - Give columns aliases
 - Define column-to-property mappings with resultMap
 
-#### 1.2.4 Solving the problem with aliases :id=h-a39ecf704a06
+##### 1.2.4 Solving the problem with aliases :id=h-a39ecf704a06
 
 The data for `brandName` and `companyName` was not mapped. In the entity, the properties are `brandName` and `companyName`, while the table columns are `brand_name` and `company_name`, as shown below. Making these names match resolves the problem.
 
@@ -775,7 +780,7 @@ Writing the column list in the SQL above is cumbersome. More columns and other f
   </select>
   ```
 
-#### 1.2.5 Solving the problem with resultMap :id=h-589d45f8ce86
+##### 1.2.5 Solving the problem with resultMap :id=h-589d45f8ce86
 
 Aliases plus SQL fragments solve the problem but have limitations. A feature querying only some fields needs another SQL fragment, reducing flexibility.
 
@@ -806,13 +811,13 @@ Example notes:
   </select>
   ```
 
-#### 1.2.6 Summary :id=h-d8a9f9970f47
+##### 1.2.6 Summary :id=h-d8a9f9970f47
 
 Different entity property and database column names prevent automatic mapping.
 
-- \==Aliases:== In SQL, alias mismatched column names to match the entity's properties.
+- Aliases: In SQL, alias mismatched column names to match the entity's properties.
   - Define <sql> fragments to improve reuse.
-- \==resultMap:== Define <resultMap> to map differing property and column names.
+- resultMap: Define <resultMap> to map differing property and column names.
 
 We ultimately choose resultMap. The query-all statement in the mapping file is:
 
@@ -835,7 +840,7 @@ Example notes:
 
 1. id: maps the primary-key column; column: table column name; property: entity property name. result: maps an ordinary column; column: table column name; property: entity property name.
 
-### 1.3 Querying details :id=h-19e09cd0e83a
+#### 1.3 Querying details :id=h-19e09cd0e83a
 
 <img src="Resources/image-20210729180118287.png" alt="image-20210729180118287" style="zoom:80%;" />
 
@@ -861,7 +866,7 @@ Steps for implementing detail queries:
 
 - Execute the method and test
 
-#### 1.3.1 Writing the interface method :id=h-2e55a7139a87
+##### 1.3.1 Writing the interface method :id=h-2e55a7139a87
 
 Define a query-by-id method in `BrandMapper`.
 
@@ -874,7 +879,7 @@ Example notes:
 
 1. View details: query by Id
 
-#### 1.3.2 Writing the SQL statement :id=h-30559ef666b1
+##### 1.3.2 Writing the SQL statement :id=h-30559ef666b1
 
 In `BrandMapper.xml`, write `statement` using `resultMap` instead of `resultType`.
 
@@ -887,7 +892,7 @@ In `BrandMapper.xml`, write `statement` using `resultMap` instead of `resultType
 
 > Note: Leave #{id} in the SQL above as written for now; it will be explained shortly.
 
-#### 1.3.3 Writing the test method :id=h-651cf6f7004c
+##### 1.3.3 Writing the test method :id=h-651cf6f7004c
 
 Define a test method in `MybatisTest类中`, in the `com.itheima.mapper` package under `test/java`.
 
@@ -930,7 +935,7 @@ The test result is:
 
 <img src="Resources/image-20210729182223137.png" alt="image-20210729182223137" style="zoom:70%;" />
 
-#### 1.3.4 Parameter placeholders :id=h-a7586c9f2b5e
+##### 1.3.4 Parameter placeholders :id=h-a7586c9f2b5e
 
 The result is the row with id 1. Examine the console's SQL: it uses ? as a placeholder. Thus, `#{id}` in the mapping file ultimately becomes ?. Next, let's discuss these parameter placeholders.
 
@@ -951,9 +956,9 @@ mybatis provides two parameter placeholders:
 
   <img src="Resources/image-20210729184156019.png" alt="image-20210729184156019" style="zoom:70%;" />
 
-> \==Note:== These two examples show why we use #{} parameter placeholders in development.
+> Note: These two examples show why we use #{} parameter placeholders in development.
 
-#### 1.3.5 Using parameterType :id=h-a1b22b887c47
+##### 1.3.5 Using parameterType :id=h-a1b22b887c47
 
 For a mapper method with parameters, `ParameterType` specifies their type in the mapping file. However, this attribute can be omitted, as shown below.
 
@@ -964,7 +969,7 @@ For a mapper method with parameters, `ParameterType` specifies their type in the
 </select>
 ```
 
-#### 1.3.6 Handling special characters in SQL statements :id=h-3ea4f26bd133
+##### 1.3.6 Handling special characters in SQL statements :id=h-3ea4f26bd133
 
 You will need special characters in SQL, such as testing whether a field is greater than a value, as shown below.
 
@@ -982,7 +987,7 @@ An error appears because the mapping file is XML, where > and < have special mea
 
   <img src="Resources/image-20210729185030318.png" alt="image-20210729185030318" style="zoom:60%;" />
 
-### 1.4 Multiple-condition queries :id=h-307c99fc650c
+#### 1.4 Multiple-condition queries :id=h-307c99fc650c
 
 ![image-20210729203804276](Resources/image-20210729203804276.png)
 
@@ -1005,7 +1010,7 @@ After that analysis, the implementation steps are:
 
 - Write and execute the test method
 
-#### 1.4.1 Writing the interface method :id=h-26dbe9979403
+##### 1.4.1 Writing the interface method :id=h-26dbe9979403
 
 Define a multiple-condition query method in `BrandMapper`.
 
@@ -1029,7 +1034,7 @@ This feature has three parameters, so consider how to declare them in the interf
   List<Brand> selectByCondition(Map map);
   ```
 
-#### 1.4.2 Writing the SQL statement :id=h-195ad6e98b54
+##### 1.4.2 Writing the SQL statement :id=h-195ad6e98b54
 
 In `BrandMapper.xml`, write `statement` using `resultMap` instead of `resultType`.
 
@@ -1043,7 +1048,7 @@ In `BrandMapper.xml`, write `statement` using `resultMap` instead of `resultType
 </select>
 ```
 
-#### 1.4.3 Writing the test method :id=h-025bfbfed913
+##### 1.4.3 Writing the test method :id=h-025bfbfed913
 
 Define a test method in `MybatisTest类中`, in the `com.itheima.mapper` package under `test/java`.
 
@@ -1107,7 +1112,7 @@ Example notes:
 10. Approach 3: Call the method whose parameter is a map object
 11. 5. Release resources
 
-#### 1.4.4 Dynamic SQL :id=h-22435506342f
+##### 1.4.4 Dynamic SQL :id=h-22435506342f
 
 The implementation above has a major issue: users will not necessarily fill every condition, so our SQL cannot remain fixed.
 
@@ -1212,7 +1217,7 @@ First, learn the if and where tags:
 
   > Note: Prefix every condition with and.
 
-### 1.5 A single condition (dynamic SQL) :id=h-1ba926a2538b
+#### 1.5 A single condition (dynamic SQL) :id=h-1ba926a2538b
 
 <img src="Resources/image-20210729213613029.png" alt="image-20210729213613029" style="zoom:80%;" />
 
@@ -1222,7 +1227,7 @@ Implement this with `choose（when，otherwise）标签`. The `choose` tag is si
 
 Use these tags in an example.
 
-#### 1.5.1 Writing the interface method :id=h-b68476efb750
+##### 1.5.1 Writing the interface method :id=h-b68476efb750
 
 Define a single-condition query method in `BrandMapper`.
 
@@ -1235,7 +1240,7 @@ Example notes:
 
 1. Single-condition dynamic query; @param brand; @return
 
-#### 1.5.2 Writing the SQL statement :id=h-211e1f6c9637
+##### 1.5.2 Writing the SQL statement :id=h-211e1f6c9637
 
 In `BrandMapper.xml`, write `statement` using `resultMap` instead of `resultType`.
 
@@ -1266,7 +1271,7 @@ Example notes:
 3. Equivalent to case
 4. Equivalent to case
 
-#### 1.5.3 Writing the test method :id=h-af0b7c4dfd73
+##### 1.5.3 Writing the test method :id=h-af0b7c4dfd73
 
 Define a test method in `MybatisTest类中`, in the `com.itheima.mapper` package under `test/java`.
 
@@ -1320,7 +1325,7 @@ The test result is:
 
 <img src="Resources/image-20210729214548756.png" alt="image-20210729214548756" style="zoom:70%;" />
 
-### 1.6 Adding data :id=h-87c7dd18b6f7
+#### 1.6 Adding data :id=h-87c7dd18b6f7
 
 <img src="Resources/image-20210729214917317.png" alt="image-20210729214917317" style="zoom:70%;" />
 
@@ -1330,7 +1335,7 @@ The page above is a typical data-entry page. After entering values and clicking 
 
   <img src="Resources/image-20210729215351651.png" alt="image-20210729215351651" style="zoom:80%;" />
 
-  Parameters: all data except id. The id is the table's primary key and is generated by ==auto-increment==.
+  Parameters: all data except id. The id is the table's primary key and is generated by auto-increment.
 
 - Write the SQL statement
 
@@ -1340,7 +1345,7 @@ The page above is a typical data-entry page. After entering values and clicking 
 
 With the implementation steps clarified, carry out the following operations.
 
-#### 1.6.1 Writing the interface method :id=h-36f6c58b02d0
+##### 1.6.1 Writing the interface method :id=h-36f6c58b02d0
 
 Define an add method in `BrandMapper`.
 
@@ -1353,7 +1358,7 @@ Example notes:
 
 1. Add
 
-#### 1.6.2 Writing the SQL statement :id=h-21b31ff5c4a6
+##### 1.6.2 Writing the SQL statement :id=h-21b31ff5c4a6
 
 In `BrandMapper.xml`, write the `statement` for adding data.
 
@@ -1364,7 +1369,7 @@ In `BrandMapper.xml`, write the `statement` for adding data.
 </insert>
 ```
 
-#### 1.6.3 Writing the test method :id=h-dfc1f7b9d89d
+##### 1.6.3 Writing the test method :id=h-dfc1f7b9d89d
 
 Define a test method in `MybatisTest类中`, in the `com.itheima.mapper` package under `test/java`.
 
@@ -1420,7 +1425,7 @@ The execution result is:
 
 ![image-20210729220348255](Resources/image-20210729220348255.png)
 
-#### 1.6.4 Adding records: retrieving the primary key :id=h-dd906c42cf11
+##### 1.6.4 Adding records: retrieving the primary key :id=h-dd906c42cf11
 
 After inserting data, you sometimes need its database-generated primary key (which is auto-incremented).
 
@@ -1454,7 +1459,7 @@ Modify `statement` in the brand-insertion example's mapping file as follows:
 > - useGeneratedKeys: whether to retrieve the generated primary key; true enables retrieval
 > - keyProperty: the property into which the retrieved key is stored
 
-### 1.7 Updating records :id=h-d6a08d1b2003
+#### 1.7 Updating records :id=h-d6a08d1b2003
 
 <img src="Resources/image-20210729222642700.png" alt="image-20210729222642700" style="zoom:80%;" />
 
@@ -1462,7 +1467,7 @@ On the edit page, the user enters changes and clicks `提交` to update the corr
 
 Next, implement this.
 
-#### 1.7.1 Writing the interface method :id=h-422bef540f96
+##### 1.7.1 Writing the interface method :id=h-422bef540f96
 
 Define an update method in `BrandMapper`.
 
@@ -1477,7 +1482,7 @@ Example notes:
 
 > Brand holds the data to update. Unlike insertion, its id must already have a value.
 
-#### 1.7.2 Writing the SQL statement :id=h-bac4984faaec
+##### 1.7.2 Writing the SQL statement :id=h-bac4984faaec
 
 In `BrandMapper.xml`, write the `statement` for updating data.
 
@@ -1507,7 +1512,7 @@ In `BrandMapper.xml`, write the `statement` for updating data.
 
 > The *set* tag dynamically includes columns to update and ignores those not being updated.
 
-#### 1.7.3 Writing the test method :id=h-a47ee1dfdcd2
+##### 1.7.3 Writing the test method :id=h-a47ee1dfdcd2
 
 Define a test method in `MybatisTest类中`, in the `com.itheima.mapper` package under `test/java`.
 
@@ -1567,7 +1572,7 @@ The test result is:
 
 The resulting SQL shows that only `status` was updated, because only `status` in the Brand entity had a value. This is the effect of `set`.
 
-### 1.8 Deleting one row :id=h-a5b7f9512a90
+#### 1.8 Deleting one row :id=h-a5b7f9512a90
 
 ![image-20210729224549305](Resources/image-20210729224549305.png)
 
@@ -1575,7 +1580,7 @@ Each row above has a `删除` button that deletes it when clicked. What identifi
 
 Next, implement this feature.
 
-#### 1.8.1 Writing the interface method :id=h-2cfe338844f2
+##### 1.8.1 Writing the interface method :id=h-2cfe338844f2
 
 Define a delete-by-id method in `BrandMapper`.
 
@@ -1588,7 +1593,7 @@ Example notes:
 
 1. Delete by id
 
-#### 1.8.2 Writing the SQL statement :id=h-0453e7c196ba
+##### 1.8.2 Writing the SQL statement :id=h-0453e7c196ba
 
 In `BrandMapper.xml`, write the `statement` for deleting one row.
 
@@ -1598,7 +1603,7 @@ In `BrandMapper.xml`, write the `statement` for deleting one row.
 </delete>
 ```
 
-#### 1.8.3 Writing the test method :id=h-7348a39c258c
+##### 1.8.3 Writing the test method :id=h-7348a39c258c
 
 Define a test method in `MybatisTest类中`, in the `com.itheima.mapper` package under `test/java`.
 
@@ -1638,13 +1643,13 @@ Example notes:
 
 If execution reports no error, check the database directly to see whether the data still exists.
 
-### 1.9 Batch deletion :id=h-580ff9dad357
+#### 1.9 Batch deletion :id=h-580ff9dad357
 
 <img src="Resources/image-20210729225713894.png" alt="image-20210729225713894" style="zoom:70%;" />
 
 Users can select several records and click `删除` above to delete the corresponding database rows.
 
-#### 1.9.1 Writing the interface method :id=h-30918aa86815
+##### 1.9.1 Writing the interface method :id=h-30918aa86815
 
 Define a method for deleting multiple rows in `BrandMapper`.
 
@@ -1659,7 +1664,7 @@ Example notes:
 
 > The parameter is an array containing the ids of multiple records.
 
-#### 1.9.2 Writing the SQL statement :id=h-6362a5f02f31
+##### 1.9.2 Writing the SQL statement :id=h-6362a5f02f31
 
 In `BrandMapper.xml`, write the `statement` for deleting multiple rows.
 
@@ -1695,7 +1700,7 @@ Iterates over any iterable object, such as an array or collection.
 > delete from tb_brand where id in (1,2,3);
 > ```
 
-#### 1.9.3 Writing the test method :id=h-b34189b09df5
+##### 1.9.3 Writing the test method :id=h-b34189b09df5
 
 Define a test method in `MybatisTest类中`, in the `com.itheima.mapper` package under `test/java`.
 
@@ -1733,7 +1738,7 @@ Example notes:
 6. Commit the transaction
 7. 5. Release resources
 
-### 1.10 Parameter passing in Mybatis :id=h-e2d53169bf09
+#### 1.10 Parameter passing in Mybatis :id=h-e2d53169bf09
 
 Mybatis interface methods can accept various parameters:
 
@@ -1746,7 +1751,7 @@ Mybatis interface methods can accept various parameters:
   - Array type
   - Other types
 
-#### 1.10.1 Multiple parameters :id=h-2b516aec3036
+##### 1.10.1 Multiple parameters :id=h-2b516aec3036
 
 The following method accepts two parameters. Multiple parameters require `@Param`, but why? To understand this, examine how Mybatis handles parameters internally.
 
@@ -1864,9 +1869,9 @@ When an interface parameter has `@Param`, Mybatis replaces its `arg` key with th
 
   ![image-20210805231727206](Resources/image-20210805231727206.png)
 
-\==Conclusion: For multiple interface parameters, annotate every parameter with `@Param` to improve readability.==
+Conclusion: For multiple interface parameters, annotate every parameter with `@Param` to improve readability.
 
-#### 1.10.2 A single parameter :id=h-6b3e7abb2d1e
+##### 1.10.2 A single parameter :id=h-6b3e7abb2d1e
 
 - POJO type
 
@@ -1884,7 +1889,7 @@ When an interface parameter has `@Param`, Mybatis replaces its `arg` key with th
   >
   > map.put("collection", collection;
 
-  \==After adding `@Param` to a single collection or array, use the annotated name as foreach collection; do not assume collection, list, or array aliases remain. Without the annotation, arg0 is also not guaranteed across compiler settings.==
+  After adding `@Param` to a single collection or array, use the annotated name as foreach collection; do not assume collection, list, or array aliases remain. Without the annotation, arg0 is also not guaranteed across compiler settings.
 
 - List collection type
 
@@ -1896,7 +1901,7 @@ When an interface parameter has `@Param`, Mybatis replaces its `arg` key with th
   >
   > map.put("list", list);
 
-  \==After adding `@Param` to a single collection or array, use the annotated name as foreach collection; do not assume collection, list, or array aliases remain. Without the annotation, arg0 is also not guaranteed across compiler settings.==
+  After adding `@Param` to a single collection or array, use the annotated name as foreach collection; do not assume collection, list, or array aliases remain. Without the annotation, arg0 is also not guaranteed across compiler settings.
 
 - Array type
 
@@ -1906,7 +1911,7 @@ When an interface parameter has `@Param`, Mybatis replaces its `arg` key with th
   >
   > map.put("array", array);
 
-  \==After adding `@Param` to a single collection or array, use the annotated name as foreach collection; do not assume collection, list, or array aliases remain. Without the annotation, arg0 is also not guaranteed across compiler settings.==
+  After adding `@Param` to a single collection or array, use the annotated name as foreach collection; do not assume collection, list, or array aliases remain. Without the annotation, arg0 is also not guaranteed across compiler settings.
 
 - Other types
 
@@ -1914,7 +1919,7 @@ When an interface parameter has `@Param`, Mybatis replaces its `arg` key with th
 
 <a id="section-17"></a>
 
-## 2. Implementing CRUD with annotations :id=h-780a0c79de5e
+### 2. Implementing CRUD with annotations :id=h-780a0c79de5e
 
 Annotation-based development is more convenient than configuration files. The following example uses annotations:
 
@@ -1923,7 +1928,7 @@ Annotation-based development is more convenient than configuration files. The fo
 public User select(int id);
 ```
 
-> \==Note:==
+> Note:
 >
 > - Annotations replace mapping-file configuration, so the corresponding `statement` need not be written in the mapping file.
 
@@ -1950,11 +1955,11 @@ Next, use Mybatis annotations in an example.
 
 Only this query annotation is demonstrated here. Implement the others as practice; they are similarly simple.
 
-\==Note:== The official documentation says the following in `入门`:
+Note: The official documentation says the following in `入门`:
 
 ![image-20210805234302849](Resources/image-20210805234302849.png)
 
-Therefore, ==use annotations for simple features and configuration files for complex ones.==
+Therefore, use annotations for simple features and configuration files for complex ones.
 
 The earlier dynamic SQL is complex. Implementing it with annotations requires the Mybatis SQL builder; the code is:
 
@@ -1964,14 +1969,14 @@ This mixes Java code with SQL, greatly reducing readability.
 
 <a id="section-18"></a>
 
-# Two ways MyBatis obtains parameter values (key topic) :id=h-6637756c2de2
+## Two ways MyBatis obtains parameter values (key topic) :id=h-6637756c2de2
 
 - MyBatis obtains parameter values through ${} and #{}.
 - ${} performs string concatenation; #{} binds a value to a placeholder.
 - ${} inserts text directly into SQL, so string and date literals require explicit quoting and unvalidated user input is unsafe. #{} creates a ? placeholder and binds the value through a TypeHandler and JDBC; it does not add quotes to the SQL text. Do not write '#{name}'. Prefer #{} for ordinary data values.
   <a id="section-19"></a>
 
-## A single literal-type parameter :id=h-2fb02fd1ec44
+### A single literal-type parameter :id=h-2fb02fd1ec44
 
 - For a single literal-type mapper parameter, ${} and #{} can obtain its value using any name (preferably meaningful). Remember that ${} requires manual single quotes.
 
@@ -1991,7 +1996,7 @@ This mixes Java code with SQL, greatly reducing readability.
 
 <a id="section-20"></a>
 
-## Multiple literal-type parameters :id=h-c6aab81f35d9
+### Multiple literal-type parameters :id=h-c6aab81f35d9
 
 - For multiple mapper parameters, MyBatis automatically places them in a map.
 
@@ -2016,7 +2021,7 @@ This mixes Java code with SQL, greatly reducing readability.
 
 <a id="section-21"></a>
 
-## Map-type parameters :id=h-3b3b1f89d892
+### Map-type parameters :id=h-3b3b1f89d892
 
 - For multiple mapper arguments, you can create a map manually and put the data in it. Access its keys through ${} or #{} to obtain values. ${} requires manual single quotes.
 
@@ -2042,7 +2047,7 @@ public void checkLoginByMap() {
 
 <a id="section-22"></a>
 
-## Entity-type parameters :id=h-cd15ba511ba1
+### Entity-type parameters :id=h-cd15ba511ba1
 
 - For an entity-object mapper parameter, use ${} or #{} with the object's property names to obtain values. ${} requires manual single quotes.
 
@@ -2065,7 +2070,7 @@ public void insertUser() {
 
 <a id="section-23"></a>
 
-## Identifying parameters with @Param :id=h-7ab544ea7ee2
+### Identifying parameters with @Param :id=h-7ab544ea7ee2
 
 - Annotate mapper parameters with @Param to place them in a map.
 
@@ -2091,7 +2096,7 @@ public void checkLoginByParam() {
 
 <a id="section-24"></a>
 
-## Summary :id=h-babcaf88289f
+### Summary :id=h-babcaf88289f
 
 - Handle parameters using two cases:
 
@@ -2100,7 +2105,7 @@ public void checkLoginByParam() {
 
 <a id="section-25"></a>
 
-# Query features in MyBatis :id=h-2ad26506c580
+## Query features in MyBatis :id=h-2ad26506c580
 
 1. If a query returns only one record, receive it using:
    1. An entity object
@@ -2112,7 +2117,7 @@ public void checkLoginByParam() {
    3. Add @MapKey to the mapper method.
       <a id="section-26"></a>
 
-## Querying an entity object :id=h-125c6169b04f
+### Querying an entity object :id=h-125c6169b04f
 
 ```java
 /* See note 1 below. */
@@ -2132,7 +2137,7 @@ Example notes:
 
 <a id="section-27"></a>
 
-## Querying a List collection :id=h-9bd352533f4e
+### Querying a List collection :id=h-9bd352533f4e
 
 ```java
 /* See note 1 below. */
@@ -2152,7 +2157,7 @@ Example notes:
 
 <a id="section-28"></a>
 
-## Querying a single value :id=h-9ffbd7ff6b0b
+### Querying a single value :id=h-9ffbd7ff6b0b
 
 ```java
 /* See note 1 below. */
@@ -2172,7 +2177,7 @@ Example notes:
 
 <a id="section-29"></a>
 
-## Querying one record as a map :id=h-829d8666e7c2
+### Querying one record as a map :id=h-829d8666e7c2
 
 ```java
 /* See note 1 below. */
@@ -2197,9 +2202,9 @@ Example notes:
 
 <a id="section-30"></a>
 
-## Querying multiple records as maps :id=h-a5b278759a22
+### Querying multiple records as maps :id=h-a5b278759a22
 
-### Approach 1 :id=h-7367f8d69ba3
+#### Approach 1 :id=h-7367f8d69ba3
 
 ```java
 /* See note 1 below. */
@@ -2222,7 +2227,7 @@ Example notes:
 
 1. Result: \[{password=123456, sex=male, id=1, age=23, username=admin}, {password=123456, sex=male, id=2, age=23, username=Zhang San}, {password=123456, sex=male, id=3, age=23, username=Zhang San}]
 
-### Approach 2 :id=h-2f8870fcb873
+#### Approach 2 :id=h-2f8870fcb873
 
 ```java
 /* See note 1 below. */
@@ -2248,11 +2253,11 @@ Example notes:
 
 <a id="section-31"></a>
 
-# Executing special SQL :id=h-9cf1ed312fd7
+## Executing special SQL :id=h-9cf1ed312fd7
 
 <a id="section-32"></a>
 
-## Pattern matching queries :id=h-1a32c5b91283
+### Pattern matching queries :id=h-1a32c5b91283
 
 ```java
 /* See note 1 below. */
@@ -2275,7 +2280,7 @@ Example notes:
 - `select * from t_user where username like concat('%', #{username}, '%')` is the most common approach.
   <a id="section-33"></a>
 
-## Batch deletion :id=h-054feb479839
+### Batch deletion :id=h-054feb479839
 
 One #{} binds one value; it cannot expand the string "1,2,3" into three parameters. Pass an ID collection and use foreach to create a placeholder for every ID. Do not concatenate user-provided ID text directly.
 
@@ -2316,7 +2321,7 @@ Example notes:
 
 <a id="section-34"></a>
 
-## Setting table names dynamically :id=h-19d8c4095183
+### Setting table names dynamically :id=h-19d8c4095183
 
 - A table name is not a data value and cannot be bound with #{}. If ${} must substitute a table name, first restrict input to table names explicitly allowed by the program. Never concatenate request parameters directly into SQL. Prefer separate methods for fixed tables.
 
@@ -2338,7 +2343,7 @@ Example notes:
 
 <a id="section-35"></a>
 
-## Retrieving an auto-increment primary key after insertion :id=h-b285e80ffcc4
+### Retrieving an auto-increment primary key after insertion :id=h-b285e80ffcc4
 
 - Use case
   - t_clazz(clazz_id,clazz_name)
@@ -2386,11 +2391,11 @@ Example notes:
 
 <a id="section-36"></a>
 
-# Custom mappings with resultMap :id=h-7deb5025be51
+## Custom mappings with resultMap :id=h-7deb5025be51
 
 <a id="section-37"></a>
 
-## Mapping columns to properties with resultMap :id=h-eb38e63cd456
+### Mapping columns to properties with resultMap :id=h-eb38e63cd456
 
 - resultMap: defines custom mappings
   - Attributes:
@@ -2427,18 +2432,17 @@ Example notes:
          select eid,emp_name empName,age,sex,email from t_emp
      </select>
      ```
-  2. In the `setting` element of MyBatis's core configuration, set the global mapUnderscoreToCamelCase option to automatically convert underscore-separated column names to camel case. For example, column user_name becomes userName when mapUnderscoreToCamelCase is configured. [Core configuration file in detail](#核心配置文件详解)
-     ```xml
-     ```
+  2. <a id="mapUnderscoreToCamelCase"></a>Enable `mapUnderscoreToCamelCase` inside `<settings>` in the core configuration file to map the result column `user_name` to the `userName` property. [Core configuration](#核心配置文件详解)
 
-    <settings>
-        <setting name="mapUnderscoreToCamelCase" value="true"/>
-    </settings>
-        ```
+     ```xml
+     <settings>
+         <setting name="mapUnderscoreToCamelCase" value="true"/>
+     </settings>
+     ```
 
 <a id="section-38"></a>
 
-## Many-to-one mappings :id=h-a2740435ad51
+### Many-to-one mappings :id=h-a2740435ad51
 
 > Query employee information and the corresponding department
 
@@ -2458,7 +2462,7 @@ Example notes:
 
 1. ...constructors, get and set methods, etc.
 
-### Handle mappings through property paths :id=h-a3d5aa93bd8f
+#### Handle mappings through property paths :id=h-a3d5aa93bd8f
 
 ```xml
 <resultMap id="empAndDeptResultMapOne" type="Emp">
@@ -2476,7 +2480,7 @@ Example notes:
 </select>
 ```
 
-### Handle mappings with association :id=h-59ffb20af231
+#### Handle mappings with association :id=h-59ffb20af231
 
 - association: handles many-to-one mappings
 - property: the property requiring the many-to-one mapping
@@ -2500,9 +2504,9 @@ Example notes:
 </select>
 ```
 
-### Step-by-step queries :id=h-1bc23c5b87ff
+#### Step-by-step queries :id=h-1bc23c5b87ff
 
-#### 1. Query employee information :id=h-7e1cfb776e7b
+##### 1. Query employee information :id=h-7e1cfb776e7b
 
 - select: the unique SQL identifier for the nested query (namespace.SQLId or the mapper interface's fully qualified name.methodName)
 - column: the condition for the nested query
@@ -2535,7 +2539,7 @@ Example notes:
 </select>
 ```
 
-#### 2. Query department information :id=h-c84619b94812
+##### 2. Query department information :id=h-c84619b94812
 
 ```java
 // See note 1 below.
@@ -2566,7 +2570,7 @@ Example notes:
 
 <a id="section-39"></a>
 
-## One-to-many mappings :id=h-47403238bad0
+### One-to-many mappings :id=h-47403238bad0
 
 ```java
 public class Dept {
@@ -2581,7 +2585,7 @@ Example notes:
 
 1. ...constructors, get and set methods, etc.
 
-### collection :id=h-b95033f02065
+#### collection :id=h-b95033f02065
 
 - collection: handles one-to-many mappings
 - ofType: the type of data stored in the collection represented by this property
@@ -2604,9 +2608,9 @@ Example notes:
 </select>
 ```
 
-### Step-by-step queries :id=h-38bf91a4fc50
+#### Step-by-step queries :id=h-38bf91a4fc50
 
-#### 1. Query department information :id=h-c78a01805cfc
+##### 1. Query department information :id=h-c78a01805cfc
 
 ```java
 /* See note 1 below. */
@@ -2631,7 +2635,7 @@ Example notes:
 </select>
 ```
 
-#### 2. Query every employee in the department by department id :id=h-35933fac8856
+##### 2. Query every employee in the department by department id :id=h-35933fac8856
 
 ```java
 /* See note 1 below. */
@@ -2651,7 +2655,7 @@ Example notes:
 
 <a id="section-40"></a>
 
-## Lazy loading :id=h-556efc5e5ef2
+### Lazy loading :id=h-556efc5e5ef2
 
 - A nested select in a mapping can be deferred until related data is accessed. These settings control the default behavior.
   - lazyLoadingEnabled controls whether nested selects are lazy by default.
@@ -2714,12 +2718,12 @@ public void getEmpAndDeptByStepOne() {
 
 <a id="section-41"></a>
 
-# Dynamic SQL :id=h-6d8d59c7efc5
+## Dynamic SQL :id=h-6d8d59c7efc5
 
 - Mybatis dynamic SQL assembles SQL statements according to specific conditions, addressing the difficulties of concatenating SQL strings.
   <a id="section-42"></a>
 
-## if :id=h-6be7f7d5e886
+### if :id=h-6be7f7d5e886
 
 - The if tag evaluates the expression in test (using the supplied data). If true, its contents execute; otherwise, they do not.
 - Add an always-true condition `1=1` after where.
@@ -2749,7 +2753,7 @@ public void getEmpAndDeptByStepOne() {
 
 <a id="section-43"></a>
 
-## where :id=h-83aa14bd6e3e
+### where :id=h-83aa14bd6e3e
 
 - where and if are generally used together:
   - If none of the if conditions inside where match, the where tag does nothing and adds no where keyword.
@@ -2794,7 +2798,7 @@ Example notes:
 
 <a id="section-44"></a>
 
-## trim :id=h-d1a5fe79a597
+### trim :id=h-d1a5fe79a597
 
 - trim removes or adds content within the tag.
 - Common attributes
@@ -2843,7 +2847,7 @@ Example notes:
 ![](Resources/trim测试结果.png)
 <a id="section-45"></a>
 
-## choose、when、otherwise :id=h-fea6026f0d75
+### choose、when、otherwise :id=h-fea6026f0d75
 
 - `choose、when、otherwise` is equivalent to `if...else if..else`.
 - There must be at least one when and at most one otherwise.
@@ -2888,7 +2892,7 @@ public void getEmpByChoose() {
 - Like `if a else if b else if c else d`, only one branch executes.
   <a id="section-46"></a>
 
-## foreach :id=h-2e85a5bd268b
+### foreach :id=h-2e85a5bd268b
 
 - Attributes:
   - collection: the array or collection to iterate
@@ -2948,7 +2952,7 @@ public void getEmpByChoose() {
   ![](Resources/foreach测试结果2.png)
   <a id="section-47"></a>
 
-## SQL fragments :id=h-14529b4dcfe2
+### SQL fragments :id=h-14529b4dcfe2
 
 - A sql fragment defines reusable SQL that is included with an include tag where needed.
 - Declare a sql fragment: `<sql>`
@@ -2968,11 +2972,11 @@ public void getEmpByChoose() {
 
 <a id="section-48"></a>
 
-# Caching in MyBatis :id=h-d9aca8ba120b
+## Caching in MyBatis :id=h-d9aca8ba120b
 
 <a id="section-49"></a>
 
-## First-level cache: reusing results within the same SqlSession :id=h-482405da9e9a
+### First-level cache: reusing results within the same SqlSession :id=h-482405da9e9a
 
 The default cache scope is SESSION. Repeating the same query in the same SqlSession may reuse results directly. Cache keys also include the statement, parameters, pagination, and other information.
 
@@ -2985,7 +2989,7 @@ Cached objects may share the same reference; modifying one directly may affect l
 
 <a id="section-50"></a>
 
-## Second-level cache: managed by Mapper namespace :id=h-31b4738608c4
+### Second-level cache: managed by Mapper namespace :id=h-31b4738608c4
 
 SqlSessionFactory provides cache management, but the default second-level cache is partitioned by namespace, not shared by arbitrary queries throughout the application.
 
@@ -3010,7 +3014,7 @@ Updates usually clear the current namespace's second-level cache, but this does 
 
 <a id="section-51"></a>
 
-## Query lookup order :id=h-9db972ee86ff
+### Query lookup order :id=h-9db972ee86ff
 
 A cache-enabled statement usually checks the second-level cache, then the first-level cache, and finally the database. The second-level cache collects cacheable query results; it does not copy the entire first-level cache.
 
@@ -3018,7 +3022,7 @@ Reference: [MyBatis caching documentation](https://mybatis.org/mybatis-3/zh_CN/s
 
 <a id="section-52"></a>
 
-# Integrating the third-party cache EHCache (overview) :id=h-9709e6b7cbd2
+## Integrating the third-party cache EHCache (overview) :id=h-9709e6b7cbd2
 
 ### Add dependencies :id=h-5578613a99fd
 
@@ -3139,7 +3143,7 @@ Example notes:
 | memoryStoreEvictionPolicy       | No        | Eviction policy when the memory cache is full and a new element arrives. Default LRU (least recently used); alternatives are LFU (least frequently used) and FIFO (first in, first out).                                                                  |
 | <a id="section-53"></a>         |
 
-# Reverse engineering with MyBatis :id=h-dea02743a849
+## Reverse engineering with MyBatis :id=h-dea02743a849
 
 - Forward engineering: create Java entity classes first, then let the framework generate tables from them. Hibernate supports this.
 - Reverse engineering: create database tables first, then let the framework generate the following resources from them:
@@ -3148,9 +3152,9 @@ Example notes:
   - Mapper mapping files
     <a id="section-54"></a>
 
-## Steps for setting up reverse engineering :id=h-19ab7acbfe40
+### Steps for setting up reverse engineering :id=h-19ab7acbfe40
 
-### Add dependencies and the plugin :id=h-b0bf45bbac6a
+#### Add dependencies and the plugin :id=h-b0bf45bbac6a
 
 ```xml
 <dependencies>
@@ -3229,7 +3233,7 @@ Example notes:
 10. Database connection pool
 11. MySQL driver
 
-### Creating the MyBatis core configuration file :id=h-d91e7b3768a2
+#### Creating the MyBatis core configuration file :id=h-d91e7b3768a2
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
@@ -3258,7 +3262,7 @@ Example notes:
 </configuration>
 ```
 
-### Create the reverse-engineering configuration file :id=h-91c8bcfe2600
+#### Create the reverse-engineering configuration file :id=h-91c8bcfe2600
 
 - By default, the Maven plugin reads generatorConfig.xml; its configurationFile option can specify another file. The value replace-with-your-local-password below is a placeholder. Replace it with your own local database password before running the example, and keep real passwords out of the repository.
 
@@ -3311,7 +3315,7 @@ Example notes:
 7. Set tableName to \* to match all tables; omit domainObjectName in that case.
 8. domainObjectName specifies the generated entity class name.
 
-### Execute the generate goal of the MBG plugin :id=h-44212a13bb65
+#### Execute the generate goal of the MBG plugin :id=h-44212a13bb65
 
 - ![](Resources/执行MBG插件的generate目标.png)
 - If `Exception getting JDBC Driver` occurs, the database driver may be configured incorrectly in pom.xml.
@@ -3321,9 +3325,9 @@ Example notes:
 - Execution result ![](Resources/逆向执行结果.png)
   <a id="section-55"></a>
 
-## QBC :id=h-42c616ff3e5b
+### QBC :id=h-42c616ff3e5b
 
-### Query :id=h-e273b35e1005
+#### Query :id=h-e273b35e1005
 
 - `selectByExample`: queries by conditions using an example object or null; null means no conditions and therefore queries all data.
 - `example.createCriteria().xxx`: creates a criteria object. Use andXXX to add query conditions to SQL; conditions are combined with and.
@@ -3354,7 +3358,7 @@ Example notes:
 
 ![](Resources/example测试结果.png)
 
-### Insert and update :id=h-652bf9f91963
+#### Insert and update :id=h-652bf9f91963
 
 - `updateByPrimaryKey`: updates by primary key; null values also set the corresponding columns to null.
   - `mapper.updateByPrimaryKey(new Emp(1,"admin",22,null,"456@qq.com",3));`
@@ -3364,13 +3368,13 @@ Example notes:
   - ![](Resources/增删改测试结果2.png)
     <a id="section-56"></a>
 
-# Pagination plugin :id=h-62de265465d7
+## Pagination plugin :id=h-62de265465d7
 
 <a id="section-57"></a>
 
-## Steps for using the pagination plugin :id=h-f7470b97a97b
+### Steps for using the pagination plugin :id=h-f7470b97a97b
 
-### Add dependencies :id=h-2cf1e5c4e42b
+#### Add dependencies :id=h-2cf1e5c4e42b
 
 ```xml
 <!-- https://mvnrepository.com/artifact/com.github.pagehelper/pagehelper -->
@@ -3381,7 +3385,7 @@ Example notes:
 </dependency>
 ```
 
-### Configure the pagination plugin :id=h-6c519ef0c70a
+#### Configure the pagination plugin :id=h-6c519ef0c70a
 
 - Configure the plugin in the MyBatis core configuration (mybatis-config.xml).
 - ![](Resources/配置分页插件.png)
@@ -3399,9 +3403,9 @@ Example notes:
 
 <a id="section-58"></a>
 
-## Using the pagination plugin :id=h-4c3a9b7ef898
+### Using the pagination plugin :id=h-4c3a9b7ef898
 
-### Enable pagination :id=h-533feb82d2de
+#### Enable pagination :id=h-533feb82d2de
 
 - Call `PageHelper.startPage(int pageNum, int pageSize)` before the query to enable pagination.
   - pageNum: current page number
@@ -3428,9 +3432,9 @@ Example notes:
 
 ![](Resources/分页测试结果.png)
 
-### Pagination data :id=h-6a2a694b79a7
+#### Pagination data :id=h-6a2a694b79a7
 
-#### Approach 1: Print directly :id=h-1bd342b4c1b4
+##### Approach 1: Print directly :id=h-1bd342b4c1b4
 
 ```java
 @Test
@@ -3459,7 +3463,7 @@ Example notes:
   Page{count=true, pageNum=1, pageSize=4, startRow=0, endRow=4, total=8, pages=2, reasonable=false, pageSizeZero=false}[Emp{eid=1, empName='admin', age=22, sex='男', email='456@qq.com', did=3}, Emp{eid=2, empName='admin2', age=22, sex='男', email='456@qq.com', did=3}, Emp{eid=3, empName='王五', age=12, sex='女', email='123@qq.com', did=3}, Emp{eid=4, empName='赵六', age=32, sex='男', email='123@qq.com', did=1}]
   ```
 
-#### Approach 2: Use PageInfo :id=h-8f1140a93985
+##### Approach 2: Use PageInfo :id=h-8f1140a93985
 
 - After querying the list, use `PageInfo<T> pageInfo = new PageInfo<>(List<T> list, intnavigatePages)` to obtain pagination data.
   - list: data after pagination
@@ -3490,7 +3494,7 @@ public void testPageHelper() throws IOException {
   ```
 - The list data is identical to the page data printed directly in approach 1.
 
-#### Common data: :id=h-e1102932cedf
+##### Common data: :id=h-e1102932cedf
 
 - pageNum: current page number
 - pageSize: number of records per page

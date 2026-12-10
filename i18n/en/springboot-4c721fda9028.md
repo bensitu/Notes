@@ -232,7 +232,7 @@ After completing the `SpringBoot` starter example, compare a `Spring` applicatio
 
   A `Spring/SpringMVC` application requires manually written configuration classes; a `SpringBoot` application does not.
 
-> \==Note: Quickly creating a `SpringBoot` project with `Spring Initializr` in Idea requires an internet connection.==
+> Note: Quickly creating a `SpringBoot` project with `Spring Initializr` in Idea requires an internet connection.
 
 #### 1.1.3 Creating a project on the official website :id=h-d51ca68b4df9
 
@@ -303,7 +303,7 @@ When creating the `SpringBoot` project, we already configured the following plug
 
 Run the `package` command in `Maven` to generate the corresponding `Jar` archive in `target`.
 
-> \==Note: This plugin must be configured; otherwise, the packaged `jar` will have problems.==
+> Note: This plugin must be configured; otherwise, the packaged `jar` will have problems.
 
 ##### 1.1.4.3 Starting :id=h-afd314070a02
 
@@ -319,7 +319,7 @@ After executing that command, you can see the `SpringBoot` runtime logs.
 
 ### 1.2 Overview of SpringBoot :id=h-8edcc7e479d4
 
-`SpringBoot` is a new framework provided by the Pivotal team, designed to ==simplify== the ==initial setup== and ==development process== of Spring applications.
+`SpringBoot` is a new framework provided by the Pivotal team, designed to simplify the initial setup and development process of Spring applications.
 
 Now that you have experienced a `SpringBoot` application, revisit the main purpose of `SpringBoot`: simplifying `Spring` setup and development.
 
@@ -342,7 +342,7 @@ The `pom.xml` configuration file of the `Maven` project created with `Spring Ini
 
 <img src="Resources/image-20210918220338109.png" alt="image-20210918220338109" style="zoom:70%;" />
 
-These are ==starter dependencies==. Let's examine how they work.
+These are starter dependencies. Let's examine how they work.
 
 ##### 1.2.1.1 Exploring the parent project :id=h-49dd903678b0
 
@@ -380,7 +380,7 @@ It includes `spring-web` and `spring-webmvc`, which explains why our project can
 
 From its name, `spring-boot-starter-tomcat` clearly depends on `tomcat`, enabling our project to start normally.
 
-\==Conclusion: To use a technology, add its corresponding starter dependency.==
+Conclusion: To use a technology, add its corresponding starter dependency.
 
 ##### 1.2.1.3 Summary :id=h-308a43d593f4
 
@@ -420,7 +420,7 @@ public class Springboot01QuickstartApplication {
 }
 ```
 
-\==Note:==
+Note:
 
 - Use jar packaging when creating a `SpringBoot` project.
 
@@ -506,7 +506,7 @@ How can a `SpringBoot` application change it? `SpringBoot` provides several ways
     port: 82
   ```
 
-> \==Note: The default configuration filenames are application.properties, application.yml, and application.yaml. Startup parameters such as spring.config.name can change the name; they must be supplied before configuration files are read.==
+> Note: The default configuration filenames are application.properties, application.yml, and application.yaml. Startup parameters such as spring.config.name can change the name; they must be supplied before configuration files are read.
 
 #### 2.1.1 Preparing the environment :id=h-83427decb98c
 
@@ -556,7 +556,7 @@ server:
   port: 81
 ```
 
-> \==Note: There must be a space after `:` and before the value.==
+> Note: There must be a space after `:` and before the value.
 
 The `yml` configuration file also supports suggestions. Type `port`, and `idea` helps complete it in the format above.
 
@@ -581,7 +581,7 @@ Start the service and check the bound port in the console.
 
 ![image-20210917163335913](Resources/image-20210917163335913.png)
 
-\==Note: If configuration suggestions are missing, resolve it as follows.==
+Note: If configuration suggestions are missing, resolve it as follows.
 
 - Click `File` and select `Project Structure`.
 
@@ -617,7 +617,7 @@ Reference: [Spring Boot 2.5 external configuration](https://docs.spring.io/sprin
 
 We have covered three configuration file types. You have already learned the `properties` format; next, we will focus on `yaml` files.
 
-\*\*YAML (YAML Ain't Markup Language) is a data serialization format.\*\* This format has become dominant for configuration files in recent years and has advantages over earlier formats. First, review the configuration files used previously.
+YAML is a data serialization format. The following examples express the same settings in XML, properties and YAML.
 
 Initially, we used `xml` in the following format:
 
@@ -679,7 +679,7 @@ Both extensions above work, but `yml` is used more frequently.
 
 - \# introduces a comment
 
-\==Core rule: Separate a value from its colon with a space.==
+Core rule: Separate a value from its colon with a space.
 
 For arrays, put entries below the data's position, one per line, beginning with a hyphen followed by a space. For example:
 
@@ -802,7 +802,7 @@ public class BookController {
 }
 ```
 
-> \==Note: This approach exposes a large amount of framework data and is rarely used in our development.==
+> Note: This approach exposes a large amount of framework data and is rarely used in our development.
 
 ##### 2.3.2.3 Custom objects :id=h-6cc0f2a628cb
 
@@ -897,7 +897,7 @@ public class BookController {
 }
 ```
 
-\==Note:==
+Note:
 
 The third approach produces the following warning on the entity class:
 
@@ -1037,7 +1037,7 @@ The four configuration file location levels in `SpringBoot` are:
 - Level 3: file: application.yml
 - Level 4: file: config/application.yml
 
-> \==Explanation:== A higher level means higher precedence.
+> Explanation: A higher level means higher precedence.
 
 #### 2.5.1 Code demonstration :id=h-be4f087546b5
 
@@ -1069,7 +1069,7 @@ Run the bootstrap class; the console displays the following logs:
 
 ![image-20210917200805389](Resources/image-20210917200805389.png)
 
-This result shows that ==configuration files in `config` on the classpath take precedence over those directly on the classpath.==
+This result shows that configuration files in `config` on the classpath take precedence over those directly on the classpath.
 
 ##### 2.5.1.3 Comparing the precedence of levels 2 and 4 :id=h-e17be182e019
 
@@ -1097,9 +1097,9 @@ To verify level 4, follow these steps:
 
   ![image-20210917201922831](Resources/image-20210917201922831.png)
 
-  This result shows that ==configuration files in file: `config` take precedence over those on the classpath.==
+  This result shows that configuration files in file: `config` take precedence over those on the classpath.
 
-> \==Note:==
+> Note:
 >
 > SpringBoot 2.5.0 has a bug: when using this version, create a folder with any name in the `config` directory beside the `jar`.
 

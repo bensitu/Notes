@@ -8,6 +8,10 @@ Related reading: [Linux and network troubleshooting](Linux与网络排错.md) ·
 
 A VPC is a virtual network in one Region. The number after the slash in a CIDR block is the network prefix length. For example, 10.20.0.0/16 contains 10.20.10.0/24. Each subnet has its own non-overlapping range from the VPC and belongs to one Availability Zone. Allocate one subnet per tier in each of two zones.
 
+![HTTPS on port 443 reaches the public ALB, which connects to the private application on 8080. The app connects to RDS on 3306. Each tier has a subnet in zones A and B.](Resources/diagrams/aws-vpc-request.svg)
+
+Follow the three ports down the page. Read across a tier to compare its address ranges in the two zones.
+
 | Tier | Zone A | Zone B | What goes here |
 | --- | --- | --- | --- |
 | Ingress | 10.20.0.0/24 | 10.20.1.0/24 | An internet-facing Application Load Balancer (ALB), enabled in both zones |
