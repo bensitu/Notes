@@ -115,6 +115,7 @@
 | [Docker 与 Compose](Docker与Compose.md) | 镜像、容器、网络、数据卷与多服务运行 |
 | [GitHub Actions](GitHubActions持续集成.md) | 工作流、依赖锁定、测试、制品与权限 |
 | [部署、发布与回滚](部署发布与回滚.md) | 发布验证、数据库兼容、制品和恢复 |
+| [AWS 基础与 CLI 实践](AWS基础与CLI实践.md) | 账号、区域与角色，配置 SSO，验证身份并查询 S3 对象 |
 
 ## 示例与版本说明
 
