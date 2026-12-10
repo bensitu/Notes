@@ -116,7 +116,9 @@
 | [Docker 与 Compose](Docker与Compose.md) | 镜像、容器、网络、数据卷与多服务运行 |
 | [GitHub Actions](GitHubActions持续集成.md) | 工作流、依赖锁定、测试、制品与权限 |
 | [部署、发布与回滚](部署发布与回滚.md) | 发布验证、数据库兼容、制品和恢复 |
+| [AWS 身份、角色与 S3 权限](AWS身份角色与S3权限.md) | IAM Identity Center、账号分配、角色与只读前缀策略 |
 | [AWS 基础与 CLI 实践](AWS基础与CLI实践.md) | 账号、区域与角色，配置 SSO，验证身份并查询 S3 对象 |
+| [AWS 部署网络与 VPC](AWS部署网络与VPC基础.md) | 子网与路由表、ALB 到应用及数据库的端口和安全组、只读配置核对 |
 
 ## 示例与版本说明
 
