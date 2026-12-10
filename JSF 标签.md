@@ -1,4 +1,4 @@
-# JSF HTML 标签
+# JSF 标签与 Facelets
 
 按输入、输出、转换、验证、表格与事件查标签的用法。
 
@@ -10,11 +10,16 @@
 
 **内容导航**
 
+- [JSF HTML 标签](#chapter-intro)
 - [JSF 转换器标签](#section-1)
 - [JSF 验证器标签](#section-2)
 - [JSF 表格标签](#section-3)
 - [事件处理](#section-4)
 - [Facelets 技术](#section-5)
+
+<a id="chapter-intro"></a>
+
+## JSF HTML 标签
 
 
 ### `<h:inputText>`
@@ -1350,7 +1355,7 @@ JSF 支持使用`f:ajax`标签进行Ajax调用。
 
 <a id="section-1"></a>
 
-# JSF 转换器标签
+## JSF 转换器标签
 
 JSF 有转换器将其 UI 组件的数据转换为托管 bean 中使用的对象，反之亦然。
 
@@ -1648,7 +1653,7 @@ public class URLConverter implements Converter {
 
 <a id="section-2"></a>
 
-# JSF 验证器标签
+## JSF 验证器标签
 
 JSF 有内置的验证器验证其 UI 组件。验证器标签可以验证可以是自定义对象的字段长度，输入类型。
 
@@ -1908,7 +1913,7 @@ public class EmailValidator implements Validator {
 
 <a id="section-3"></a>
 
-# JSF 表格标签
+## JSF 表格标签
 
 ### `<h:dataTable>`
 
@@ -2394,7 +2399,7 @@ public class User implements Serializable{
 
 <a id="section-4"></a>
 
-# 事件处理
+## 事件处理
 
 ### JSF 值变化的事件
 
@@ -2568,9 +2573,9 @@ public void handleEvent(ComponentSystemEvent event){
 
 <a id="section-5"></a>
 
-# Facelets 技术
+## Facelets 技术
 
-**Facelets **是一种轻量级的页面声明语言，用于使用 HTML 样式构建 JSF(JavaServer Faces)视图。
+Facelets是一种轻量级的页面声明语言，用于使用 HTML 样式构建 JSF(JavaServer Faces)视图。
 
 它包括以下功能：
 

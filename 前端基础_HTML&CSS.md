@@ -24,7 +24,7 @@
 
 <a id="section-1"></a>
 
-# 第一章. HTML 与 CSS
+## 第一章. HTML 与 CSS
 
 HTML 是什么：即 HyperText Markup language 超文本标记语言，咱们熟知的网页就是用它编写的，HTML 的作用是定义网页的内容和结构。
 
@@ -36,7 +36,7 @@ CSS 是什么：即 Cascading  Style  Sheets 级联（层叠）样式表，它�
 
 <a id="section-2"></a>
 
-## 1. HTML 元素
+### 1. HTML 元素
 
 HTML 由一系列元素 `elements` 组成，例如
 
@@ -86,7 +86,7 @@ HTML 由一系列元素 `elements` 组成，例如
 
 <a id="section-3"></a>
 
-## 2. HTML 页面
+### 2. HTML 页面
 
 前面介绍的只是单独的 HTML 元素，它们可以充当一份完整的 HTML 页面的组成部分
 
@@ -111,11 +111,11 @@ HTML 由一系列元素 `elements` 组成，例如
 
 <a id="section-4"></a>
 
-## 3. 常见元素
+### 3. 常见元素
 
-### 1) 文本
+#### 1) 文本
 
-#### Heading
+##### Heading
 
 ```html
 <h1>1号标题</h1>
@@ -127,14 +127,14 @@ HTML 由一系列元素 `elements` 组成，例如
 ```
 
 
-#### Paragraph
+##### Paragraph
 
 ```html
 <p>段落</p>
 ```
 
 
-#### List
+##### List
 
 无序列表 unordered list
 
@@ -179,7 +179,7 @@ HTML 由一系列元素 `elements` 组成，例如
 ```
 
 
-#### Anchor
+##### Anchor
 
 锚，超链接
 
@@ -188,9 +188,9 @@ HTML 由一系列元素 `elements` 组成，例如
 ```
 
 
-### 2) 多媒体
+#### 2) 多媒体
 
-#### Image
+##### Image
 
 ```html
 <img src="文件路径">
@@ -208,22 +208,22 @@ src 格式有 3 种
 
 * object URL，需要配合 javascript 使用
 
-#### Video
+##### Video
 
 ```html
 <video src="文件路径"></video>
 ```
 
-#### Audio
+##### Audio
 
 ```html
 <audio src="文件路径"></audio>
 ```
 
 
-### 3) 表单
+#### 3) 表单
 
-#### 作用与语法
+##### 作用与语法
 
 表单的作用：**收集**用户填入的**数据**，并将这些数据**提交给服务器**
 
@@ -252,7 +252,7 @@ src 格式有 3 种
   * 普通表单控件通常需要非空 name 才进入提交数据；禁用控件、未选中的复选框或单选框等不会提交。并非每个带 name 的控件都会发送。
 
 
-#### 常见的表单项
+##### 常见的表单项
 
 文本框
 
@@ -302,9 +302,9 @@ src 格式有 3 种
 
 <a id="section-5"></a>
 
-## 4. HTTP 请求
+### 4. HTTP 请求
 
-### 1) 请求组成
+#### 1) 请求组成
 
 下面展示 HTTP/1.1 请求的文本格式；请求行、请求头和空行之后可有请求体，并非每个请求都包含请求体。HTTP/2、HTTP/3 使用不同的传输帧格式。
 
@@ -314,9 +314,9 @@ src 格式有 3 种
 
 可以用 telnet 程序测试
 
-### 2) 请求方式与数据格式
+#### 2) 请求方式与数据格式
 
-#### get 请求示例
+##### get 请求示例
 
 ```
 GET /test2?name=%E5%BC%A0&age=20 HTTP/1.1
@@ -325,7 +325,7 @@ Host: localhost
 
 * %E5%BC%A0 是【张】经过 URL 编码后的结果
 
-#### post 请求示例
+##### post 请求示例
 
 ```
 POST /test2 HTTP/1.1
@@ -343,7 +343,7 @@ application/x-www-form-urlencoded 格式细节：
 * 表单编码会把【张】编码为 %E5%BC%A0，并把空格编码为 +；不要仅靠手动拼接 encodeURIComponent() 的结果。优先使用浏览器原生表单或 URLSearchParams 生成 application/x-www-form-urlencoded 数据。[URL 标准](https://url.spec.whatwg.org/#application/x-www-form-urlencoded)。
 
 
-#### json 请求示例
+##### json 请求示例
 
 ```
 POST /test3 HTTP/1.1
@@ -377,7 +377,7 @@ json 数组格式
 ```
 
 
-#### multipart 请求示例
+##### multipart 请求示例
 
 ```
 POST /test2 HTTP/1.1
@@ -401,7 +401,7 @@ Content-Disposition: form-data; name="age"
 * 结束分隔符是 `--分隔符--`
 
 
-#### 数据格式小结
+##### 数据格式小结
 
 客户端发送
 
@@ -419,7 +419,7 @@ Content-Disposition: form-data; name="age"
 * 对于 application/json 格式的数据，Spring 接收需要使用 @RequestBody 注解 + java bean 的方式
 
 
-### 3) session 原理
+#### 3) session 原理
 
 Http 无状态，有会话
 
@@ -469,7 +469,7 @@ end
 ```
 
 
-### 4) jwt 原理
+#### 4) jwt 原理
 
 jwt 技术实现身份验证
 
@@ -513,24 +513,24 @@ Authorization: Bearer <access-token>
 
 <a id="section-6"></a>
 
-## 5. CSS
+### 5. CSS
 
 即 Cascading  Style  Sheets，它描述了网页的表现与展示效果
 
-### 1) 选择器
+#### 1) 选择器
 
 * type 选择器 - 根据标签名进行匹配（元素选择器）
 * class 选择器 - 根据元素的 class 属性进行匹配
 
 * id 选择器  - 根据元素的 id 属性进行匹配
 
-### 2) 属性和值
+#### 2) 属性和值
 
 * background-color : red;
 * ...
 * display
 
-### 3) 布局
+#### 3) 布局
 
 与布局相关的 html 元素
 

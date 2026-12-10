@@ -1,4 +1,4 @@
-# Mybatis 简介
+# MyBatis 使用指南
 
 从 Mapper 接口学习参数绑定、结果映射、动态 SQL 与缓存。
 
@@ -12,6 +12,7 @@
 
 **内容导航**
 
+- [Mybatis 简介](#chapter-intro)
 - [MyBatis 历史](#section-1)
 - [MyBatis 特性](#section-2)
 - [MyBatis 下载](#section-3)
@@ -71,26 +72,30 @@
 - [分页插件使用步骤](#section-57)
 - [分页插件的使用](#section-58)
 
+<a id="chapter-intro"></a>
+
+## Mybatis 简介
+
 <a id="section-1"></a>
 
-## MyBatis 历史
+### MyBatis 历史
 -    MyBatis最初是Apache的一个开源项目iBatis, 2010年6月这个项目由Apache Software Foundation迁移到了Google Code。随着开发团队转投Google Code旗下，iBatis3.x正式更名为MyBatis。代码于2013年11月迁移到Github
 - iBatis一词来源于“internet”和“abatis”的组合，是一个基于Java的持久层框架。iBatis提供的持久层框架包括SQL Maps和Data Access Objects（DAO）
 <a id="section-2"></a>
 
-## MyBatis 特性
+### MyBatis 特性
 1. MyBatis 是支持定制化 SQL、存储过程以及高级映射的优秀的持久层框架
 2. MyBatis 避免了几乎所有的 JDBC 代码和手动设置参数以及获取结果集
 3. MyBatis可以使用简单的XML或注解用于配置和原始映射，将接口和Java的POJO（Plain Old Java Objects，普通的Java对象）映射成数据库中的记录
 4. MyBatis 是一个 半自动的ORM（Object Relation Mapping）框架
 <a id="section-3"></a>
 
-## MyBatis 下载
+### MyBatis 下载
 - [MyBatis下载地址](https://github.com/mybatis/mybatis-3)
 - ![](Resources/MyBatis下载.png)
 <a id="section-4"></a>
 
-## 和其它持久化层技术对比
+### 和其它持久化层技术对比
 - JDBC
     - SQL 夹杂在Java代码中耦合度高，导致硬编码内伤
     - 维护不易且实际开发需求中 SQL 有变化，频繁修改的情况多见
@@ -107,17 +112,17 @@
     - 开发效率稍逊于HIbernate，但是完全能够接受
 <a id="section-5"></a>
 
-# 搭建 MyBatis
+## 搭建 MyBatis
 <a id="section-6"></a>
 
-## 开发环境
+### 开发环境
 - IDE：idea 2019.2
 - 构建工具：maven 3.5.4
 - MySQL版本：MySQL 5.7
 - MyBatis版本：MyBatis 3.5.7
 <a id="section-7"></a>
 
-## 创建 maven 工程
+### 创建 maven 工程
 - 打包方式：jar
 - 引入依赖
 
@@ -153,7 +158,7 @@
 
 <a id="section-8"></a>
 
-## 创建 MyBatis 的核心配置文件
+### 创建 MyBatis 的核心配置文件
 >习惯上命名为`mybatis-config.xml`，这个文件名仅仅只是建议，并非强制要求。将来整合Spring之后，这个配置文件可以省略，所以大家操作时可以直接复制、粘贴。
 >核心配置文件主要用于配置连接数据库的环境以及MyBatis的全局配置信息
 >核心配置文件存放的位置是src/main/resources目录下
@@ -189,7 +194,7 @@ PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
 
 <a id="section-9"></a>
 
-## 创建 mapper 接口
+### 创建 mapper 接口
 >MyBatis中的mapper接口相当于以前的dao。但是区别在于，mapper仅仅是接口，我们不需要提供实现类
 ```java
 package com.atguigu.mybatis.mapper;
@@ -206,7 +211,7 @@ public interface UserMapper {
 
 <a id="section-10"></a>
 
-## 创建 MyBatis 的映射文件
+### 创建 MyBatis 的映射文件
 - 相关概念：ORM（Object Relationship Mapping）对象关系映射。
     - 对象：Java的实体类对象
     - 关系：关系型数据库
@@ -242,7 +247,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 ```
 <a id="section-11"></a>
 
-## 通过 junit 测试功能
+### 通过 junit 测试功能
 - SqlSession：代表Java程序和数据库之间的会话。（HttpSession是Java程序和浏览器之间的会话）
 - SqlSessionFactory：是“生产”SqlSession的“工厂”
 - 工厂模式：如果创建某一个对象，使用的过程基本固定，那么我们就可以把创建这个对象的相关代码封装到一个“工厂类”中，以后都使用这个工厂类来“生产”我们需要的对象
@@ -285,7 +290,7 @@ public class UserMapperTest {
 - 此时需要手动提交事务，如果要自动提交事务，则在获取sqlSession对象时，使用`SqlSession sqlSession = sqlSessionFactory.openSession(true);`，传入一个Boolean类型的参数，值为true，这样就可以自动提交
 <a id="section-12"></a>
 
-## 加入 log4j 日志功能
+### 加入 log4j 日志功能
 1. 加入依赖
     ```xml
     <!-- See note 1 below. -->
@@ -329,7 +334,7 @@ public class UserMapperTest {
 
 <a id="section-13"></a>
 
-# 核心配置文件详解
+## 核心配置文件详解
 
 >核心配置文件中的标签必须按照固定的顺序(有的标签可以不写，但顺序一定不能乱)：
 properties、settings、typeAliases、typeHandlers、objectFactory、objectWrapperFactory、reflectorFactory、plugins、environments、databaseIdProvider、mappers
@@ -406,7 +411,7 @@ properties、settings、typeAliases、typeHandlers、objectFactory、objectWrapp
 
 <a id="section-14"></a>
 
-# 默认的类型别名
+## 默认的类型别名
 
 在映射配置文件中的 `resultType` 属性需要配置数据封装的类型（类的全限定名）。而每次这样写是特别麻烦的，Mybatis 提供了 `类型别名`(typeAliases) 可以简化这部分的书写。
 
@@ -442,7 +447,7 @@ properties、settings、typeAliases、typeHandlers、objectFactory、objectWrapp
 
 <a id="section-15"></a>
 
-# MyBatis 的增删改查
+## MyBatis 的增删改查
 
 1. 添加
     ```xml
@@ -489,7 +494,7 @@ properties、settings、typeAliases、typeHandlers、objectFactory、objectWrapp
 
 <a id="section-16"></a>
 
-## 1，配置文件实现CRUD
+### 1，配置文件实现CRUD
 
 ![image-20210729111159534](Resources/image-20210729111159534.png)
 
@@ -509,7 +514,7 @@ properties、settings、typeAliases、typeHandlers、objectFactory、objectWrapp
 
 我们先将必要的环境准备一下。
 
-### 1.1  环境准备
+#### 1.1  环境准备
 
 * 数据库表（tb_brand）及数据准备
 
@@ -617,7 +622,7 @@ properties、settings、typeAliases、typeHandlers、objectFactory、objectWrapp
 
     ![image-20210729165337223](Resources/image-20210729165337223.png)
 
-### 1.2  查询所有数据
+#### 1.2  查询所有数据
 
 <img src="Resources/image-20210729165724838.png" alt="image-20210729165724838" style="zoom:80%;" />
 
@@ -639,7 +644,7 @@ properties、settings、typeAliases、typeHandlers、objectFactory、objectWrapp
 
   * 执行方法、测试
 
-#### 1.2.1  编写接口方法
+##### 1.2.1  编写接口方法
 
 在 `com.itheima.mapper` 包写创建名为 `BrandMapper` 的接口。并在该接口中定义 `List<Brand> selectAll()` 方法。
 
@@ -656,7 +661,7 @@ public interface BrandMapper {
 1. 查询所有
 
 
-#### 1.2.2  编写SQL语句
+##### 1.2.2  编写SQL语句
 
 在 `reources` 下创建 `com/itheima/mapper` 目录结构，并在该目录下创建名为 `BrandMapper.xml` 的映射配置文件
 
@@ -674,7 +679,7 @@ public interface BrandMapper {
 </mapper>
 ```
 
-#### 1.2.3  编写测试方法
+##### 1.2.3  编写测试方法
 
 在 `MybatisTest` 类中编写测试查询所有的方法
 
@@ -724,7 +729,7 @@ public void testSelectAll() throws IOException {
 * 给字段起别名
 * 使用resultMap定义字段和属性的映射关系
 
-#### 1.2.4  起别名解决上述问题
+##### 1.2.4  起别名解决上述问题
 
 从上面结果可以看到 `brandName` 和 `companyName` 这两个属性的数据没有封装成功，查询 实体类 和 表中的字段 发现，在实体类中属性名是 `brandName` 和 `companyName` ，而表中的字段名为 `brand_name` 和 `company_name`，如下图所示 。那么我们只需要保持这两部分的名称一致这个问题就迎刃而解。
 
@@ -766,7 +771,7 @@ public void testSelectAll() throws IOException {
   </select>
   ```
 
-#### 1.2.5  使用resultMap解决上述问题
+##### 1.2.5  使用resultMap解决上述问题
 
 起别名 + sql片段的方式可以解决上述问题，但是它也存在问题。如果还有功能只需要查询部分字段，而不是查询所有字段，那么我们就需要再定义一个 SQL 片段，这就显得不是那么灵活。
 
@@ -798,13 +803,13 @@ public void testSelectAll() throws IOException {
   </select>
   ```
 
-#### 1.2.6  小结
+##### 1.2.6  小结
 
 实体类属性名 和 数据库表列名 不一致，不能自动封装数据
 
-* ==起别名：==在SQL语句中，对不一样的列名起别名，别名和实体类属性名一样
+* 起别名：在SQL语句中，对不一样的列名起别名，别名和实体类属性名一样
   * 可以定义 <sql>片段，提升复用性
-* ==resultMap：==定义<resultMap> 完成不一致的属性名和列名的映射
+* resultMap：定义<resultMap> 完成不一致的属性名和列名的映射
 
 而我们最终选择使用 resultMap的方式。查询映射配置文件中查询所有的 statement 书写如下：
 
@@ -828,7 +833,7 @@ public void testSelectAll() throws IOException {
 1. id：完成主键字段的映射；                column：表的列名；                property：实体类的属性名；            result：完成一般字段的映射；                column：表的列名；                property：实体类的属性名
 
 
-### 1.3  查询详情
+#### 1.3  查询详情
 
 <img src="Resources/image-20210729180118287.png" alt="image-20210729180118287" style="zoom:80%;" />
 
@@ -854,7 +859,7 @@ public void testSelectAll() throws IOException {
 
 * 执行方法、进行测试
 
-#### 1.3.1  编写接口方法
+##### 1.3.1  编写接口方法
 
 在 `BrandMapper` 接口中定义根据id查询数据的方法
 
@@ -868,7 +873,7 @@ Brand selectById(int id);
 1. 查看详情：根据Id查询
 
 
-#### 1.3.2  编写SQL语句
+##### 1.3.2  编写SQL语句
 
 在 `BrandMapper.xml` 映射配置文件中编写 `statement`，使用 `resultMap` 而不是使用 `resultType`
 
@@ -881,7 +886,7 @@ Brand selectById(int id);
 
 > 注意：上述SQL中的 #{id}先这样写，一会我们再详细讲解
 
-#### 1.3.3  编写测试方法
+##### 1.3.3  编写测试方法
 
 在 `test/java` 下的 `com.itheima.mapper`  包下的 `MybatisTest类中` 定义测试方法
 
@@ -925,7 +930,7 @@ public void testSelectById() throws IOException {
 
 <img src="Resources/image-20210729182223137.png" alt="image-20210729182223137" style="zoom:70%;" />
 
-#### 1.3.4  参数占位符
+##### 1.3.4  参数占位符
 
 查询到的结果很好理解就是id为1的这行数据。而这里我们需要看控制台显示的SQL语句，能看到使用？进行占位。说明我们在映射配置文件中的写的 `#{id}` 最终会被？进行占位。接下来我们就聊聊映射配置文件中的参数占位符。
 
@@ -946,9 +951,9 @@ mybatis提供了两种参数占位符：
 
   <img src="Resources/image-20210729184156019.png" alt="image-20210729184156019" style="zoom:70%;" />
 
-> ==注意：==从上面两个例子可以看出，以后开发我们使用 #{} 参数占位符。
+> 注意：从上面两个例子可以看出，以后开发我们使用 #{} 参数占位符。
 
-#### 1.3.5  parameterType使用
+##### 1.3.5  parameterType使用
 
 对于有参数的mapper接口方法，我们在映射配置文件中应该配置 `ParameterType` 来指定参数类型。只不过该属性都可以省略。如下图：
 
@@ -959,7 +964,7 @@ mybatis提供了两种参数占位符：
 </select>
 ```
 
-#### 1.3.6  SQL语句中特殊字段处理
+##### 1.3.6  SQL语句中特殊字段处理
 
 以后肯定会在SQL语句中写一下特殊字符，比如某一个字段大于某个值，如下图
 
@@ -977,7 +982,7 @@ mybatis提供了两种参数占位符：
 
   <img src="Resources/image-20210729185030318.png" alt="image-20210729185030318" style="zoom:60%;" />
 
-### 1.4  多条件查询
+#### 1.4  多条件查询
 
 ![image-20210729203804276](Resources/image-20210729203804276.png)
 
@@ -999,7 +1004,7 @@ mybatis提供了两种参数占位符：
 
 * 编写测试方法并执行
 
-#### 1.4.1  编写接口方法
+##### 1.4.1  编写接口方法
 
 在 `BrandMapper` 接口中定义多条件查询的方法。
 
@@ -1023,7 +1028,7 @@ mybatis提供了两种参数占位符：
   List<Brand> selectByCondition(Map map);
   ```
 
-#### 1.4.2  编写SQL语句
+##### 1.4.2  编写SQL语句
 
 在 `BrandMapper.xml` 映射配置文件中编写 `statement`，使用 `resultMap` 而不是使用 `resultType`
 
@@ -1037,7 +1042,7 @@ mybatis提供了两种参数占位符：
 </select>
 ```
 
-#### 1.4.3  编写测试方法
+##### 1.4.3  编写测试方法
 
 在 `test/java` 下的 `com.itheima.mapper`  包下的 `MybatisTest类中` 定义测试方法
 
@@ -1102,7 +1107,7 @@ public void testSelectByCondition() throws IOException {
 11. 5. 释放资源
 
 
-#### 1.4.4  动态SQL
+##### 1.4.4  动态SQL
 
 上述功能实现存在很大的问题。用户在输入条件时，肯定不会所有的条件都填写，这个时候我们的SQL语句就不能那样写的
 
@@ -1207,7 +1212,7 @@ select * from tb_brand where status = #{status} and company_name like #{companNa
 
   > 注意：需要给每个条件前都加上 and 关键字。
 
-### 1.5 单个条件（动态SQL）
+#### 1.5 单个条件（动态SQL）
 
 <img src="Resources/image-20210729213613029.png" alt="image-20210729213613029" style="zoom:80%;" />
 
@@ -1217,7 +1222,7 @@ select * from tb_brand where status = #{status} and company_name like #{companNa
 
 通过一个案例来使用这些标签
 
-#### 1.5.1  编写接口方法
+##### 1.5.1  编写接口方法
 
 在 `BrandMapper` 接口中定义单条件查询的方法。
 
@@ -1231,7 +1236,7 @@ List<Brand> selectByConditionSingle(Brand brand);
 1. 单条件动态查询；@param brand；@return
 
 
-#### 1.5.2  编写SQL语句
+##### 1.5.2  编写SQL语句
 
 在 `BrandMapper.xml` 映射配置文件中编写 `statement`，使用 `resultMap` 而不是使用 `resultType`
 
@@ -1263,7 +1268,7 @@ List<Brand> selectByConditionSingle(Brand brand);
 4. 相当于case
 
 
-#### 1.5.3  编写测试方法
+##### 1.5.3  编写测试方法
 
 在 `test/java` 下的 `com.itheima.mapper`  包下的 `MybatisTest类中` 定义测试方法
 
@@ -1318,7 +1323,7 @@ public void testSelectByConditionSingle() throws IOException {
 
 <img src="Resources/image-20210729214548756.png" alt="image-20210729214548756" style="zoom:70%;" />
 
-### 1.6  添加数据
+#### 1.6  添加数据
 
 <img src="Resources/image-20210729214917317.png" alt="image-20210729214917317" style="zoom:70%;" />
 
@@ -1328,7 +1333,7 @@ public void testSelectByConditionSingle() throws IOException {
 
   <img src="Resources/image-20210729215351651.png" alt="image-20210729215351651" style="zoom:80%;" />
 
-  参数：除了id之外的所有的数据。id对应的是表中主键值，而主键我们是 ==自动增长== 生成的。
+  参数：除了id之外的所有的数据。id对应的是表中主键值，而主键我们是 自动增长 生成的。
 
 * 编写SQL语句
 
@@ -1338,7 +1343,7 @@ public void testSelectByConditionSingle() throws IOException {
 
 明确了该功能实现的步骤后，接下来我们进行具体的操作。
 
-#### 1.6.1  编写接口方法
+##### 1.6.1  编写接口方法
 
 在 `BrandMapper` 接口中定义添加方法。
 
@@ -1352,7 +1357,7 @@ void add(Brand brand);
 1. 添加
 
 
-#### 1.6.2  编写SQL语句
+##### 1.6.2  编写SQL语句
 
 在 `BrandMapper.xml` 映射配置文件中编写添加数据的 `statement`
 
@@ -1363,7 +1368,7 @@ void add(Brand brand);
 </insert>
 ```
 
-#### 1.6.3  编写测试方法
+##### 1.6.3  编写测试方法
 
 在 `test/java` 下的 `com.itheima.mapper`  包下的 `MybatisTest类中` 定义测试方法
 
@@ -1420,7 +1425,7 @@ public void testAdd() throws IOException {
 
 ![image-20210729220348255](Resources/image-20210729220348255.png)
 
-#### 1.6.4  添加-主键返回
+##### 1.6.4  添加-主键返回
 
 在数据添加成功后，有时候需要获取插入数据库数据的主键（主键是自增长）。
 
@@ -1454,7 +1459,7 @@ public void testAdd() throws IOException {
 > * useGeneratedKeys：是够获取自动增长的主键值。true表示获取
 > * keyProperty  ：指定将获取到的主键值封装到哪儿个属性里
 
-### 1.7  修改
+#### 1.7  修改
 
 <img src="Resources/image-20210729222642700.png" alt="image-20210729222642700" style="zoom:80%;" />
 
@@ -1462,7 +1467,7 @@ public void testAdd() throws IOException {
 
 接下来我们就具体来实现
 
-#### 1.7.1  编写接口方法
+##### 1.7.1  编写接口方法
 
 在 `BrandMapper` 接口中定义修改方法。
 
@@ -1478,7 +1483,7 @@ void update(Brand brand);
 
 > 上述方法参数 Brand 就是封装了需要修改的数据，而id肯定是有数据的，这也是和添加方法的区别。
 
-#### 1.7.2  编写SQL语句
+##### 1.7.2  编写SQL语句
 
 在 `BrandMapper.xml` 映射配置文件中编写修改数据的 `statement`。
 
@@ -1508,7 +1513,7 @@ void update(Brand brand);
 
 > *set* 标签可以用于动态包含需要更新的列，忽略其它不更新的列。
 
-#### 1.7.3  编写测试方法
+##### 1.7.3  编写测试方法
 
 在 `test/java` 下的 `com.itheima.mapper`  包下的 `MybatisTest类中` 定义测试方法
 
@@ -1569,7 +1574,7 @@ public void testUpdate() throws IOException {
 
 从结果中SQL语句可以看出，只修改了 `status`  字段值，因为我们给的数据中只给Brand实体对象的 `status` 属性设置值了。这就是 `set` 标签的作用。
 
-### 1.8  删除一行数据
+#### 1.8  删除一行数据
 
 ![image-20210729224549305](Resources/image-20210729224549305.png)
 
@@ -1577,7 +1582,7 @@ public void testUpdate() throws IOException {
 
 接下来就来实现该功能。
 
-#### 1.8.1  编写接口方法
+##### 1.8.1  编写接口方法
 
 在 `BrandMapper` 接口中定义根据id删除方法。
 
@@ -1591,7 +1596,7 @@ void deleteById(int id);
 1. 根据id删除
 
 
-#### 1.8.2  编写SQL语句
+##### 1.8.2  编写SQL语句
 
 在 `BrandMapper.xml` 映射配置文件中编写删除一行数据的 `statement`
 
@@ -1601,7 +1606,7 @@ void deleteById(int id);
 </delete>
 ```
 
-#### 1.8.3  编写测试方法
+##### 1.8.3  编写测试方法
 
 在 `test/java` 下的 `com.itheima.mapper`  包下的 `MybatisTest类中` 定义测试方法
 
@@ -1642,7 +1647,7 @@ public void testDeleteById() throws IOException {
 
 运行过程只要没报错，直接到数据库查询数据是否还存在。
 
-### 1.9  批量删除
+#### 1.9  批量删除
 
 <img src="Resources/image-20210729225713894.png" alt="image-20210729225713894" style="zoom:70%;" />
 
@@ -1650,7 +1655,7 @@ public void testDeleteById() throws IOException {
 如上图所示，用户可以选择多条数据，然后点击上面的 `删除` 按钮，就会删除数据库中对应的多行数据。
 
 
-#### 1.9.1  编写接口方法
+##### 1.9.1  编写接口方法
 
 在 `BrandMapper` 接口中定义删除多行数据的方法。
 
@@ -1666,7 +1671,7 @@ void deleteByIds(int[] ids);
 
 > 参数是一个数组，数组中存储的是多条数据的id
 
-#### 1.9.2  编写SQL语句
+##### 1.9.2  编写SQL语句
 
 在 `BrandMapper.xml` 映射配置文件中编写删除多条数据的 `statement`。
 
@@ -1702,7 +1707,7 @@ void deleteByIds(int[] ids);
 > delete from tb_brand where id in (1,2,3);
 > ```
 
-#### 1.9.3  编写测试方法
+##### 1.9.3  编写测试方法
 
 在 `test/java` 下的 `com.itheima.mapper`  包下的 `MybatisTest类中` 定义测试方法
 
@@ -1741,7 +1746,7 @@ public void testDeleteByIds() throws IOException {
 7. 5. 释放资源
 
 
-### 1.10  Mybatis参数传递
+#### 1.10  Mybatis参数传递
 
 Mybatis 接口方法中可以接收各种各样的参数，如下：
 
@@ -1754,7 +1759,7 @@ Mybatis 接口方法中可以接收各种各样的参数，如下：
   * Array 类型
   * 其他类型
 
-#### 1.10.1  多个参数
+##### 1.10.1  多个参数
 
 如下面的代码，就是接收两个参数，而接收多个参数需要使用 `@Param` 注解，那么为什么要加该注解呢？这个问题要弄明白就必须来研究Mybatis 底层对于这些参数是如何处理的。
 
@@ -1872,9 +1877,9 @@ User select(@Param("username") String username,@Param("password") String passwor
 
   ![image-20210805231727206](Resources/image-20210805231727206.png)
 
-==结论：以后接口参数是多个时，在每个参数上都使用 `@Param` 注解。这样代码的可读性更高。==
+结论：以后接口参数是多个时，在每个参数上都使用 `@Param` 注解。这样代码的可读性更高。
 
-#### 1.10.2  单个参数
+##### 1.10.2  单个参数
 
 * POJO 类型
 
@@ -1892,7 +1897,7 @@ User select(@Param("username") String username,@Param("password") String passwor
   >
   > map.put("collection"，collection集合;
 
-  ==单个集合/数组使用 `@Param` 后，foreach 的 collection 应使用注解指定的名字；不要继续假定 collection、list 或 array 别名存在。未加注解时，arg0 也不是跨编译配置保证的键。==
+  单个集合/数组使用 `@Param` 后，foreach 的 collection 应使用注解指定的名字；不要继续假定 collection、list 或 array 别名存在。未加注解时，arg0 也不是跨编译配置保证的键。
 
 * List 集合类型
 
@@ -1904,7 +1909,7 @@ User select(@Param("username") String username,@Param("password") String passwor
   >
   > map.put("list"，list集合);
 
-  ==单个集合/数组使用 `@Param` 后，foreach 的 collection 应使用注解指定的名字；不要继续假定 collection、list 或 array 别名存在。未加注解时，arg0 也不是跨编译配置保证的键。==
+  单个集合/数组使用 `@Param` 后，foreach 的 collection 应使用注解指定的名字；不要继续假定 collection、list 或 array 别名存在。未加注解时，arg0 也不是跨编译配置保证的键。
 
 * Array 类型
 
@@ -1914,7 +1919,7 @@ User select(@Param("username") String username,@Param("password") String passwor
   >
   > map.put("array"，数组);
 
-  ==单个集合/数组使用 `@Param` 后，foreach 的 collection 应使用注解指定的名字；不要继续假定 collection、list 或 array 别名存在。未加注解时，arg0 也不是跨编译配置保证的键。==
+  单个集合/数组使用 `@Param` 后，foreach 的 collection 应使用注解指定的名字；不要继续假定 collection、list 或 array 别名存在。未加注解时，arg0 也不是跨编译配置保证的键。
 
 * 其他类型
 
@@ -1922,7 +1927,7 @@ User select(@Param("username") String username,@Param("password") String passwor
 
 <a id="section-17"></a>
 
-## 2，注解实现CRUD
+### 2，注解实现CRUD
 
 使用注解开发会比配置文件开发更加方便。如下就是使用注解进行开发
 
@@ -1931,7 +1936,7 @@ User select(@Param("username") String username,@Param("password") String passwor
 public User select(int id);
 ```
 
-> ==注意：==
+> 注意：
 >
 > * 注解是用来替换映射配置文件方式配置的，所以使用了注解，就不需要再映射配置文件中书写对应的 `statement`
 
@@ -1958,11 +1963,11 @@ Mybatis 针对 CURD 操作都提供了对应的注解，已经做到见名知意
 
 我们课程上只演示这一个查询的注解开发，其他的同学们下来可以自己实现，都是比较简单。
 
-==注意：==在官方文档中 `入门` 中有这样的一段话：
+注意：在官方文档中 `入门` 中有这样的一段话：
 
 ![image-20210805234302849](Resources/image-20210805234302849.png)
 
-所以，==注解完成简单功能，配置文件完成复杂功能。==
+所以，注解完成简单功能，配置文件完成复杂功能。
 
 而我们之前写的动态 SQL 就是复杂的功能，如果用注解使用的话，就需要使用到 Mybatis 提供的SQL构建器来完成，而对应的代码如下：
 
@@ -1973,14 +1978,14 @@ Mybatis 针对 CURD 操作都提供了对应的注解，已经做到见名知意
 
 <a id="section-18"></a>
 
-# MyBatis 获取参数值的两种方式（重点）
+## MyBatis 获取参数值的两种方式（重点）
 
 - MyBatis获取参数值的两种方式：${}和#{}
 - ${}的本质就是字符串拼接，#{}的本质就是占位符赋值
 - ${} 将文本直接拼进 SQL，字符串或日期字面量需要自己处理引号，不能接收未经校验的用户输入。#{} 生成 ? 占位符，由 TypeHandler 和 JDBC 绑定值，并不是给 SQL 字符串自动添加单引号；不要写成 '#{name}'。普通数据值应优先使用 #{}。
 <a id="section-19"></a>
 
-## 单个字面量类型的参数
+### 单个字面量类型的参数
 - 若mapper接口中的方法参数为单个的字面量类型，此时可以使用\${}和#{}以任意的名称（最好见名识意）获取参数的值，注意${}需要手动加单引号
 ```xml
 <!--User getUserByUsername(String username);-->
@@ -1996,7 +2001,7 @@ Mybatis 针对 CURD 操作都提供了对应的注解，已经做到见名知意
 ```
 <a id="section-20"></a>
 
-## 多个字面量类型的参数
+### 多个字面量类型的参数
 - 若mapper接口中的方法参数为多个时，此时MyBatis会自动将这些参数放在一个map集合中
 
     1. 本节未保留实际参数名且启用 useActualParamName 时，以 arg0、arg1... 为键；编译或配置变化时这些名字会改变；
@@ -2017,7 +2022,7 @@ Mybatis 针对 CURD 操作都提供了对应的注解，已经做到见名知意
 ```
 <a id="section-21"></a>
 
-## map 集合类型的参数
+### map 集合类型的参数
 - 若mapper接口中的方法需要的参数为多个时，此时可以手动创建map集合，将这些数据放在map中只需要通过\${}和#{}访问map集合的键就可以获取相对应的值，注意${}需要手动加单引号
 ```xml
 <!--User checkLoginByMap(Map<String,Object> map);-->
@@ -2039,7 +2044,7 @@ public void checkLoginByMap() {
 ```
 <a id="section-22"></a>
 
-## 实体类类型的参数
+### 实体类类型的参数
 - 若mapper接口中的方法参数为实体类对象时此时可以使用\${}和#{}，通过访问实体类对象中的属性名获取属性值，注意${}需要手动加单引号
 ```xml
 <!--int insertUser(User user);-->
@@ -2058,7 +2063,7 @@ public void insertUser() {
 ```
 <a id="section-23"></a>
 
-## 使用@Param标识参数
+### 使用@Param标识参数
 - 可以通过@Param注解标识mapper接口中的方法参数，此时，会将这些参数放在map集合中
 
     1. 以@Param注解的value属性值为键，以参数为值；
@@ -2080,7 +2085,7 @@ public void checkLoginByParam() {
 ```
 <a id="section-24"></a>
 
-## 总结
+### 总结
 - 建议分成两种情况进行处理
 
     1. 实体类类型的参数
@@ -2089,7 +2094,7 @@ public void checkLoginByParam() {
 
 <a id="section-25"></a>
 
-# MyBatis 的各种查询功能
+## MyBatis 的各种查询功能
 
 1. 如果查询出的数据只有一条，可以通过
     1. 实体类对象接收
@@ -2101,7 +2106,7 @@ public void checkLoginByParam() {
     3. 在mapper接口的方法上添加@MapKey注解
 <a id="section-26"></a>
 
-## 查询一个实体类对象
+### 查询一个实体类对象
 ```java
 /* See note 1 below. */
 User getUserById(@Param("id") int id);
@@ -2119,7 +2124,7 @@ User getUserById(@Param("id") int id);
 ```
 <a id="section-27"></a>
 
-## 查询一个List集合
+### 查询一个List集合
 ```java
 /* See note 1 below. */
 List<User> getUserList();
@@ -2137,7 +2142,7 @@ List<User> getUserList();
 ```
 <a id="section-28"></a>
 
-## 查询单个数据
+### 查询单个数据
 ```java
 /* See note 1 below. */
 int getCount();
@@ -2155,7 +2160,7 @@ int getCount();
 ```
 <a id="section-29"></a>
 
-## 查询一条数据为 map 集合
+### 查询一条数据为 map 集合
 ```java
 /* See note 1 below. */
 Map<String, Object> getUserToMap(@Param("id") int id);
@@ -2179,8 +2184,8 @@ Map<String, Object> getUserToMap(@Param("id") int id);
 
 <a id="section-30"></a>
 
-## 查询多条数据为 map 集合
-### 方法一
+### 查询多条数据为 map 集合
+#### 方法一
 ```java
 /* See note 1 below. */
 List<Map<String, Object>> getAllUserToMap();
@@ -2202,7 +2207,7 @@ List<Map<String, Object>> getAllUserToMap();
 
 1. 结果：；	[{password=123456, sex=男, id=1, age=23, username=admin},；	{password=123456, sex=男, id=2, age=23, username=张三},；	{password=123456, sex=男, id=3, age=23, username=张三}]
 
-### 方法二
+#### 方法二
 ```java
 /* See note 1 below. */
 @MapKey("id")
@@ -2228,11 +2233,11 @@ Map<String, Object> getAllUserToMap();
 
 <a id="section-31"></a>
 
-# 特殊 SQL 的执行
+## 特殊 SQL 的执行
 
 <a id="section-32"></a>
 
-## 模糊查询
+### 模糊查询
 ```java
 /* See note 1 below. */
 List<User> getUserByLike(@Param("username") String username);
@@ -2253,7 +2258,7 @@ List<User> getUserByLike(@Param("username") String username);
 - 其中`select * from t_user where username like concat('%', #{username}, '%')`是最常用的
 <a id="section-33"></a>
 
-## 批量删除
+### 批量删除
 
 一个 #{} 只绑定一个数据值，不能把字符串 "1,2,3" 自动展开成三个参数。正确做法是传入 ID 集合，用 foreach 为每个 ID 创建占位符。不要直接拼接用户传入的 ID 文本。
 
@@ -2295,7 +2300,7 @@ public void deleteMore() {
 
 <a id="section-34"></a>
 
-## 动态设置表名
+### 动态设置表名
 - 表名不是一个数据值，不能通过 #{} 参数绑定。如果确实需要 ${} 替换表名，必须先把输入限制为程序预先允许的表名，不能把请求参数直接拼进 SQL。优先为固定表编写独立方法。
 ```java
 /* See note 1 below. */
@@ -2314,7 +2319,7 @@ List<User> getUserByTable(@Param("tableName") String tableName);
 ```
 <a id="section-35"></a>
 
-## 添加功能获取自增的主键
+### 添加功能获取自增的主键
 - 使用场景
     - t_clazz(clazz_id,clazz_name)
     - t_student(student_id,student_name,clazz_id)
@@ -2359,10 +2364,10 @@ public void insertUser() {
 
 <a id="section-36"></a>
 
-# 自定义映射 resultMap
+## 自定义映射 resultMap
 <a id="section-37"></a>
 
-## resultMap 处理字段和属性的映射关系
+### resultMap 处理字段和属性的映射关系
 - resultMap：设置自定义映射
     - 属性：
         - id：表示自定义映射的唯一标识，不能重复
@@ -2396,15 +2401,17 @@ public void insertUser() {
             select eid,emp_name empName,age,sex,email from t_emp
         </select>
         ```
-    2. 可以在MyBatis的核心配置文件中的`setting`标签中，设置一个全局配置信息mapUnderscoreToCamelCase，可以在查询表中数据时，自动将_类型的字段名转换为驼峰，例如：字段名user_name，设置了mapUnderscoreToCamelCase，此时字段名就会转换为userName。[核心配置文件详解](#核心配置文件详解)
-        ```xml
-    <settings>
-        <setting name="mapUnderscoreToCamelCase" value="true"/>
-    </settings>
-        ```
+    2. <a id="mapUnderscoreToCamelCase"></a>在核心配置文件的 `<settings>` 中启用 `mapUnderscoreToCamelCase`，结果列 `user_name` 就能自动映射到属性 `userName`。[核心配置文件详解](#核心配置文件详解)
+
+       ```xml
+       <settings>
+           <setting name="mapUnderscoreToCamelCase" value="true"/>
+       </settings>
+       ```
+
 <a id="section-38"></a>
 
-## 多对一映射处理
+### 多对一映射处理
 >查询员工信息以及员工所对应的部门信息
 ```java
 public class Emp {
@@ -2422,7 +2429,7 @@ public class Emp {
 
 1. ...构造器、get、set方法等
 
-### 级联方式处理映射关系
+#### 级联方式处理映射关系
 ```xml
 <resultMap id="empAndDeptResultMapOne" type="Emp">
     <id property="eid" column="eid"></id>
@@ -2438,7 +2445,7 @@ public class Emp {
     select * from t_emp left join t_dept on t_emp.did = t_dept.did where t_emp.eid = #{eid}
 </select>
 ```
-### 使用 association 处理映射关系
+#### 使用 association 处理映射关系
 - association：处理多对一的映射关系
 - property：需要处理多对的映射关系的属性名
 - javaType：该属性的类型
@@ -2459,8 +2466,8 @@ public class Emp {
     select * from t_emp left join t_dept on t_emp.did = t_dept.did where t_emp.eid = #{eid}
 </select>
 ```
-### 分步查询
-#### 1. 查询员工信息
+#### 分步查询
+##### 1. 查询员工信息
 - select：设置分布查询的sql的唯一标识（namespace.SQLId或mapper接口的全类名.方法名）
 - column：设置分步查询的条件
 ```java
@@ -2490,7 +2497,7 @@ Emp getEmpAndDeptByStepOne(@Param("eid") Integer eid);
     select * from t_emp where eid = #{eid}
 </select>
 ```
-#### 2. 查询部门信息
+##### 2. 查询部门信息
 ```java
 // See note 1 below.
 /* See note 2 below. */
@@ -2520,7 +2527,7 @@ Dept getEmpAndDeptByStepTwo(@Param("did") Integer did);
 
 <a id="section-39"></a>
 
-## 一对多映射处理
+### 一对多映射处理
 ```java
 public class Dept {
     private Integer did;
@@ -2534,7 +2541,7 @@ public class Dept {
 
 1. ...构造器、get、set方法等
 
-### collection
+#### collection
 - collection：用来处理一对多的映射关系
 - ofType：表示该属性对饮的集合中存储的数据的类型
 ```xml
@@ -2554,8 +2561,8 @@ public class Dept {
     select * from t_dept left join t_emp on t_dept.did = t_emp.did where t_dept.did = #{did}
 </select>
 ```
-### 分步查询
-####  1. 查询部门信息
+#### 分步查询
+#####  1. 查询部门信息
 ```java
 /* See note 1 below. */
 Dept getDeptAndEmpByStepOne(@Param("did") Integer did);
@@ -2578,7 +2585,7 @@ Dept getDeptAndEmpByStepOne(@Param("did") Integer did);
     select * from t_dept where did = #{did}
 </select>
 ```
-#### 2. 根据部门id查询部门中的所有员工
+##### 2. 根据部门id查询部门中的所有员工
 ```java
 /* See note 1 below. */
 List<Emp> getDeptAndEmpByStepTwo(@Param("did") Integer did);
@@ -2596,7 +2603,7 @@ List<Emp> getDeptAndEmpByStepTwo(@Param("did") Integer did);
 ```
 <a id="section-40"></a>
 
-## 延迟加载
+### 延迟加载
 - 映射中的嵌套查询可以推迟到读取关联数据时再执行。下面两项控制默认行为。
     - lazyLoadingEnabled 决定嵌套查询是否默认延迟加载。
     - aggressiveLazyLoading：当开启时，任何方法的调用都会加载该对象的所有属性。 否则，每个属性会按需加载
@@ -2654,11 +2661,11 @@ public void getEmpAndDeptByStepOne() {
     ```
 <a id="section-41"></a>
 
-# 动态 SQL
+## 动态 SQL
 - Mybatis框架的动态SQL技术是一种根据特定条件动态拼装SQL语句的功能，它存在的意义是为了解决拼接SQL语句字符串时的痛点问题
 <a id="section-42"></a>
 
-## if
+### if
 - if标签可通过test属性（即传递过来的数据）的表达式进行判断，若表达式的结果为true，则标签中的内容会执行；反之标签中的内容不会执行
 - 在where后面添加一个恒成立条件`1=1`
     - 这个恒成立条件并不会影响查询的结果
@@ -2685,7 +2692,7 @@ public void getEmpAndDeptByStepOne() {
 ```
 <a id="section-43"></a>
 
-## where
+### where
 - where和if一般结合使用：
     - 若where标签中的if条件都不满足，则where标签没有任何功能，即不会添加where关键字
     - 若where标签中的if条件满足，则where标签会自动添加where关键字，并将条件最前方多余的and/or去掉
@@ -2727,7 +2734,7 @@ public void getEmpAndDeptByStepOne() {
 
 <a id="section-44"></a>
 
-## trim
+### trim
 - trim用于去掉或添加标签中的内容
 - 常用属性
     - prefix：在trim标签中的内容的前面添加某些内容
@@ -2773,7 +2780,7 @@ public void getEmpByCondition() {
 ![](Resources/trim测试结果.png)
 <a id="section-45"></a>
 
-## choose、when、otherwise
+### choose、when、otherwise
 - `choose、when、otherwise`相当于`if...else if..else`
 - when至少要有一个，otherwise至多只有一个
 ```xml
@@ -2813,7 +2820,7 @@ public void getEmpByChoose() {
 - 相当于`if a else if b else if c else d`，只会执行其中一个
 <a id="section-46"></a>
 
-## foreach
+### foreach
 - 属性：
     - collection：设置要循环的数组或集合
     - item：表示集合或数组中的每一个数据
@@ -2868,7 +2875,7 @@ public void getEmpByChoose() {
     ![](Resources/foreach测试结果2.png)
 <a id="section-47"></a>
 
-## SQL 片段
+### SQL 片段
 - sql片段，可以记录一段公共sql片段，在使用的地方通过include标签进行引入
 - 声明sql片段：`<sql>`标签
 ```xml
@@ -2883,11 +2890,11 @@ public void getEmpByChoose() {
 ```
 <a id="section-48"></a>
 
-# MyBatis 的缓存
+## MyBatis 的缓存
 
 <a id="section-49"></a>
 
-## 一级缓存：同一个 SqlSession 内复用结果
+### 一级缓存：同一个 SqlSession 内复用结果
 
 默认缓存范围是 SESSION，同一个 SqlSession 再执行相同查询时，可能直接复用结果。缓存键还包括语句、参数、分页等信息。
 
@@ -2900,7 +2907,7 @@ public void getEmpByChoose() {
 
 <a id="section-50"></a>
 
-## 二级缓存：按 Mapper 的 namespace 管理
+### 二级缓存：按 Mapper 的 namespace 管理
 
 SqlSessionFactory 提供缓存管理，但默认二级缓存按 namespace 划分，不是全应用任意查询共享一个缓存。
 
@@ -2925,7 +2932,7 @@ SqlSessionFactory 提供缓存管理，但默认二级缓存按 namespace 划分
 
 <a id="section-51"></a>
 
-## 查询顺序
+### 查询顺序
 
 对于启用缓存的语句，通常先查二级缓存，再查一级缓存，最后访问数据库。二级缓存收集的是可缓存查询结果，不是把一级缓存整体复制过去。
 
@@ -2933,7 +2940,7 @@ SqlSessionFactory 提供缓存管理，但默认二级缓存按 namespace 划分
 
 <a id="section-52"></a>
 
-# 整合第三方缓存 EHCache（了解）
+## 整合第三方缓存 EHCache（了解）
 ### 添加依赖
 ```xml
 <!-- See note 1 below. -->
@@ -3043,7 +3050,7 @@ SqlSessionFactory 提供缓存管理，但默认二级缓存按 namespace 划分
 | memoryStoreEvictionPolicy | 否 | 当内存缓存达到最大，有新的element加入的时候， 移除缓存中element的策略。 默认是LRU（最近最少使用），可选的有LFU（最不常使用）和FIFO（先进先出 |
 <a id="section-53"></a>
 
-# MyBatis 的逆向工程
+## MyBatis 的逆向工程
 - 正向工程：先创建Java实体类，由框架负责根据实体类生成数据库表。Hibernate是支持正向工程的
 - 逆向工程：先创建数据库表，由框架负责根据数据库表，反向生成如下资源：
     - Java实体类
@@ -3051,8 +3058,8 @@ SqlSessionFactory 提供缓存管理，但默认二级缓存按 namespace 划分
     - Mapper映射文件
 <a id="section-54"></a>
 
-## 创建逆向工程的步骤
-### 添加依赖和插件
+### 创建逆向工程的步骤
+#### 添加依赖和插件
 ```xml
 <dependencies>
     <!-- See note 1 below. -->
@@ -3130,7 +3137,7 @@ SqlSessionFactory 提供缓存管理，但默认二级缓存按 namespace 划分
 10. 数据库连接池
 11. MySQL驱动
 
-### 创建 MyBatis 的核心配置文件
+#### 创建 MyBatis 的核心配置文件
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE configuration
@@ -3157,7 +3164,7 @@ SqlSessionFactory 提供缓存管理，但默认二级缓存按 namespace 划分
     </mappers>
 </configuration>
 ```
-### 创建逆向工程的配置文件
+#### 创建逆向工程的配置文件
 - Maven 插件默认读取 generatorConfig.xml，也可通过插件的 configurationFile 指定其他文件。下方的 replace-with-your-local-password 是占位值，运行前替换为自己的本机数据库密码；不要把真实密码提交到仓库。
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -3208,7 +3215,7 @@ SqlSessionFactory 提供缓存管理，但默认二级缓存按 namespace 划分
 7. tableName设置为*号，可以对应所有表，此时不写domainObjectName
 8. domainObjectName属性指定生成出来的实体类的类名
 
-### 执行 MBG 插件的 generate 目标
+#### 执行 MBG 插件的 generate 目标
 - ![](Resources/执行MBG插件的generate目标.png)
 - 如果出现报错：`Exception getting JDBC Driver`，可能是pom.xml中，数据库驱动配置错误
     - dependency中的驱动![](Resources/dependency中的驱动.png)
@@ -3217,8 +3224,8 @@ SqlSessionFactory 提供缓存管理，但默认二级缓存按 namespace 划分
 - 执行结果![](Resources/逆向执行结果.png)
 <a id="section-55"></a>
 
-## QBC
-### 查询
+### QBC
+#### 查询
 - `selectByExample`：按条件查询，需要传入一个example对象或者null；如果传入一个null，则表示没有条件，也就是查询所有数据
 - `example.createCriteria().xxx`：创建条件对象，通过andXXX方法为SQL添加查询添加，每个条件之间是and关系
 - `example.or().xxx`：将之前添加的条件通过or拼接其他条件
@@ -3246,7 +3253,7 @@ SqlSessionFactory 提供缓存管理，但默认二级缓存按 namespace 划分
 2. 或者did不为空
 
 ![](Resources/example测试结果.png)
-### 增改
+#### 增改
 - `updateByPrimaryKey`：通过主键进行数据修改，如果某一个值为null，也会将对应的字段改为null
     - `mapper.updateByPrimaryKey(new Emp(1,"admin",22,null,"456@qq.com",3));`
     - ![](Resources/增删改测试结果1.png)
@@ -3255,11 +3262,11 @@ SqlSessionFactory 提供缓存管理，但默认二级缓存按 namespace 划分
     - ![](Resources/增删改测试结果2.png)
 <a id="section-56"></a>
 
-# 分页插件
+## 分页插件
 <a id="section-57"></a>
 
-## 分页插件使用步骤
-### 添加依赖
+### 分页插件使用步骤
+#### 添加依赖
 ```xml
 <!-- https://mvnrepository.com/artifact/com.github.pagehelper/pagehelper -->
 <dependency>
@@ -3268,7 +3275,7 @@ SqlSessionFactory 提供缓存管理，但默认二级缓存按 namespace 划分
     <version>5.2.0</version>
 </dependency>
 ```
-### 配置分页插件
+#### 配置分页插件
 - 在MyBatis的核心配置文件（mybatis-config.xml）中配置插件
 - ![](Resources/配置分页插件.png)
 ```xml
@@ -3284,8 +3291,8 @@ SqlSessionFactory 提供缓存管理，但默认二级缓存按 namespace 划分
 
 <a id="section-58"></a>
 
-## 分页插件的使用
-### 开启分页功能
+### 分页插件的使用
+#### 开启分页功能
 - 在查询功能之前使用`PageHelper.startPage(int pageNum, int pageSize)`开启分页功能
     - pageNum：当前页的页码
     - pageSize：每页显示的条数
@@ -3310,8 +3317,8 @@ public void testPageHelper() throws IOException {
 
 
 ![](Resources/分页测试结果.png)
-### 分页相关数据
-#### 方法一：直接输出
+#### 分页相关数据
+##### 方法一：直接输出
 ```java
 @Test
 public void testPageHelper() throws IOException {
@@ -3338,7 +3345,7 @@ public void testPageHelper() throws IOException {
     ```
     Page{count=true, pageNum=1, pageSize=4, startRow=0, endRow=4, total=8, pages=2, reasonable=false, pageSizeZero=false}[Emp{eid=1, empName='admin', age=22, sex='男', email='456@qq.com', did=3}, Emp{eid=2, empName='admin2', age=22, sex='男', email='456@qq.com', did=3}, Emp{eid=3, empName='王五', age=12, sex='女', email='123@qq.com', did=3}, Emp{eid=4, empName='赵六', age=32, sex='男', email='123@qq.com', did=1}]
     ```
-#### 方法二使用 PageInfo
+##### 方法二使用 PageInfo
 - 在查询获取list集合之后，使用`PageInfo<T> pageInfo = new PageInfo<>(List<T> list, intnavigatePages)`获取分页相关数据
     - list：分页之后的数据
     - navigatePages：导航分页的页码数
@@ -3365,7 +3372,7 @@ public void testPageHelper() throws IOException {
     prePage=0, nextPage=2, isFirstPage=true, isLastPage=false, hasPreviousPage=false, hasNextPage=true, navigatePages=5, navigateFirstPage=1, navigateLastPage=2, navigatepageNums=[1, 2]}
     ```
 - 其中list中的数据等同于方法一中直接输出的page数据
-#### 常用数据：
+##### 常用数据：
 - pageNum：当前页的页码
 - pageSize：每页显示的条数
 - size：当前页显示的真实条数

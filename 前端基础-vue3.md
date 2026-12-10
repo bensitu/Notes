@@ -1542,7 +1542,7 @@ const name = useStorage("name", "")
 
 #### useRequest
 
-VueRequest 为返回 Promise 的服务函数管理 data、loading、error 等响应式状态，可配合 Axios、Fetch 或其他 Promise 服务使用，并不依赖 Axios。[官方数据请求说明](https://en.attojs.com/guide/documentation/dataFetching.html)。
+VueRequest 为返回 Promise 的服务函数管理 data、loading、error 等响应式状态，可配合 Axios、Fetch 或其他 Promise 服务使用，并不依赖 Axios。[VueRequest 项目文档](https://github.com/AttoJS/vue-request)。
 
 首先安装 vue-request
 

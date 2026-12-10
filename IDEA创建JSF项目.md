@@ -1,4 +1,4 @@
-# 一、用Glassfish部署JSF项目
+# 在 IntelliJ IDEA 中创建并部署 JSF 项目
 
 了解 JSF 项目如何加入依赖并部署，开发时检查容器与包名。
 
@@ -12,6 +12,7 @@
 
 **内容导航**
 
+- [一、用Glassfish部署JSF项目](#chapter-intro)
 - [1、下载glassfish](#section-1)
 - [2、配置glassfish环境变量](#section-2)
 - [3、修改jdk环境变量](#section-3)
@@ -29,10 +30,14 @@
 - [8、直接启动tomcat服务器，部署完成](#section-15)
 - [附加：在tomcat上部署从maven骨架创建的jsf项目](#section-16)
 
+<a id="chapter-intro"></a>
+
+## 一、用Glassfish部署JSF项目
+
 
 <a id="section-1"></a>
 
-## 1、下载glassfish
+### 1、下载glassfish
 
 本节截图来自 GlassFish 4/5、Java EE 和 JSF 2 的历史环境。复现时先确认所选 GlassFish 的 Java 与 Java EE 要求，不要混用 Jakarta Faces 3/4 的依赖。
 
@@ -56,13 +61,13 @@ https://javaee.github.io/glassfish/
 
 <a id="section-2"></a>
 
-## 2、配置glassfish环境变量
+### 2、配置glassfish环境变量
 
  将glassfish的bin目录添加到系统变量path中
 
 <a id="section-3"></a>
 
-## 3、修改jdk环境变量
+### 3、修改jdk环境变量
 
 将之前系统环境变量path里的jdk1.8的环境变量上移到第一个
 
@@ -70,7 +75,7 @@ https://javaee.github.io/glassfish/
 
 <a id="section-4"></a>
 
-## 4、测试glassfish是否可以正常启动
+### 4、测试glassfish是否可以正常启动
 
 在cmd里直接输入  asadmin start-domain ，出现下图所示即表明配置成功
 
@@ -80,7 +85,7 @@ https://javaee.github.io/glassfish/
 
 <a id="section-5"></a>
 
-## 5、在IDEA中创建一个JSF项目
+### 5、在IDEA中创建一个JSF项目
 
 1. 选择 java Enterprise, 点击next
 
@@ -208,7 +213,7 @@ https://javaee.github.io/glassfish/
 
 <a id="section-6"></a>
 
-## 6、问题：部分标签元素无法显示
+### 6、问题：部分标签元素无法显示
 
 1. 页面代码如图所示
 
@@ -317,29 +322,29 @@ https://javaee.github.io/glassfish/
 
 <a id="section-7"></a>
 
-# 二、用tomcat部署JSF项目
+## 二、用tomcat部署JSF项目
 
 <a id="section-8"></a>
 
-## 1、新建项目或者模块，选择普通java项目
+### 1、新建项目或者模块，选择普通java项目
 
 ![](Resources/JSF-IDEA16.png)
 
 <a id="section-9"></a>
 
-## 2、输入名字，finish
+### 2、输入名字，finish
 
 ![](Resources/JSF-IDEA17.png)
 
-<a id="section-10"></a>
+<a id="3右键新建的1项目选择添加框架支持"></a><a id="_3、右键新建的1项目，选择添加框架支持"></a><a id="section-10"></a>
 
-## 3、右键新建的项目，选择添加框架支持 :id=h-86ea7d65eaad
+### 3、右键新建的项目，选择添加框架支持 :id=h-86ea7d65eaad
 
 ![](Resources/JSF-IDEA18.png)
 
 <a id="section-11"></a>
 
-## 4、选择JSF，点击Use library，选择下面两个jar包
+### 4、选择JSF，点击Use library，选择下面两个jar包
 
 ![](Resources/JSF-IDEA19.png)
 
@@ -351,13 +356,13 @@ https://javaee.github.io/glassfish/
 
 <a id="section-12"></a>
 
-## 5、打开项目结构，点击构件，点右下角fix，选第一个
+### 5、打开项目结构，点击构件，点右下角fix，选第一个
 
 ![](Resources/JSF-IDEA22.png)
 
 <a id="section-13"></a>
 
-## 6、编辑运行环境，添加tomcat服务器，将项目工件添加进去，设置好路径
+### 6、编辑运行环境，添加tomcat服务器，将项目工件添加进去，设置好路径
 
 ![](Resources/JSF-IDEA23.png)
 
@@ -365,7 +370,7 @@ https://javaee.github.io/glassfish/
 
 <a id="section-14"></a>
 
-##  7、在web.xml中配置 默认启动页
+###  7、在web.xml中配置 默认启动页
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -390,13 +395,13 @@ https://javaee.github.io/glassfish/
 
 <a id="section-15"></a>
 
-## 8、直接启动tomcat服务器，部署完成
+### 8、直接启动tomcat服务器，部署完成
 
 ![](Resources/JSF-IDEA25.png)
 
 <a id="section-16"></a>
 
-# 附加：在tomcat上部署从maven骨架创建的jsf项目
+## 附加：在tomcat上部署从maven骨架创建的jsf项目
 
 Maven WAR 项目应在 POM 中加入与容器匹配的 Faces 实现依赖，由 Maven 打包到 WEB-INF/lib；不要再手动复制另一版本的相同 JAR。只有不使用 Maven 管理依赖的旧工件配置，才需要手工管理库。
 

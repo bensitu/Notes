@@ -75,7 +75,7 @@ npm test
 
 ## 真实接口与浏览器测试
 
-后端需要仍在本机 8080 运行。使用与后端一致的密码：
+保持本机 8080 的 Java 测试后端运行。另开 PowerShell，从仓库根目录执行以下命令，并将测试密码设为后端启动时的值。
 
 ```powershell
 Set-Location examples/react-taskboard
@@ -83,6 +83,8 @@ npx playwright install chromium
 $env:APP_PASSWORD = 'local-demo-change-me'
 npm run test:e2e
 ```
+
+本地运行时，Playwright 会复用 5174 端口上已运行的本例 React 开发服务器，端口空闲时会自动启动。CI 中请留出这个端口。
 
 流程使用真实 Java API 完成登录、创建、完成、退出和路由导航，不把服务器改成假成功。测试库与账号需要独立于生产；创建的测试记录不应写入真实用户环境。
 

@@ -33,9 +33,9 @@ SpringMVC 是隶属于 Spring 框架的一部分，主要是用来进行 Web 开
 对于 SpringMVC 我们主要学习如下内容:
 
 * SpringMVC 简介
-* ==请求与响应==
-* ==REST 风格==
-* ==SSM 整合(注解版)==
+* 请求与响应
+* REST 风格
+* SSM 整合(注解版)
 * 拦截器
 
 SpringMVC 是处于 Web 层的框架，所以其主要的作用就是用来接收前端发过来的请求和数据然后经过处理并将处理的结果响应给前端，所以如何处理请求和响应是 SpringMVC 中非常重要的一块内容。
@@ -46,10 +46,10 @@ SSM 整合是把咱们所学习的 SpringMVC+Spring+Mybatis 整合在一起来�
 
 对于 SpringMVC 的学习，最终要达成的目标:
 
-1. ==掌握基于 SpringMVC 获取请求参数和响应 json 数据操作==
-2. ==熟练应用基于 REST 风格的请求路径设置与参数传递==
+1. 掌握基于 SpringMVC 获取请求参数和响应 json 数据操作
+2. 熟练应用基于 REST 风格的请求路径设置与参数传递
 3. 能够根据实际业务建立前后端开发通信协议并进行实现
-4. ==基于 SSM 整合技术开发任意业务模块功能==
+4. 基于 SSM 整合技术开发任意业务模块功能
 
 <a id="section-1"></a>
 
@@ -84,7 +84,7 @@ SSM 整合是把咱们所学习的 SpringMVC+Spring+Mybatis 整合在一起来�
 
 * 在这个前后端分离示例中，后端返回数据，页面由前端渲染；Spring MVC 仍支持服务端模板视图
 * 示例选用 JSON 作为数据格式；异步请求也可以接收 HTML、文本或文件
-* SpringMVC==主要==负责的就是
+* SpringMVC主要负责的就是
   * controller如何接收请求和数据
   * 如何将请求和数据转发给业务层
   * 如何将响应数据转换成json发回到前端
@@ -122,13 +122,13 @@ SpringMVC的制作过程和上述流程几乎是一致的，具体的实现流�
 
 2.设置tomcat服务器，加载web工程(tomcat插件)
 
-3.导入坐标(==SpringMVC==+Servlet)
+3.导入坐标(SpringMVC+Servlet)
 
-4.定义处理请求的功能类(==UserController==)
+4.定义处理请求的功能类(UserController)
 
-5.==设置请求映射(配置映射关系)==
+5.设置请求映射(配置映射关系)
 
-6.==将SpringMVC设定加载到Tomcat容器中==
+6.将SpringMVC设定加载到Tomcat容器中
 
 ### 2.1 需求分析
 
@@ -191,7 +191,7 @@ SpringMVC的制作过程和上述流程几乎是一致的，具体的实现流�
 
 ```
 
-**说明:**servlet的坐标为什么需要添加`<scope>provided</scope>`?
+servlet的坐标为什么需要添加`<scope>provided</scope>`?
 
 * scope是maven中jar包依赖作用范围的描述，
 * 如果不设置默认是`compile`在在编译、运行、测试时均有效
@@ -455,7 +455,7 @@ controller、service和dao这些类都需要被容器管理成bean对象，那�
 
 从包结构来看的话，Spring已经多把SpringMVC的controller类也给扫描到，所以针对这个问题该如何解决，就是咱们接下来要学习的内容。
 
-概括的描述下咱们现在的问题就是==因为功能不同，如何避免Spring错误加载到SpringMVC的bean?==
+概括的描述下咱们现在的问题就是因为功能不同，如何避免Spring错误加载到SpringMVC的bean?
 
 #### 2.5.2 思路分析
 
@@ -680,7 +680,7 @@ public class App{
 
 ![1630462200947](Resources/1630462200947.png)
 
-==注意:测试的时候，需要把SpringMvcConfig配置类上的@ComponentScan注解注释掉，否则不会报错==
+注意:测试的时候，需要把SpringMvcConfig配置类上的@ComponentScan注解注释掉，否则不会报错
 
 出现问题的原因是，
 
@@ -792,13 +792,13 @@ public class ServletContainersInitConfig extends AbstractAnnotationConfigDispatc
 
 ![1630464783034](Resources/1630464783034.png)
 
-**注意:**第一次请求需要创建一个新的目录，后面就不需要创建新目录，直接保存到已经创建好的目录即可。
+第一次请求需要创建一个新的目录，后面就不需要创建新目录，直接保存到已经创建好的目录即可。
 
 <a id="section-4"></a>
 
 ## 4，请求与响应
 
-前面我们已经完成了入门案例相关的知识学习，接来了我们就需要针对SpringMVC相关的知识点进行系统的学习，之前我们提到过，SpringMVC是web层的框架，主要的作用是接收请求、接收数据、响应结果，所以这一章节是学习SpringMVC的==重点==内容，我们主要会讲解四部分内容:
+前面我们已经完成了入门案例相关的知识学习，接来了我们就需要针对SpringMVC相关的知识点进行系统的学习，之前我们提到过，SpringMVC是web层的框架，主要的作用是接收请求、接收数据、响应结果，所以这一章节是学习SpringMVC的重点内容，我们主要会讲解四部分内容:
 
 * 请求映射路径
 * 请求参数
@@ -1405,7 +1405,7 @@ public String pojoParam(User user){
 **注意:**
 
 * POJO参数接收，前端GET和POST发送请求数据的方式不变。
-* ==请求参数key的名称要和POJO中属性的名称一致，否则无法封装。==
+* 请求参数key的名称要和POJO中属性的名称一致，否则无法封装。
 
 #### 4.3.3 嵌套POJO类型参数
 
@@ -1456,7 +1456,7 @@ public String pojoParam(User user){
 
 **注意:**
 
-==请求参数key的名称要和POJO中属性的名称一致，否则无法封装==
+请求参数key的名称要和POJO中属性的名称一致，否则无法封装
 
 #### 4.3.4 数组类型参数
 
@@ -1547,7 +1547,7 @@ public String listParam(@RequestParam List<String> likes){
 
 ### 4.4 JSON数据传输参数
 
-前面我们说过，现在比较流行的开发方式为异步调用。前后台以异步方式进行交换，传输的数据使用的是==JSON==,所以前端如果发送的是JSON数据，后端该如何接收?
+前面我们说过，现在比较流行的开发方式为异步调用。前后台以异步方式进行交换，传输的数据使用的是JSON,所以前端如果发送的是JSON数据，后端该如何接收?
 
 对于JSON数据类型，我们常见的有三种:
 
@@ -1713,7 +1713,7 @@ SpringMVC接收JSON数据的实现步骤为:
 
 | 名称 | @EnableWebMvc             |
 | ---- | ------------------------- |
-| 类型 | ==配置类注解==            |
+| 类型 | 配置类注解            |
 | 位置 | SpringMVC配置类定义上方   |
 | 作用 | 开启SpringMVC多项辅助功能 |
 
@@ -1721,7 +1721,7 @@ SpringMVC接收JSON数据的实现步骤为:
 
 | 名称 | @RequestBody                                                 |
 | ---- | ------------------------------------------------------------ |
-| 类型 | ==形参注解==                                                 |
+| 类型 | 形参注解                                                 |
 | 位置 | SpringMVC控制器方法形参定义前面                              |
 | 作用 | 将请求中请求体所包含的数据传递给请求参数，此注解一个处理器方法只能使用一次 |
 
@@ -1802,7 +1802,7 @@ public String dataParam(Date date,Date date1) {
 
 发送请求和数据后，页面会报400，控制台会报出一个错误
 
-Resolved [org.springframework.web.method.annotation.==MethodArgumentTypeMismatchException==: Failed to convert value of type 'java.lang.String' to required type 'java.util.Date'; nested exception is org.springframework.core.convert.==ConversionFailedException==: Failed to convert from type [java.lang.String] to type [java.util.Date] for value '2088-08-08'; nested exception is java.lang.IllegalArgumentException]
+Resolved [org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Failed to convert value of type 'java.lang.String' to required type 'java.util.Date'; nested exception is org.springframework.core.convert.ConversionFailedException: Failed to convert from type [java.lang.String] to type [java.util.Date] for value '2088-08-08'; nested exception is java.lang.IllegalArgumentException]
 
 从错误信息可以看出，错误的原因是在将`2088-08-08`转换成日期类型的时候失败了，原因是SpringMVC默认支持的字符串转日期的格式为`yyyy/MM/dd`,而我们现在传递的不符合其默认格式，SpringMVC就无法进行格式转换，所以报错。
 
@@ -1857,7 +1857,7 @@ public String dataParam(Date date,
 
 | 名称     | @DateTimeFormat                 |
 | -------- | ------------------------------- |
-| 类型     | ==形参注解==                    |
+| 类型     | 形参注解                    |
 | 位置     | SpringMVC控制器方法形参前面     |
 | 作用     | 设定日期时间型数据格式          |
 | 相关属性 | pattern：指定日期时间格式字符串 |
@@ -2154,7 +2154,7 @@ public class UserController {
 }
 ```
 
-返回值为实体类对象，设置返回值为实体类类型，即可实现返回对应对象的json数据，需要依赖==@ResponseBody==注解和==@EnableWebMvc==注解
+返回值为实体类对象，设置返回值为实体类类型，即可实现返回对应对象的json数据，需要依赖@ResponseBody注解和@EnableWebMvc注解
 
 重新启动服务器，访问`http://localhost/toJsonPOJO`
 
@@ -2197,7 +2197,7 @@ public class UserController {
 
 | 名称     | @ResponseBody                                                |
 | -------- | ------------------------------------------------------------ |
-| 类型     | ==方法\类注解==                                              |
+| 类型     | 方法\类注解                                              |
 | 位置     | SpringMVC控制器方法定义上方和控制类上                        |
 | 作用     | 设置当前控制器返回值作为响应体,<br/>写在类上，该类的所有方法都有该注解功能 |
 | 相关属性 | 无；返回格式由 HttpMessageConverter 和响应 Content-Type 决定 |
@@ -2205,8 +2205,8 @@ public class UserController {
 **说明:**
 
 * 该注解可以写在类上或者方法上
-* 写在类上就是该类下的所有方法都有@ReponseBody功能
-* 当方法上有@ReponseBody注解后
+* 写在类上就是该类下的所有方法都有@ResponseBody功能
+* 当方法上有@ResponseBody注解后
   * 方法的返回值为字符串，会将其作为文本内容直接响应给前端
   * 方法的返回值为对象，会将对象转换成JSON响应给前端
 
@@ -2228,7 +2228,7 @@ public class UserController {
 
 ### 5.1 REST简介
 
-* ==REST==（Representational State Transfer），表现形式状态转换,它是一种软件架构==风格==
+* REST（Representational State Transfer），表现形式状态转换,它是一种软件架构风格
 
   当我们想表示一个网络资源的时候，可以使用两种方式:
 
@@ -2250,7 +2250,7 @@ public class UserController {
 
 但是我们的问题也随之而来了，一个相同的url地址即可以是新增也可以是修改或者查询，那么到底我们该如何区分该请求到底是什么操作呢?
 
-* 按照REST风格访问资源时使用==行为动作==区分对资源进行了何种操作
+* 按照REST风格访问资源时使用行为动作区分对资源进行了何种操作
   * `http://localhost/users`	查询全部用户信息 GET（查询）
   * `http://localhost/users/1`  查询指定用户信息 GET（查询）
   * `http://localhost/users`    添加用户信息    POST（新增/保存）
@@ -2266,7 +2266,7 @@ public class UserController {
 * 发送PUT请求是用来做修改
 * 发送DELETE请求是用来做删除
 
-但是==注意==:
+但是注意:
 
 * REST 是架构风格，CRUD 对应只是入门简化；但 HTTP 方法的安全性和幂等性有标准语义，不能任意打破。[HTTP 方法语义](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2)。
   * REST提供了对应的架构方式，按照这种架构设计项目可以降低开发的复杂性，提高系统的可伸缩性
@@ -2276,7 +2276,7 @@ public class UserController {
 
 清楚了什么是REST风格后，我们后期会经常提到一个概念叫`RESTful`，那什么又是RESTful呢?
 
-* 根据REST风格对资源进行访问称为==RESTful==。
+* 根据REST风格对资源进行访问称为RESTful。
 
 后期我们在进行开发的过程中，大多是都是遵从REST风格来访问我们的后台服务，所以可以说咱们以后都是基于RESTful来进行开发的。
 
@@ -2694,25 +2694,21 @@ public class UserController {
 
 RESTful入门案例，我们需要学习的内容如下:
 
-(1)设定Http请求动作(动词)
+指定方法和路径后，DELETE /users/42 会把 42 绑定到参数 id。下面的方法只回显 ID，便于观察映射结果。
 
-@RequestMapping(value="",==method== = RequestMethod.==POST|GET|PUT|DELETE==)
-
-(2)设定请求参数(路径变量)
-
-@RequestMapping(value="/users/=={id}==",method = RequestMethod.DELETE)
-
-@ReponseBody
-
-public String delete(==@PathVariable== Integer ==id==){
-
+```java
+@RequestMapping(value = "/users/{id}", method = RequestMethod.DELETE)
+@ResponseBody
+public String delete(@PathVariable("id") Integer id) {
+    return id.toString();
 }
+```
 
 #### 知识点1：@PathVariable
 
 | 名称 | @PathVariable                                                |
 | ---- | ------------------------------------------------------------ |
-| 类型 | ==形参注解==                                                 |
+| 类型 | 形参注解                                                 |
 | 位置 | SpringMVC控制器方法形参定义前面                              |
 | 作用 | 绑定路径参数与处理器方法形参间的关系，要求路径参数名与形参名一一对应 |
 
@@ -2729,7 +2725,7 @@ public String delete(==@PathVariable== Integer ==id==){
 
 ### 5.3 RESTful快速开发
 
-做完了RESTful的开发，你会发现==好麻烦==，麻烦在哪?
+做完了RESTful的开发，你会发现好麻烦，麻烦在哪?
 
 ![1630507339724](Resources/1630507339724.png)
 
@@ -2742,7 +2738,7 @@ public String delete(==@PathVariable== Integer ==id==){
 对于上面所提的这三个问题，具体该如何解决?
 
 ```java
-@RestController //@Controller + ReponseBody
+@RestController //@Controller + ResponseBody
 @RequestMapping("/books")
 public class BookController {
 
@@ -2809,7 +2805,7 @@ public class BookController {
 
 | 名称 | @RestController                                              |
 | ---- | ------------------------------------------------------------ |
-| 类型 | ==类注解==                                                   |
+| 类型 | 类注解                                                   |
 | 位置 | 基于SpringMVC的RESTful开发控制器类定义上方                   |
 | 作用 | 设置当前控制器类为RESTful风格，<br/>等同于@Controller与@ResponseBody两个注解组合功能 |
 
@@ -2817,7 +2813,7 @@ public class BookController {
 
 | 名称     | @GetMapping @PostMapping @PutMapping @DeleteMapping          |
 | -------- | ------------------------------------------------------------ |
-| 类型     | ==方法注解==                                                 |
+| 类型     | 方法注解                                                 |
 | 位置     | 基于SpringMVC的RESTful开发控制器方法定义上方                 |
 | 作用     | 设置当前控制器方法请求访问路径与请求动作，每种对应一个请求动作，<br/>例如@GetMapping对应GET请求 |
 | 相关属性 | value（默认）：请求访问路径                                  |
@@ -2834,7 +2830,7 @@ public class BookController {
 
 ![1630508367105](Resources/1630508367105.png)
 
-**说明:**此次案例的重点是在SpringMVC中如何使用RESTful实现前后台交互，所以本案例并没有和数据库进行交互，所有数据使用`假`数据来完成开发。
+此次案例的重点是在SpringMVC中如何使用RESTful实现前后台交互，所以本案例并没有和数据库进行交互，所有数据使用`假`数据来完成开发。
 
 步骤分析:
 

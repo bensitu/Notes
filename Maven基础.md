@@ -78,9 +78,9 @@ Maven 坐标的组成部分：
 
 ## Maven 安装配置
 
-**Maven 官网地址：**https://maven.apache.org/
+[Apache Maven 官网](https://maven.apache.org/)
 
-**下载地址：**https://maven.apache.org/download.cgi
+[下载 Apache Maven](https://maven.apache.org/download.cgi)
 
 
 ### **配置本地仓库**
@@ -323,4 +323,4 @@ pluginManagement 只提供插件默认配置；要在生命周期自动执行，
 
 ## **Maven 坐标查询网址**
 
-https://mvnrepository.com/
+在 [Maven Central](https://central.sonatype.com/) 搜索 `junit:junit:4.13.2`。打开对应版本的条目，选择 Maven，核对依赖片段中的 groupId、artifactId 和 version。

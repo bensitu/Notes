@@ -110,6 +110,8 @@ uv run --locked python -m task_tools.mongo_demo
 
 ## 提交前的检查
 
+以下两组命令分别从仓库根目录执行。运行浏览器测试时，保持路线 A 的 Java 后端在 8080 运行。
+
 ```powershell
 Set-Location examples/taskboard/backend
 mvn -B -ntp verify
@@ -123,10 +125,11 @@ npm ci
 npm test
 npm run build
 npx playwright install chromium
+$env:APP_PASSWORD = 'local-demo-change-me'
 npm run test:e2e
 ```
 
-端到端测试需要 Java 后端仍在 8080 运行，APP_PASSWORD 与后端相同。Playwright 自动启动前端开发服务器；运行后确认没有误连其他应用。
+测试终端的 APP_PASSWORD 要与后端启动时的值一致。本地运行时，Playwright 会复用 5173 端口上已运行的本例 Vue 开发服务器，端口空闲时会自动启动。CI 中请留出这个端口。
 
 Python 检查见前面的命令。容器配置检查不需要引擎，但容器的启动、Nginx 配置与数据持久化验证需要引擎。
 

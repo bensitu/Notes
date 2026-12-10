@@ -30,14 +30,19 @@ npm run dev
 
 ## 检查
 
+保持 8080 的测试后端运行，另开 PowerShell 从仓库根目录执行。将测试密码设为后端启动时的值。
+
 ```powershell
+Set-Location examples/react-taskboard
+npm ci
 npm test
 npm run build
 npx playwright install chromium
+$env:APP_PASSWORD = 'local-demo-change-me'
 npm run test:e2e
 ```
 
-浏览器测试依赖正在运行的真实后端，APP_PASSWORD 与后端一致。测试自行启动 5174 的前端服务。生产部署需要 SPA 回退与实际 API 代理，不能只复制开发代理配置。
+本地运行时，Playwright 会复用 5174 端口上已运行的本例 React 开发服务器，端口空闲时会自动启动。CI 中请留出这个端口。 生产部署还需要配置 SPA 回退和 API 代理。
 
 ## 文档与验证范围
 

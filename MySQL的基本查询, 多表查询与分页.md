@@ -1,4 +1,4 @@
-# MySQL 基础查询
+# MySQL 查询、排序、分页与联表
 
 查 SELECT、去重、排序、连接、子查询和分页写法。
 
@@ -10,6 +10,7 @@
 
 **内容导航**
 
+- [MySQL 基础查询](#chapter-intro)
 - [基本的 SELECT 语句](#section-1)
 - [排序数据](#section-2)
 - [排序规则](#section-3)
@@ -18,10 +19,14 @@
 - [拓展](#section-6)
 - [MySQL 多表查询](#section-7)
 
+<a id="chapter-intro"></a>
+
+## MySQL 基础查询
+
 
 <a id="section-1"></a>
 
-## 基本的 SELECT 语句
+### 基本的 SELECT 语句
 
 **SELECT … FROM ...**
 
@@ -50,7 +55,7 @@ FROM departments;
 MySQL 的 SQL 关键字不区分大小写，因此 SELECT 和 select 等效；数据库名、表名的大小写规则受平台和配置影响，字符串比较还取决于字符排序规则，不能把整条 SQL 都视为不区分大小写。
 
 
-### 列的别名
+#### 列的别名
 
 **... AS name**
 
@@ -77,7 +82,7 @@ FROM employees;
 ```
 
 
-### 去除重复行
+#### 去除重复行
 
 默认情况下，查询会返回全部行，包括重复行。在SELECT语句中使用关键字DISTINCT去除重复行。
 
@@ -99,7 +104,7 @@ FROM employees;
 > 2. DISTINCT 对所选列的整个组合去重。例如 (department_id, salary) 相同的两行才会合并。结果行数取决于当前数据，不能解释为部门数量；只想统计不同部门时，仅选择 DISTINCT department_id。
 
 
-### 空值参与运算
+#### 空值参与运算
 
 NULL 表示缺少或未知的值。普通算术运算和比较通常会得到 NULL；IS NULL、NULL 安全相等运算符 <=>、COALESCE，以及部分逻辑运算有自己的规则，不能概括为所有运算都返回 NULL。
 
@@ -112,7 +117,7 @@ FROM employees;
 在 MySQL 里面， 空值不等于空字符串。一个空字符串的长度是 0，而LENGTH(NULL) 的结果是 NULL。而且，在 MySQL 里面，空值是占用空间的。null不等同于0、’ ’ 以及’null’.
 
 
-### 着重号
+#### 着重号
 
 **使用一对 ` 包起来。**
 
@@ -132,7 +137,7 @@ SELECT * FROM `ORDER`;
 要保证表中的字段、表名等没有和保留字、数据库系统或常用方法冲突。如果真的相同，请在SQL语句中使用一对``（着重号）引起来。
 
 
-### 查询常数
+#### 查询常数
 
 SELECT 查询还可以对常数进行查询。对的，就是在 SELECT 查询结果中增加一列固定的常数列。这列的取值是我们指定的，而不是从数据表中动态取出的。
 你可能会问为什么我们还要对常数进行查询呢？
@@ -144,7 +149,7 @@ FROM employees;
 ```
 
 
-### 显示表结构
+#### 显示表结构
 
 使用DESCRIBE 或 DESC 命令，表示表结构。
 
@@ -162,7 +167,7 @@ Default：列的默认值；详细定义可查看 SHOW CREATE TABLE。
 Extra：附加信息，例如 auto_increment 或生成列信息。
 
 
-### 查询过滤
+#### 查询过滤
 
 语法：
 
@@ -187,13 +192,13 @@ SELECT employee_id, last_name, job_id, department_id FROM employees WHERE depart
 
 <a id="section-2"></a>
 
-# 排序数据
+## 排序数据
 
 <a id="section-3"></a>
 
-## 排序规则
+### 排序规则
 
-### 单次排序
+#### 单次排序
 
 使用 ORDER BY 子句排序:
 
@@ -209,7 +214,7 @@ FROM employees ORDER BY hire_date ;
 ```
 
 
-### 多次排序
+#### 多次排序
 
 - 普通 SELECT 可以按未选出的列排序；使用 DISTINCT 或集合运算时有额外限制，不能直接套用。
 - 在对多列进行排序的时候，首先排序的第一列必须有相同的列值，才会对第二列进行排序。如果第一列数据中所有值都是唯一的，将不再对第二列进行排序。
@@ -222,11 +227,11 @@ FROM employees ORDER BY department_id, salary DESC;
 
 <a id="section-4"></a>
 
-# 分页
+## 分页
 
 <a id="section-5"></a>
 
-## 分页原理
+### 分页原理
 
 所谓分页显示，就是将数据库中的结果集，一段一段显示出来需要的条件。
 
@@ -261,7 +266,7 @@ SELECT * FROM employees ORDER BY employee_id LIMIT 20, 10;
 
 <a id="section-6"></a>
 
-## 拓展
+### 拓展
 
 不同 DBMS 的行数限制语法可能不同。MySQL、PostgreSQL、MariaDB 和 SQLite 支持 LIMIT，普通查询中通常位于 ORDER BY 之后；锁定子句等特殊情况的完整顺序应查对应产品文档。
 
@@ -288,7 +293,7 @@ SELECT * FROM employees ORDER BY employee_id LIMIT 20, 10;
 
 <a id="section-7"></a>
 
-# MySQL 多表查询
+## MySQL 多表查询
 
 ### 等值连接
 

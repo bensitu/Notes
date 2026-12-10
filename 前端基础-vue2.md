@@ -386,8 +386,8 @@ import axios from 'axios'
 
 * config - 选项对象、例如查询参数、请求头...
 * data - 请求体数据、最常见的是 json 格式数据
-* get、head 请求无法携带请求体，这应当是浏览器的限制所致（xhr、fetch api 均有限制）
-* options、delete 请求可以通过 config 中的 data 携带请求体
+* 浏览器中用 `params` 传递 GET 和 HEAD 的查询条件。XHR 会忽略这两种方法的请求体，Fetch 会拒绝带请求体的这两种请求。
+* DELETE 通常在 URL 中指定要删除的资源。只有服务端明确约定了请求体的用途时才传 `data`。[HTTP 方法语义](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.5)
 
 
 例子

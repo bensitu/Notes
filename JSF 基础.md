@@ -1,4 +1,4 @@
-# JavaServer Faces 基本概念
+# JSF 基础
 
 理解组件树、六阶段生命周期和 Bean 作用域，避免提交后数据未更新。
 
@@ -10,6 +10,7 @@
 
 **内容导航**
 
+- [JavaServer Faces 基本概念](#chapter-intro)
 - [一、JSF 生命周期](#section-1)
 - [二、JSF 托管 Bean](#section-2)
 - [JSF 用户界面组件](#section-3)
@@ -18,6 +19,10 @@
 - [访问图片文件](#section-6)
 - [访问 CSS 文件](#section-7)
 - [访问 JavaScript 文件](#section-8)
+
+<a id="chapter-intro"></a>
+
+## JavaServer Faces 基本概念
 
 
 **JSF(JavaServer Faces)** 它是一个基于服务器端组件的用户界面框架。 它用于开发 Web 应用程序。 它提供了一个定义良好的编程模型，由丰富的 API 和标签库组成。本文讲解 JSF 2.x，使用 Facelets 作为默认视图技术。JSF 后来更名为 Jakarta Faces；这里的 javax 示例不能直接当作 Faces 3/4 的代码。 它是用 Java 编写的。
@@ -41,7 +46,7 @@ JSF提供内置的AJAX支持。 因此，您可以将应用程序请求提交到
 
 <a id="section-1"></a>
 
-## 一、JSF 生命周期
+### 一、JSF 生命周期
 
 生命周期是一次 Faces 请求从进入服务器到生成响应的处理顺序。页面由组件树表示，例如表单中有输入框和按钮。组件树是服务器端的对象结构，不等于浏览器中的 DOM。
 
@@ -58,7 +63,7 @@ JSF提供内置的AJAX支持。 因此，您可以将应用程序请求提交到
 
 “执行阶段”是前五个阶段的总称；“渲染阶段”是第六个阶段，不能把渲染响应同时列为两个不同的处理阶段。
 
-### 提前结束与局部请求
+#### 提前结束与局部请求
 
 - 调用 `FacesContext.getCurrentInstance().renderResponse()`，会在当前阶段完成后跳到渲染响应。它并不是“跳过渲染”。
 - 调用 `responseComplete()`，表示响应已经由应用处理，例如完成重定向；Faces 不再继续生成通常的页面响应。
@@ -69,7 +74,7 @@ JSF提供内置的AJAX支持。 因此，您可以将应用程序请求提交到
 
 <a id="section-2"></a>
 
-## 二、JSF 托管 Bean
+### 二、JSF 托管 Bean
 
 托管 bean 它是一个纯 Java 类，它包含一组属性和一组`getter`，`setter`方法。
 
@@ -103,7 +108,7 @@ public class User {
 - 通过使用注释。
 
 
-### 1. 通过 XML 文件配置托管 Bean
+#### 1. 通过 XML 文件配置托管 Bean
 
 以下代码显示如何使用JSF管理的bean进行注册:
 
@@ -125,7 +130,7 @@ public class User {
 在上面的例子中，我们列出了`bean-name`，`bean-class`和`bean-scope`。 所以，它可以在项目中访问。
 
 
-### 2. 使用注释配置托管 Bean
+#### 2. 使用注释配置托管 Bean
 
 以下代码显示了如何使用注解来注册 JSF 托管的 bean:
 
@@ -181,7 +186,7 @@ public class User implements Serializable {
 JSF 是一个简单的静态依赖注入(DI)框架。 @ManagedProperty 注释标记被托管的 bean 的属性以注入另一个受托管的 Bean。
 
 
-### 3. 急切管理 Bean
+#### 3. 急切管理 Bean
 
 托管`bean`默认是懒惰的。 这意味着，只有在从应用程序发出请求时才会去实例化 bean。
 
@@ -195,7 +200,7 @@ JSF 是一个简单的静态依赖注入(DI)框架。 @ManagedProperty 注释标
 
 <a id="section-3"></a>
 
-# JSF 用户界面组件
+## JSF 用户界面组件
 
 JSF HTML标签库表示HTML表单组件和其他基本HTML元素，用于显示或接受来自用户的数据。 JSF表单在提交表单后将此数据发送到服务器。
 
@@ -241,7 +246,7 @@ JSF HTML标签库表示HTML表单组件和其他基本HTML元素，用于显示�
 
 <a id="section-4"></a>
 
-## JSF UI 组件示例
+### JSF UI 组件示例
 
 1. 创建用户注册表
 
@@ -357,7 +362,7 @@ Response.xhtml
 
 <a id="section-5"></a>
 
-# JSF Web 资源
+## JSF Web 资源
 
 JSF Web 资源是在 Web 应用程序中正确呈现所需的资源。它包括图像，脚本(JS)文件和任何用户创建的组件库。
 
@@ -405,7 +410,7 @@ root:project
 
 <a id="section-6"></a>
 
-## 访问图片文件
+### 访问图片文件
 
 JSF提供`<h:graphicImage />`标签来访问Web应用程序中的图片文件。 在以下示例中，首先我们创建了一个名为`images`的资源和子文件夹。 创建文件夹后，现在，您可以编写如下代码。
 
@@ -425,7 +430,7 @@ JSF提供`<h:graphicImage />`标签来访问Web应用程序中的图片文件。
 
 <a id="section-7"></a>
 
-## 访问 CSS 文件
+### 访问 CSS 文件
 
 本例给 `<h:outputStylesheet>` 指定了名为 css 的资源库，所以它会查找 resources/css/test.css。若将文件直接放在 resources/test.css，可省略 library 属性并保留相同的 name。
 
@@ -456,7 +461,7 @@ text-align: center;
 
 <a id="section-8"></a>
 
-## 访问 JavaScript 文件
+### 访问 JavaScript 文件
 
 `<h:outputScript>`标签用于访问Web应用程序中的JavaScript文件。
 

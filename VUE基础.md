@@ -71,11 +71,11 @@
 
 <a id="section-1"></a>
 
-# 1. vue基础知识和原理
+## 1. vue基础知识和原理
 
 <a id="section-2"></a>
 
-## 1.1 初识Vue
+### 1.1 初识Vue
 
 * 想让Vue工作，就必须创建一个Vue实例，且要传入一个配置对象
 * demo容器里的代码依然符合html规范，只不过混入了一些特殊的Vue语法
@@ -119,7 +119,7 @@
 
 <a id="section-3"></a>
 
-## 1.2 模板语法
+### 1.2 模板语法
 
 Vue模板语法有2大类:
 
@@ -170,7 +170,7 @@ Vue模板语法有2大类:
 
 <a id="section-4"></a>
 
-## 1.3 数据绑定
+### 1.3 数据绑定
 
 Vue中有2种数据绑定的方式：
 
@@ -216,7 +216,7 @@ Vue中有2种数据绑定的方式：
 
 <a id="section-5"></a>
 
-## 1.4 el与data的两种写法
+### 1.4 el与data的两种写法
 
 el有2种写法
 
@@ -282,7 +282,7 @@ data有2种写法
 
 <a id="section-6"></a>
 
-## 1.5 Vue中的MVVM
+### 1.5 Vue中的MVVM
 
 * M：模型(Model) ：data中的数据
 * V：视图(View) ：模板代码
@@ -291,7 +291,7 @@ data有2种写法
 
 <a id="section-7"></a>
 
-## 1.6 数据代理
+### 1.6 数据代理
 
 > 了解数据代理需要js的一些知识：Object.defineProperty()，属性标志，属性描述符，getter，setter。。。
 
@@ -336,7 +336,7 @@ console.log(descriptor)
 
 > 打印结果
 
-![在这里插入图片描述](Resources/vue2/09b4bf67bb7843388fecd7da1572901f.png)
+![控制台展开属性描述符，显示 John 及可写、可枚举和可配置三个标志。](Resources/vue2/09b4bf67bb7843388fecd7da1572901f.png)
 
 
 **Object.defineProperty**(obj, prop, descriptor)
@@ -530,7 +530,7 @@ Object.defineProperty(obj2, 'x', {
 
 我们在控制台打印 new 出来的 vm
 
-![在这里插入图片描述](Resources/vue2/ea14682958924e37bf950f3960ee998e.png)
+![Vue 实例上的 name 和 address 可直接展开查看。](Resources/vue2/ea14682958924e37bf950f3960ee998e.png)
 
 
 可以看到，写在配置项中的 data 数据被 绑定到了 vm 对象上，我先来讲结果，是 Vue 将 _data 中的 name，address 数据 代理到 vm 本身上。
@@ -539,7 +539,7 @@ Object.defineProperty(obj2, 'x', {
 
 先来解释下_data 是啥， _data 就是 vm 身上的 _data 属性，就是下图那个
 
-![在这里插入图片描述](Resources/vue2/bc4efbf50f414b1a9c1db2ff3581d228.png)
+![Vue 实例的 _data 属性指向经过观察的数据对象。](Resources/vue2/bc4efbf50f414b1a9c1db2ff3581d228.png)
 
 
 这个 _data 是从哪来的？
@@ -586,7 +586,7 @@ new Vue 时， Vue 通过一系列处理， 将匹配项上的 data 数据绑定
 1. 我们在Vue 初始化的配置项中写了 data 属性。
 
 
-![在这里插入图片描述](Resources/vue2/e0051173ac224b408d037fda33de6410.png)
+![控制台比较 vm._data 与传入的 data，结果为 true。](Resources/vue2/e0051173ac224b408d037fda33de6410.png)
 
 
 > 打印结果为true，说明两者就是同一个
@@ -594,7 +594,7 @@ new Vue 时， Vue 通过一系列处理， 将匹配项上的 data 数据绑定
 
 好了，再回到数据代理上来，将 **vm._data** 中的值，再代理到 vm 本身上来，用vm.name 代替 **vm._data.name**。这就是 Vue 的数据代理
 
-![在这里插入图片描述](Resources/vue2/66b4020fbc5143aa8ddf3f6fd86af0ea.png)
+![通过 vm 和 vm._data 读取学校名称与地址，两组值分别相等。](Resources/vue2/66b4020fbc5143aa8ddf3f6fd86af0ea.png)
 
 
 这一切都是通过 Object.defineProperty() 来完成的，我来模拟一下这个过程
@@ -618,12 +618,12 @@ Object.defineProperty(vm, 'name', {
 
 来个尚硅谷张天禹老师做的图（非常推荐去看他的课，讲的非常好）
 
-![在这里插入图片描述](Resources/vue2/8ccad88c5e40497587dadb3db07e1821.png)
+![Vue 2 将实例上的属性访问转交给 _data 中的同名字段。](Resources/vue2/8ccad88c5e40497587dadb3db07e1821.png)
 
 
 <a id="section-8"></a>
 
-## 1.7 事件处理
+### 1.7 事件处理
 
 事件的基本使用：
 
@@ -713,7 +713,7 @@ Object.defineProperty(vm, 'name', {
 
 <a id="section-9"></a>
 
-## 1.8 键盘事件
+### 1.8 键盘事件
 
 键盘事件语法糖：@keydown，@keyup
 
@@ -756,7 +756,7 @@ Vue中常用的按键别名：
 
 <a id="section-10"></a>
 
-## 1.9 计算属性
+### 1.9 计算属性
 
 * 定义：要用的属性不存在，要通过已有属性计算得来
 * 原理：底层借助了Object.defineProperty方法提供的getter和setter
@@ -817,7 +817,7 @@ Vue中常用的按键别名：
 5. 可以主动在控制台修改fullName来查看情况
 
 
-![在这里插入图片描述](Resources/vue2/0acfc64ee54d44418ff0a2750a6c4ffd.png)
+![控制台给 fullName 赋值后，页面上的姓、名和全名随之变化。](Resources/vue2/0acfc64ee54d44418ff0a2750a6c4ffd.png)
 
 
 > 计算属性简写
@@ -854,7 +854,7 @@ Vue中常用的按键别名：
 
 <a id="section-11"></a>
 
-## 1.10 监视属性
+### 1.10 监视属性
 
 监视属性watch：
 
@@ -1012,7 +1012,7 @@ Vue中常用的按键别名：
 5. 监视多级结构中所有属性的变化
 
 
-![在这里插入图片描述](Resources/vue2/b5a0d88990404a5e90bea2788788ec39.png)
+![修改嵌套属性后，页面显示 200，控制台记录了 numbers 的变化。](Resources/vue2/b5a0d88990404a5e90bea2788788ec39.png)
 
 
 > 监视属性简写
@@ -1109,9 +1109,9 @@ Vue中常用的按键别名：
 
 <a id="section-12"></a>
 
-## 1.11 绑定样式
+### 1.11 绑定样式
 
-### **class样式**
+#### **class样式**
 
 写法：:class="xxx"，xxx 可以是字符串、对象或数组。
 
@@ -1231,7 +1231,7 @@ Vue中常用的按键别名：
 2. 绑定class样式--对象写法，适用于：要绑定的样式个数确定、名字也确定，但要动态决定用不用
 
 
-### **style样式**
+#### **style样式**
 
 有两种写法，对象写法，数组写法
 
@@ -1298,9 +1298,9 @@ Vue中常用的按键别名：
 
 <a id="section-13"></a>
 
-## 1.12 条件渲染
+### 1.12 条件渲染
 
-### v-if
+#### v-if
 
 * 写法：
 
@@ -1370,7 +1370,7 @@ Vue中常用的按键别名：
 6. 这里的思想就像事件代理的使用
 
 
-### **v-show**
+#### **v-show**
 
 * 写法：v-show="表达式"
 * 适用于：切换频率较高的场景
@@ -1398,9 +1398,9 @@ Vue中常用的按键别名：
 
 <a id="section-14"></a>
 
-## 1.13 列表渲染
+### 1.13 列表渲染
 
-### v-for指令
+#### v-for指令
 
 * 用于展示列表数据
 * 语法：v-for="(item, index) in xxx" :key="yyy"
@@ -1470,7 +1470,7 @@ Vue中常用的按键别名：
 4. 遍历指定次数
 
 
-### **key的原理**
+#### **key的原理**
 
 vue中的key有什么作用？（key的内部原理）
 
@@ -1488,17 +1488,17 @@ key是虚拟dom的标识。
 
 先来点预备的知识：啥是真实 DOM？真实 DOM 和 虚拟 DOM 有啥区别？如何用代码展现真实 DOM 和 虚拟 DOM
 
-#### 真实`DOM`和其解析流程
+##### 真实`DOM`和其解析流程
 
 这里参考超级英雄大佬：https://juejin.cn/post/6844903895467032589
 
 `webkit` 渲染引擎工作流程图
 
-![img](Resources/vue2/b32d88931ee775d57b382d7585de3ad8.png)
+![WebKit 示意图中，DOM 树与样式规则汇合生成渲染树，再经过布局、绘制和显示。](Resources/vue2/b32d88931ee775d57b382d7585de3ad8.png)
 
 > 中文版
 
-![img](Resources/vue2/cd1757feee540ef20c50b81af16d75ca.jpg)
+![中文版渲染流程图，HTML 与 CSS 分别解析后，共同决定页面的布局和绘制。](Resources/vue2/cd1757feee540ef20c50b81af16d75ca.jpg)
 
 
  所有的浏览器渲染引擎工作流程大致分为5步：创建 `DOM` 树 —> 创建 `Style Rules` -> 构建 `Render` 树 —> 布局 `Layout` -—> 绘制 `Painting`。
@@ -1529,7 +1529,7 @@ key是虚拟dom的标识。
 
 **3、`CSS` 的解析注意点？** `CSS` 的解析是从右往左逆向解析的，嵌套标签越多，解析越慢。
 
-**4、`JS` 操作真实 `DOM` 的代价？**传统DOM结构操作方式对性能的影响很大，原因是频繁操作DOM结构操作会引起页面的重排(reflow)和重绘(repaint)，浏览器不得不频繁地计算布局，重新排列和绘制页面元素，导致浏览器产生巨大的性能开销。直接操作真实`DOM`的性能特别差，我们可以来演示一遍。
+比较两种更新方式。第一段循环反复写入同一个 DOM 元素，第二段先在内存中计算，最后只写入一次。打开控制台比较两段循环的耗时。
 
 ```html
 <div id="app"></div>
@@ -1561,22 +1561,20 @@ key是虚拟dom的标识。
 
 1. 获取 DIV 元素
 2. 真实 DOM 操作
-3. 虚拟 DOM 操作
+3. 一次写入计算好的最终值
 
 
-![在这里插入图片描述](Resources/vue2/0740cb16f1354358bed6ef638b90ebfe.png)
+![控制台列出两种更新方式在本次演示中的计时结果。](Resources/vue2/0740cb16f1354358bed6ef638b90ebfe.png)
 
 
->从结果中可以看出，操作真实 DOM 的性能是非常差的，所以我们要尽可能的复用，减少 DOM 操作。
+> 两次循环的差异是写入 DOM 的次数。这个例子可以用来观察重复写入的开销，两段代码都没有调用 Vue 的渲染器。
 
 
-#### **虚拟 DOM 的好处**
+##### **虚拟 DOM 的好处**
 
-    虚拟 `DOM` 就是为了解决浏览器性能问题而被设计出来的。如前，若一次操作中有 10 次更新 `DOM` 的动作，虚拟 `DOM` 不会立即操作 `DOM`，而是将这 10 次更新的 `diff` 内容保存到本地一个 `JS` 对象中，最终将这个 `JS` 对象一次性 `attch` 到 `DOM` 树上，再进行后续操作，避免大量无谓的计算量。所以，用 `JS` 对象模拟 `DOM` 节点的好处是，页面的更新可以先全部反映在 `JS` 对象(虚拟 `DOM` )上，操作内存中的 `JS` 对象的速度显然要更快，等更新完成后，再将最终的 `JS` 对象映射成真实的 `DOM`，交由浏览器去绘制。
+Vue 2 的渲染函数会生成一棵虚拟节点树。数据变化后，Vue 比较新旧节点，再把所需的变化应用到真实 DOM。稳定的 key 让 Vue 能识别列表中同一条记录。
 
-    虽然这一个虚拟 DOM 带来的一个优势，但并不是全部。虚拟 DOM 最大的优势在于抽象了原本的渲染过程，实现了跨平台的能力，而不仅仅局限于浏览器的 DOM，可以是安卓和 IOS 的原生组件，可以是近期很火热的小程序，也可以是各种GUI。
-
-    回到最开始的问题，虚拟 DOM 到底是什么，说简单点，就是一个普通的 JavaScript 对象，包含了 `tag`、`props`、`children` 三个属性。
+下面用 `tag`、`props` 和 `children` 写一个简化节点，观察它如何生成页面元素。[Vue 2 渲染函数](https://v2.vuejs.org/v2/guide/render-function.html)
 
 > 接下来我们手动实现下 虚拟 DOM。
 >
@@ -1589,7 +1587,7 @@ key是虚拟dom的标识。
 
 **算法实现**
 
-**（1）**用 JS 对象模拟 DOM 树：
+（1）用 JS 对象模拟 DOM 树：
 
 ```html
 <div id="virtual-dom">
@@ -1643,10 +1641,10 @@ let ul = el('div', { id: 'Virtual DOM' }, [
 
 现在 `ul` 就是我们用 `JavaScript` 对象表示的 `DOM` 结构，我们输出查看 `ul` 对应的数据结构如下：
 
-![在这里插入图片描述](Resources/vue2/9fb2a6336a61477c8ea39677716d1f52.png)
+![控制台展开 Element 对象，可看到 tagName、props 和 children。](Resources/vue2/9fb2a6336a61477c8ea39677716d1f52.png)
 
 
-**（2）**将用 js 对象表示的虚拟 DOM 转换成真实 DOM：需要用到 js 原生操作 DOM 的方法。
+（2）将用 js 对象表示的虚拟 DOM 转换成真实 DOM：需要用到 js 原生操作 DOM 的方法。
 
 ```js
 /* See note 1 below. */
@@ -1694,7 +1692,7 @@ document.body.appendChild(ulRoot);
 
 这样，页面 `body` 里面就有真正的 `DOM` 结构，效果如下图所示：
 
-![在这里插入图片描述](Resources/vue2/41bf566f214f4c1f943b9a3dddfc6f19.png)
+![页面显示三条列表项，开发者工具展示对应的 ul 和 li 节点。](Resources/vue2/41bf566f214f4c1f943b9a3dddfc6f19.png)
 
 
 > 我们知道虚拟 DOM 的好处和虚拟 DOM 的实现后就要讲讲 key 的作用了。
@@ -1769,7 +1767,7 @@ document.body.appendChild(ulRoot);
 7. 如果是文本，就构建文本节点
 
 
-#### **虚拟DOM中key的作用**
+##### **虚拟DOM中key的作用**
 
 key是虚拟DOM对象的标识，当数据发生变化时，Vue会根据【新数据】生成【新的虚拟DOM】, 随后Vue进行【新虚拟DOM】与【旧虚拟DOM】的差异比较，比较规则如下：
 
@@ -1783,7 +1781,7 @@ key是虚拟DOM对象的标识，当数据发生变化时，Vue会根据【新�
 > 好了，我们知道了最简单的key的原理，如果要继续研究下去就要涉及到vue的核心之一-Diff算法，后面会详细介绍。
 
 
-### 用index作为key可能会引发的问题：
+#### 用index作为key可能会引发的问题：
 
 **若对数据进行：逆序添加、逆序删除等破坏顺序操作：**
 
@@ -1856,7 +1854,7 @@ persons: [
 
 **将虚拟 DOM 转为 真实 DOM**
 
-![在这里插入图片描述](Resources/vue2/ac320c177da8496785f7b94e54dd938a.png)
+![插入新成员前，三行人员各自对应一个输入框。](Resources/vue2/ac320c177da8496785f7b94e54dd938a.png)
 
 
 `this.persons.unshift({ id: '004', name: '老刘', age: 40 })`
@@ -1887,14 +1885,14 @@ persons: [
 
 **将虚拟 DOM 转为 真实 DOM**
 
-![在这里插入图片描述](Resources/vue2/2ec092bf1dca430c9d9b7bf932587501.png)
+![在列表开头加入老刘后，原来的三行依次下移。](Resources/vue2/2ec092bf1dca430c9d9b7bf932587501.png)
 
 
 使用 index 作为 key 时，Vue 会按位置复用已有节点，更新其内容，并在需要时增加或删除节点；不等于所有节点重新创建。重新排序后，输入框状态和子组件内部状态可能跟随位置，而不是跟随原数据，因此优先使用稳定且唯一的业务 ID。
 
 > 来张尚硅谷的图
 
-![在这里插入图片描述](Resources/vue2/ec80a7ae139642d09d70e77ca37e0a52.png)
+![以数组下标为 key 时，在开头插入记录后，相同的 key 指向了不同的人。](Resources/vue2/ec80a7ae139642d09d70e77ca37e0a52.png)
 
 
 **如果结构中还包含输入类的DOM：**
@@ -1903,10 +1901,10 @@ persons: [
 
 > 这回造成的就不是性能浪费了，会直接导致页面的错误
 
-![在这里插入图片描述](Resources/vue2/c89eb1802c7a4698ba5b14ab0ab654d8.png)
+![插入新行后，输入框里的张三出现在老刘旁边，后续输入也错位。](Resources/vue2/c89eb1802c7a4698ba5b14ab0ab654d8.png)
 
 
-### 结论：
+#### 结论：
 
 * 最好使用每条数据的唯一标识作为key, 比如id、手机号、身份证号、学号等唯一值
 * 如果不存在对数据的逆序添加、逆序删除等破坏顺序操作，仅用于渲染列表用于展示，使用index作为key是没有问题的
@@ -1914,12 +1912,12 @@ persons: [
 
 > 来张尚硅谷的图，正经使用 key
 
-![在这里插入图片描述](Resources/vue2/e5b3f8a66d7441e5bcff0a2525266759.png)
+![按人员 ID 匹配新旧列表，新行单独创建，已有记录保留各自的输入框。](Resources/vue2/e5b3f8a66d7441e5bcff0a2525266759.png)
 
 
 <a id="section-15"></a>
 
-## 1.14 vue 监测data 中的 数据
+### 1.14 vue 监测data 中的 数据
 
 先来个案例引入一下：
 
@@ -1974,11 +1972,11 @@ persons: [
 
 点击更新马冬梅的信息，马冬梅的数据并没有发生改变。
 
-![在这里插入图片描述](Resources/vue2/6f16b316d8824ca897e55c70884463de.png)
+![直接按数组下标替换记录后，人员列表仍显示原来的数据。](Resources/vue2/6f16b316d8824ca897e55c70884463de.png)
 
 
 我们来看看控制台：
-![在这里插入图片描述](Resources/vue2/145a2298bba942c78f8d23f03fb21bdf.png)
+![控制台中第一条记录已变，左侧列表仍显示旧值。](Resources/vue2/145a2298bba942c78f8d23f03fb21bdf.png)
 
 
 控制台上的数据发生了改变，说明，这个更改的数据并没有被 vue 监测到。
@@ -2025,7 +2023,7 @@ persons: [
 2. 阻止 vue 在启动时生成生产提示。
 
 
-![在这里插入图片描述](Resources/vue2/024cbd8a706c451e9a1f6cc3916e426e.png)
+![示意图对照传入的 data 对象和 Vue 2 观察后添加的 getter、setter。](Resources/vue2/024cbd8a706c451e9a1f6cc3916e426e.png)
 
 
 > 讲一下解析模板后面的操作---》调用 set 方法时，就会去解析模板----->生成新的虚拟 DOM----->新旧DOM 对比 -----> 更新页面
@@ -2075,7 +2073,7 @@ persons: [
 4. 遍历
 
 
-![在这里插入图片描述](Resources/vue2/250a6e7fa0da45608997f2688e143d45.png)
+![控制台展开 Observer，可以看到 name 和 address 的 getter、setter。](Resources/vue2/250a6e7fa0da45608997f2688e143d45.png)
 
 
 **Vue.set 的使用**
@@ -2132,7 +2130,7 @@ vm.$set(target，propertyName/index，value)
 
 Vue.set() 或 vm.$set 有缺陷：
 
-![在这里插入图片描述](Resources/vue2/954f0312289748c189bac545b4463c63.png)
+![Vue.set 的目标对象提示：Vue 实例及其根数据对象均不适用。](Resources/vue2/954f0312289748c189bac545b4463c63.png)
 
 
 > 就是 vm 和 _data
@@ -2191,14 +2189,14 @@ Vue.set() 或 vm.$set 有缺陷：
 2. 阻止 vue 在启动时生成生产提示。
 
 
-![在这里插入图片描述](Resources/vue2/b2f270e6fed4408fb6709e960aea7953.png)
+![展开 hobby 数组后，各下标显示普通元素，数组对象另有观察标记。](Resources/vue2/b2f270e6fed4408fb6709e960aea7953.png)
 
 
 > 所以我们通过 vm._data.student.hobby[0] = 'aaa' // 不奏效
 >
 > vue 监测在数组那没有 getter 和 setter，所以监测不到数据的更改，也不会引起页面的更新
 
-![在这里插入图片描述](Resources/vue2/0e4c3d70f3e3492baaa2f391b0c26ec0.png)
+![按下标改写第一个爱好后，控制台已有新值，页面仍保留旧的爱好。](Resources/vue2/0e4c3d70f3e3492baaa2f391b0c26ec0.png)
 
 既然 vue 在对数组无法通过 getter 和 setter 进行数据监视，那 vue 到底如何监视数组数据的变化呢？
 
@@ -2206,7 +2204,7 @@ vue对数组的监测是通过 包装数组上常用的用于修改数组的方�
 
 vue官网的解释：
 
-![在这里插入图片描述](Resources/vue2/b003a83d94dd44e0ae93a87da8ab43d9.png)
+![Vue 2 文档列出的响应式数组变更方法包括 push、splice、sort 和 reverse。](Resources/vue2/b003a83d94dd44e0ae93a87da8ab43d9.png)
 
 
  **总结：**
@@ -2245,7 +2243,7 @@ Vue监视数据的原理：
 
 <a id="section-16"></a>
 
-## 1.15 收集表单数据
+### 1.15 收集表单数据
 
 若：<input type="text"/>，则v-model收集的是value值，用户输入的就是value值。
 
@@ -2382,7 +2380,7 @@ Vue监视数据的原理：
 1. 准备好一个容器
 
 
-![在这里插入图片描述](Resources/vue2/74583240fa094967b19441921634b304.png)
+![表单和 Vue DevTools 并排显示，可对照复选框的选中项与数组值。](Resources/vue2/74583240fa094967b19441921634b304.png)
 
 
 > 备注：v-model的三个修饰符：
@@ -2395,7 +2393,7 @@ Vue监视数据的原理：
 
 <a id="section-17"></a>
 
-## 1.16 过滤器（非重点）
+### 1.16 过滤器（非重点）
 
 定义：对要显示的数据进行特定格式化后再显示（适用于一些简单逻辑的处理）。
 
@@ -2475,7 +2473,7 @@ Vue监视数据的原理：
 
 <a id="section-18"></a>
 
-## 1.17 内置指令
+### 1.17 内置指令
 
 **v-text指令：**(使用的比较少)
 
@@ -2652,7 +2650,7 @@ Vue监视数据的原理：
 
 <a id="section-19"></a>
 
-## 1.18 自定义指令
+### 1.18 自定义指令
 
 需求1：定义一个v-big指令，和v-text功能类似，但会把绑定的数值放大10倍。
 
@@ -2807,15 +2805,15 @@ new Vue({
 
 <a id="section-20"></a>
 
-## 1.19 生命周期
+### 1.19 生命周期
 
-### 简介生命周期
+#### 简介生命周期
 
 Vue 实例有⼀个完整的⽣命周期，也就是从new Vue()、初始化事件(.once事件)和生命周期、编译模版、挂载Dom -> 渲染、更新 -> 渲染、卸载 等⼀系列过程，称这是Vue的⽣命周期。
 
 先来一张尚硅谷的图：
 
-![在这里插入图片描述](Resources/vue2/e4a8169c832443f2a78c6a1ae42a87b3.png)
+![Vue 2 生命周期图按顺序标出实例从创建、挂载、更新到销毁的各项钩子。](Resources/vue2/e4a8169c832443f2a78c6a1ae42a87b3.png)
 
 
 1. **beforeCreate（创建前）**：数据监测(getter和setter)和初始化事件还未开始，此时 data 的响应式追踪、event/watcher 都还没有被设置，也就是说不能访问到data、computed、watch、methods上的方法和数据。
@@ -2830,19 +2828,19 @@ Vue 实例有⼀个完整的⽣命周期，也就是从new Vue()、初始化事�
 
 > 来讲一下图中间大框框的内容
 
-![在这里插入图片描述](Resources/vue2/bf970362485848798ab093430b4162b8.png)
+![挂载前的流程分支根据 el 和 template 决定何时挂载、编译哪份模板。](Resources/vue2/bf970362485848798ab093430b4162b8.png)
 
 
 先判断有没有 **el** 这个配置项，没有就调用 vm.$mount(el)，如果两个都没有就一直卡着，显示的界面就是最原始的容器的界面。有 **el** 这个配置项，就进行判断有没有 template 这个配置项，没有 template 就将 el 绑定的容器编译为 vue 模板，来个对比图。
 
 没编译前的：
 
-![在这里插入图片描述](Resources/vue2/d2242a275b1c4abe98fbcf9623ff8152.png)
+![编译之前，页面标题仍显示双花括号表达式。](Resources/vue2/d2242a275b1c4abe98fbcf9623ff8152.png)
 
 
 编译后：
 
-![在这里插入图片描述](Resources/vue2/2c59b4bb3820404f87adf366e8582f91.png)
+![挂载后，页面与开发者工具中的标题都显示数值 1。](Resources/vue2/2c59b4bb3820404f87adf366e8582f91.png)
 
 
 这个 template 有啥用咧？
@@ -2851,10 +2849,10 @@ Vue 实例有⼀个完整的⽣命周期，也就是从new Vue()、初始化事�
 
 如果 el 绑定的容器没有任何内容，就一个空壳子，但在 Vue 实例中写了 template，就会编译解析这个 template 里的内容，生成虚拟 DOM，最后将 虚拟 DOM 转为 真实 DOM 插入页面（其实就可以理解为 template 替代了 el 绑定的容器的内容）。
 
-![在这里插入图片描述](Resources/vue2/b6de87cd2e44480a8cbe1ec82b867ca3.png)
+![HTML 文件中 id 为 root 的挂载元素没有子节点。](Resources/vue2/b6de87cd2e44480a8cbe1ec82b867ca3.png)
 
 
-![在这里插入图片描述](Resources/vue2/23762cb8feb340449fb0033abcff0a6d.png)
+![Vue 实例的 template 包含显示 n 的标题和执行加一操作的按钮。](Resources/vue2/23762cb8feb340449fb0033abcff0a6d.png)
 
 
 **第二种情况，没有 template：**
@@ -2864,9 +2862,9 @@ Vue 实例有⼀个完整的⽣命周期，也就是从new Vue()、初始化事�
 
 <a id="section-21"></a>
 
-## 1.20 非单文件组件
+### 1.20 非单文件组件
 
-### 基本使用
+#### 基本使用
 
 Vue中使用组件的三大步骤：
 
@@ -3072,7 +3070,7 @@ console.log(x === y); // false
 3. 第三步：编写组件标签
 
 
-### **几个注意点：**
+#### **几个注意点：**
 
 关于组件名：
 
@@ -3107,7 +3105,7 @@ console.log(x === y); // false
 const school = Vue.extend(options) 可简写为：const school = options
 
 
-### 组件的嵌套
+#### 组件的嵌套
 
 比较简单，直接展示代码：
 
@@ -3206,7 +3204,7 @@ const school = Vue.extend(options) 可简写为：const school = options
 9. 注册组件（局部）
 
 
-### VueComponent
+#### VueComponent
 
 * school组件本质是一个名为VueComponent的构造函数，且不是程序员定义的，是Vue.extend生成的。
 * 我们只需要写<school/>或<school></school>，Vue解析时会帮我们创建school组件的实例对象，即Vue帮我们执行的：new VueComponent(options)。
@@ -3218,20 +3216,20 @@ const school = Vue.extend(options) 可简写为：const school = options
 
 Vue 在哪管理 VueComponent
 
-![在这里插入图片描述](Resources/vue2/4039bc27eaff4463be9dd5c037993b77.png)
+![控制台的 $children 列表中有两个 VueComponent 子实例。](Resources/vue2/4039bc27eaff4463be9dd5c037993b77.png)
 
 
-### 一个重要的内置关系
+#### 一个重要的内置关系
 
 * 一个重要的内置关系：VueComponent.prototype.__proto__ === Vue.prototype
 * 为什么要有这个关系：让组件实例对象（vc）可以访问到 Vue原型上的属性、方法。
 
-![在这里插入图片描述](Resources/vue2/9f3398cb2cfb4b169951adb53236ad60.png)
+![原型链示意图把组件实例、VueComponent.prototype 和 Vue.prototype 连接起来。](Resources/vue2/9f3398cb2cfb4b169951adb53236ad60.png)
 
 
 <a id="section-22"></a>
 
-## 1.21 单文件组件
+### 1.21 单文件组件
 
 单文件组件就是将一个组件的代码写在 .vue 这种格式的文件中，webpack 会将 .vue 文件解析成 html,css,js这些形式。
 
@@ -3368,11 +3366,11 @@ new Vue({
 
 <a id="section-23"></a>
 
-# 2. vue脚手架，自定义事件，插槽等复杂内容
+## 2. vue脚手架，自定义事件，插槽等复杂内容
 
 <a id="section-24"></a>
 
-## 2.1 脚手架
+### 2.1 脚手架
 
 > 使用前置：
 >
@@ -3388,7 +3386,7 @@ new Vue({
 >
 > npm run serve
 
-### 脚手架文件结构
+#### 脚手架文件结构
 
 ```
 ├── node_modules
@@ -3410,7 +3408,7 @@ new Vue({
 ```
 
 
-### 脚手架demo
+#### 脚手架demo
 
 components:
 
@@ -3471,7 +3469,7 @@ new Vue({
 
 接下来就要详细讲解 main.js 中的 render 函数
 
-### render函数
+#### render函数
 
 > 插入一个小知识：
 
@@ -3493,7 +3491,7 @@ import Vue from 'vue'
 
 我们通过 import 导入第三方库，在第三方库的 package.json 文件中确定了我们引入的是哪个文件
 
-![在这里插入图片描述](Resources/vue2/de478c338b1643d4898b8eddbf489197.png)
+![package.json 的 module 字段指向 dist/vue.runtime.esm.js。](Resources/vue2/de478c338b1643d4898b8eddbf489197.png)
 
 
 通过 module 确定了我们要引入的文件。
@@ -3514,7 +3512,7 @@ new Vue({
 
 如果这样子写，运行的话会引发如下的报错
 
-![在这里插入图片描述](Resources/vue2/b2b8ecbfb1784360a12057d3c019a726.png)
+![控制台提示运行时构建缺少模板编译器。](Resources/vue2/b2b8ecbfb1784360a12057d3c019a726.png)
 
 
 报错的意思是，是在使用运行版本的 vue ，没有模板解析器。
@@ -3549,7 +3547,7 @@ new Vue({
 6. createElement 能创建具体的元素
 
 
-![在这里插入图片描述](Resources/vue2/4c32e5e48f2d493a94976a4810abc5fd.png)
+![使用 render 创建的页面显示 hello。](Resources/vue2/4c32e5e48f2d493a94976a4810abc5fd.png)
 
 
 因为 render 函数内并没有用到 this，所以可以简写成箭头函数。
@@ -3633,12 +3631,12 @@ let obj = {
   * vue.runtime.xxx.js是运行版的Vue，只包含：核心功能；没有模板解析器。
 * 因为vue.runtime.xxx.js没有模板解析器，所以不能使用template配置项，需要使用render函数接收到的createElement函数去指定具体内容。
 
-### 修改脚手架的默认配置
+#### 修改脚手架的默认配置
 
 * 使用vue inspect > output.js可以查看到Vue脚手架的默认配置。
 * 使用vue.config.js可以对脚手架进行个性化定制，详情见：https://cli.vuejs.org/zh
 
-### 脚手架中的index.html
+#### 脚手架中的index.html
 
 ```html
 <!DOCTYPE html>
@@ -3682,9 +3680,9 @@ let obj = {
 
 <a id="section-25"></a>
 
-## 2.2 vue 零碎的一些知识
+### 2.2 vue 零碎的一些知识
 
-### ref属性
+#### ref属性
 
 * 被用来给元素或子组件注册引用信息（id的替代者）
 * 应用在html标签上获取的是真实DOM元素，应用在组件标签上是组件实例对象（vc）
@@ -3735,7 +3733,7 @@ let obj = {
 4. School组件的实例对象（vc）
 
 
-### props配置项
+#### props配置项
 
 1. 功能：让组件接收外部传过来的数据
 
@@ -3868,7 +3866,7 @@ export default {
 2. 必须要传的
 
 
-### mixin(混入)
+#### mixin(混入)
 
 混入 (mixin) 提供了一种非常灵活的方式，来分发 Vue 组件中的可复用功能。一个混入对象可以包含任意组件选项。当组件使用混入对象时，所有混入对象的选项将被“混合”进入该组件本身的选项。
 
@@ -3990,7 +3988,7 @@ vm.conflicting() // => "from self"
 > 全局混入不建议使用
 
 
-### 插件
+#### 插件
 
 插件通常用来为 Vue 添加全局功能。插件的功能范围没有严格的限制。
 
@@ -4117,7 +4115,7 @@ Vue.use(plugin)
 
 然后就可以在别的组件使用插件里的功能了。
 
-### scoped样式
+#### scoped样式
 
 1. 作用：让样式在局部生效，防止冲突。
 2. 写法：```<style scoped>```
@@ -4135,36 +4133,19 @@ Vue.use(plugin)
 </style>
 ```
 
-### 总结TodoList案例
+#### 总结TodoList案例
 
-1. 组件化编码流程：
-
-       (1).拆分静态组件：组件要按照功能点拆分，命名不要与html元素冲突。
-
-       (2).实现动态组件：考虑好数据的存放位置，数据是一个组件在用，还是一些组件在用：
-
-               1).一个组件在用：放在组件自身即可。
-
-               2). 一些组件在用：放在他们共同的父组件上（<span style="color:red">状态提升</span>）。
-
-       (3).实现交互：从绑定事件开始。
-
-2. props适用于：
-
-       (1).父组件 ==> 子组件 通信
-
-       (2).子组件 ==> 父组件 通信（要求父先给子一个函数）
-
-3. 使用v-model时要切记：v-model绑定的值不能是props传过来的值，因为props是不可以修改的！
-
-4. props传过来的若是对象类型的值，修改对象中的属性时Vue不会报错，但不推荐这样做。
+1. 按功能拆分组件，组件名与原生 HTML 元素名区分开。
+2. 单个组件使用的状态留在该组件。多个组件共享的状态放在最近的共同父组件，通过 props 向下传。
+3. 子组件通知父组件修改数据时，可以触发事件或调用父组件传入的回调。
+4. 使用 v-model 时选择可写的本地状态。对象型 prop 的嵌套属性也应由拥有数据的组件负责修改。
 
 
 <a id="section-26"></a>
 
-## 2.3 浏览器本地存储
+### 2.3 浏览器本地存储
 
-### Cookie
+#### Cookie
 
 Cookie是最早被提出来的本地存储方式，在此之前，服务端是无法判断网络中的两个请求是否是同一用户发起的，为解决这个问题，Cookie就出现了。Cookie 是存储在用户浏览器中的一段不超过 4 KB 的字符串。它由一个名称（Name）、一个值（Value）和其它几个用 于控制 Cookie 有效期、安全性、使用范围的可选属性组成。不同域名下的 Cookie 各自独立，浏览器按 Cookie 的 Domain、Path、Secure、SameSite、过期时间和请求凭据等规则决定是否发送，并非当前域名下全部 Cookie 都发送。
 
@@ -4185,7 +4166,7 @@ Cookie是最早被提出来的本地存储方式，在此之前，服务端是�
 后续符合 Cookie 发送条件的请求会携带 Cookie 请求头；服务器还必须验证会话标识及有效期，不能仅凭收到 Cookie 就认定已登录。
 
 
-![在这里插入图片描述](Resources/vue2/e29b7e0bef784bc5b6b8ed50b0d8a509.png)
+![服务器在响应中设置 Cookie，浏览器在后续匹配的请求中将它发回。](Resources/vue2/e29b7e0bef784bc5b6b8ed50b0d8a509.png)
 
 
 **Cookie 的安全边界**
@@ -4195,7 +4176,7 @@ Cookie 是客户端输入，服务器不能无条件信任。HttpOnly 阻止页�
 > 注意：千万不要使用 Cookie 存储重要且隐私的数据！比如用户的身份信息、密码等。
 
 
-### Session
+#### Session
 
 Session是另一种记录客户状态的机制，不同的是Cookie保存在客户端浏览器中，而Session保存在服务器上。客户端浏览器访问服务器的时候，服务器把客户端信息以某种形式记录在服务器上。这就是Session。客户端浏览器再次访问时只需要从该Session中查找该客户的状态就可以了Session 不是特殊的 Cookie；Cookie 可以保存用于查找服务端 Session 的标识。cookie是保存在客户端的，而session是保存在服务端。
 
@@ -4206,18 +4187,18 @@ Session是另一种记录客户状态的机制，不同的是Cookie保存在客�
 当客户端第一次请求服务器的时候，服务器生成一份session保存在服务端，将该数据(session)的id以cookie的形式传递给客户端；以后的每次请求，浏览器都会自动的携带cookie来访问服务器(session数据id)。
 >图示：
 
-![在这里插入图片描述](Resources/vue2/18768cbd3ece4e73b98c8e3be8cec422.png)
+![浏览器保存会话 ID，服务器按这个 ID 查找对应的会话数据。](Resources/vue2/18768cbd3ece4e73b98c8e3be8cec422.png)
 >session我觉得可以简单理解为一个表，根据cookie传来的值查询表中的内容
 
 **session 标准工作流程**
 
-![在这里插入图片描述](Resources/vue2/10472e8e03924340a452523ae678de02.png)
+![时序图展示登录、下发会话 Cookie 和后续请求查找会话的先后顺序。](Resources/vue2/10472e8e03924340a452523ae678de02.png)
 
 
-我在 node.js 中详细演示了一遍 session 的使用，具体看了另一篇博客：https://blog.csdn.net/hangao233/article/details/123089029
+在浏览器的网络面板观察登录响应和下一次请求，找出服务器设置和浏览器回传会话 Cookie 的位置。可跟着[登录与会话练习](登录认证与权限控制.md#section-2)操作。
 
 
-### LocalStorage
+#### LocalStorage
 
 LocalStorage是HTML5新引入的特性，由于有的时候我们存储的信息较大，Cookie就不能满足我们的需求，这时候LocalStorage就派上用场了。
 
@@ -4270,7 +4251,7 @@ localStorage.key(index)
 - 在网站中的用户浏览信息也会存储在LocalStorage中，还有网站的一些不常变动的个人信息等也可以存储在本地的LocalStorage中
 
 
-### SessionStorage
+#### SessionStorage
 
 SessionStorage和LocalStorage都是在HTML5才提出来的存储方案，SessionStorage 主要用于临时保存同一窗口(或标签页)的数据，刷新页面时不会删除，关闭窗口或标签页之后将会删除这些数据。
 
@@ -4419,7 +4400,7 @@ sessionStorage.key(index)
 
 <a id="section-27"></a>
 
-## 2.4 组件自定义事件
+### 2.4 组件自定义事件
 
 组件自定义事件是一种组件间通信的方式，适用于：<strong style="color:red">子组件 ===> 父组件</strong>
 
@@ -4659,7 +4640,7 @@ this.$off('atguigu') // See note 1 below.
 
 <a id="section-28"></a>
 
-## 2.5 全局事件总线
+### 2.5 全局事件总线
 
 1. 一种组件间通信的方式，适用于<span style="color:red">任意组件间通信</span>。
 
@@ -4785,15 +4766,15 @@ Student.vue
 
 ```
 
-![在这里插入图片描述](Resources/vue2/86238df578224c798ab772db2798b85c.png)
+![多个组件通过同一事件总线订阅同一名称的事件。](Resources/vue2/86238df578224c798ab772db2798b85c.png)
 
 
-![在这里插入图片描述](Resources/vue2/5aeffb62c4f3462ea9b5fb7b98a1b0da.png)
+![每个事件名对应一组监听器，发出事件时会调用匹配的回调。](Resources/vue2/5aeffb62c4f3462ea9b5fb7b98a1b0da.png)
 
 
 <a id="section-29"></a>
 
-## 2.6 消息订阅与发布
+### 2.6 消息订阅与发布
 
 1. 一种组件间通信的方式，适用于<span style="color:red">任意组件间通信</span>。
 
@@ -4927,7 +4908,7 @@ mounted() {
 
 <a id="section-30"></a>
 
-## 2.7 nextTick
+### 2.7 nextTick
 
 1. 语法：```this.$nextTick(回调函数)```
 2. 作用：在下一次 DOM 更新结束后执行其指定的回调。
@@ -4944,11 +4925,11 @@ this.$nextTick(() => {
 
 <a id="section-31"></a>
 
-## 2.8 Vue封装的过度与动画
+### 2.8 Vue封装的过度与动画
 
 1. 作用：在插入、更新或移除 DOM元素时，在合适的时候给元素添加样式类名。
 2. 图示：
-![在这里插入图片描述](Resources/vue2/9ce811248ee34fb8aa96fa0d1e6e2747.png)
+![进入和离开各分为起始、活动和结束阶段，透明度随类名切换而改变。](Resources/vue2/9ce811248ee34fb8aa96fa0d1e6e2747.png)
 
 
 4. 写法：
@@ -5160,11 +5141,11 @@ this.$nextTick(() => {
 
 <a id="section-32"></a>
 
-## 2.9 vue脚手架配置代理
+### 2.9 vue脚手架配置代理
 可以用来解决跨域的问题
-![在这里插入图片描述](Resources/vue2/01ae5e73323a4c83b097ea9705c90dbf.png)
+![浏览器请求同源的 8080 端口，开发代理再把请求转给 5000 端口的服务器。](Resources/vue2/01ae5e73323a4c83b097ea9705c90dbf.png)
 > ajax 是前端技术，你得有浏览器，才有window对象，才有xhr，才能发ajax请求，服务器之间通信就用传统的http请求就行了。
-### 方法一
+#### 方法一
 
     在vue.config.js中添加如下配置：
 
@@ -5180,7 +5161,7 @@ devServer:{
 2. 缺点：不能配置多个代理，不能灵活的控制请求是否走代理。
 3. 工作方式：若按照上述配置代理，当请求了前端不存在的资源时，那么该请求会转发给服务器 （优先匹配前端资源）
 
-### 方法二
+#### 方法二
 
     编写vue.config.js配置具体代理规则：
 
@@ -5222,7 +5203,7 @@ module.exports = {
 
 <a id="section-33"></a>
 
-## 2.10 slot插槽
+### 2.10 slot插槽
 
 1. 作用：让父组件可以向子组件指定位置插入html结构，也是一种组件间通信的方式，适用于 <strong style="color:red">父组件 ===> 子组件</strong> 。
 
@@ -5334,27 +5315,27 @@ module.exports = {
 
 <a id="section-34"></a>
 
-# 3. VUEX
+## 3. VUEX
 
 原理图：
 
-![在这里插入图片描述](Resources/vue2/b892bbf299b94d1db68bf657b5e0746a.png)
+![Vuex 中，组件分发 action，action 提交 mutation，状态变化后组件重新渲染。](Resources/vue2/b892bbf299b94d1db68bf657b5e0746a.png)
 
 <a id="section-35"></a>
 
-## 3.1 概念
+### 3.1 概念
 
-        在Vue中实现集中式状态（数据）管理的一个Vue插件，对vue应用中多个组件的共享状态进行集中式的管理（读/写），也是一种组件间通信的方式，且适用于任意组件间通信。
+Vuex 的 store 集中保存跨组件共享的状态。多个组件可以读取同一份状态，并通过提交 mutation 更新它。
 
 <a id="section-36"></a>
 
-## 3.2 何时使用？
+### 3.2 何时使用？
 
         多个组件需要共享数据时
 
 <a id="section-37"></a>
 
-## 3.3 搭建vuex环境
+### 3.3 搭建vuex环境
 
 1. 创建文件：```src/store/index.js```
 
@@ -5416,7 +5397,7 @@ module.exports = {
 
 <a id="section-38"></a>
 
-##    3.4 基本使用
+###    3.4 基本使用
 
 1. 初始化数据、配置```actions```、配置```mutations```，操作文件```store.js```
 
@@ -5610,7 +5591,7 @@ Count.vue
 
 <a id="section-39"></a>
 
-## 3.5 getters的使用
+### 3.5 getters的使用
 
 1. 概念：当state中的数据需要经过加工后再使用时，可以使用getters加工。
 
@@ -5641,7 +5622,7 @@ Count.vue
 
 <a id="section-40"></a>
 
-## 3.6 四个map方法的使用
+### 3.6 四个map方法的使用
 导入
 
 ```js
@@ -5791,7 +5772,7 @@ button {
 
 <a id="section-41"></a>
 
-## 3.7 模块化+命名空间
+### 3.7 模块化+命名空间
 
 1. 目的：让代码更好维护，让多种数据分类更加明确。
 
@@ -6181,14 +6162,14 @@ person.vue
 
 <a id="section-42"></a>
 
-# 4. 路由
+## 4. 路由
 
 1. 理解： 一个路由（route）就是一组映射关系（key - value），多个路由需要路由器（router）进行管理。
 2. 前端路由：key是路径，value是组件。
 
 <a id="section-43"></a>
 
-## 4.1 基本使用
+### 4.1 基本使用
 
 1. 安装vue-router，命令：```npm i vue-router@3```
 
@@ -6243,7 +6224,7 @@ person.vue
 
 <a id="section-44"></a>
 
-## 4.2 几个注意点
+### 4.2 几个注意点
 
 1. 路由组件通常存放在```pages```文件夹，一般组件通常存放在```components```文件夹。
 2. 通过切换，“隐藏”了的路由组件，默认是被销毁掉的，需要的时候再去挂载。
@@ -6253,7 +6234,7 @@ person.vue
 
 <a id="section-45"></a>
 
-## 4.3 多级路由（多级路由）
+### 4.3 多级路由（多级路由）
 
 1. 配置路由规则，使用children配置项：
 
@@ -6302,7 +6283,7 @@ person.vue
 
 <a id="section-46"></a>
 
-## 4.4 路由的query参数
+### 4.4 路由的query参数
 
 1. 传递参数
 
@@ -6337,7 +6318,7 @@ person.vue
 
 <a id="section-47"></a>
 
-## 4.5 命名路由
+### 4.5 命名路由
 
 1. 作用：可以简化路由的跳转。
 
@@ -6400,7 +6381,7 @@ const route =       {
 
 <a id="section-48"></a>
 
-## 4.6 路由的params参数
+### 4.6 路由的params参数
 
 1. 配置路由，声明接收params参数
 
@@ -6468,7 +6449,7 @@ const route =    {
 
 <a id="section-49"></a>
 
-## 4.7 路由的props配置
+### 4.7 路由的props配置
 
 作用：让路由组件更方便的收到参数
 
@@ -6536,7 +6517,7 @@ export default {
 
 <a id="section-50"></a>
 
-## 4.8 ```<router-link>```的replace属性
+### 4.8 ```<router-link>```的replace属性
 
 1. 作用：控制路由跳转时操作浏览器历史记录的模式
 2. 浏览器的历史记录有两种写入方式：分别为```push```和```replace```，```push```是追加历史记录，```replace```是替换当前记录。路由跳转时候默认为```push```
@@ -6544,7 +6525,7 @@ export default {
 
 <a id="section-51"></a>
 
-## 4.9 编程式路由导航
+### 4.9 编程式路由导航
 
 1. 作用：不借助```<router-link> ```实现路由跳转，让路由跳转更加灵活
 
@@ -6582,7 +6563,7 @@ export default {
 
 <a id="section-52"></a>
 
-## 4.10 缓存路由组件
+### 4.10 缓存路由组件
 
 1. 作用：让不展示的路由组件保持挂载，不被销毁。
 
@@ -6598,7 +6579,7 @@ export default {
 
 <a id="section-53"></a>
 
-## 4.11 两个新的生命周期钩子
+### 4.11 两个新的生命周期钩子
 
 作用：KeepAlive 缓存的组件进入或离开活动状态时触发，不限于路由组件。
 具体名字：
@@ -6609,7 +6590,7 @@ export default {
 
 <a id="section-54"></a>
 
-## 4.12 路由守卫
+### 4.12 路由守卫
 
 1. 作用：对路由进行权限控制
 
@@ -6770,7 +6751,7 @@ const routeOptions = {
 
 1. 判断当前路由是否需要进行权限控制
 
-![在这里插入图片描述](Resources/vue2/d8b1f996e81a48a2a33a41fce71c25d5.png)
+![路由记录中的 beforeEnter 检查目标路由的访问条件。](Resources/vue2/d8b1f996e81a48a2a33a41fce71c25d5.png)
 
 5. 组件内守卫：
 >在具体组件内写守卫
@@ -6790,11 +6771,11 @@ const componentOptions = {
 1. 进入守卫：通过路由规则，进入该组件时被调用
 2. 离开守卫：通过路由规则，离开该组件时被调用
 
-![在这里插入图片描述](Resources/vue2/a1180709cc80417c9266343e7ec1637e.png)
+![组件中分别定义进入和离开时触发的路由守卫。](Resources/vue2/a1180709cc80417c9266343e7ec1637e.png)
 
 <a id="section-55"></a>
 
-## 4.13 路由器的两种工作模式
+### 4.13 路由器的两种工作模式
 
 1. 对于一个url来说，什么是hash值？—— #及其后面的内容就是hash值。
 
@@ -6813,7 +6794,7 @@ const componentOptions = {
    3. 应用部署上线时需要后端人员支持，解决刷新页面服务端404的问题。
 
 
-![在这里插入图片描述](Resources/vue2/f0f05b4791944844a8ea9d496e2710f9.png)
+![Vue Router 配置将 mode 设为 history，使用不带井号的路由地址。](Resources/vue2/f0f05b4791944844a8ea9d496e2710f9.png)
 
 
 参考文章：

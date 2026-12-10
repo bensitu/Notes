@@ -39,12 +39,12 @@
 * 创建一个Maven的web工程
 * pom.xml添加SSM需要的依赖jar包
 * 编写Web项目的入口配置类，实现`AbstractAnnotationConfigDispatcherServletInitializer`重写以下方法
-  * getRootConfigClasses()	：返回Spring的配置类->需要==SpringConfig==配置类
-  * getServletConfigClasses() ：返回SpringMVC的配置类->需要==SpringMvcConfig==配置类
+  * getRootConfigClasses()	：返回Spring的配置类->需要SpringConfig配置类
+  * getServletConfigClasses() ：返回SpringMVC的配置类->需要SpringMvcConfig配置类
   * getServletMappings()      : 设置SpringMVC请求拦截路径规则
   * getServletFilters()       ：设置过滤器，解决POST请求中文乱码问题
 
-(2)SSM整合[==重点是各个配置的编写==]
+(2)SSM整合[重点是各个配置的编写]
 
 * SpringConfig
   * 标识该类为配置类 @Configuration
@@ -644,9 +644,9 @@ SSM整合以及功能模块开发完成后，接下来，我们在上述案例�
 
 所以我们就想能不能将返回结果的数据进行统一，具体如何来做，大体的思路为:
 
-* 为了封装返回的结果数据:==创建结果模型类，封装数据到data属性中==
-* 为了封装返回的数据是何种操作及是否操作成功:==封装操作结果到code属性中==
-* 操作失败后为了封装返回的错误信息:==封装特殊消息到message(msg)属性中==
+* 为了封装返回的结果数据:创建结果模型类，封装数据到data属性中
+* 为了封装返回的数据是何种操作及是否操作成功:封装操作结果到code属性中
+* 操作失败后为了封装返回的错误信息:封装特殊消息到message(msg)属性中
 
 ![1630654293972](Resources/1630654293972.png)
 
@@ -660,7 +660,7 @@ public class Result{
 }
 ```
 
-**注意:**Result类名及类中的字段并不是固定的，可以根据需要自行增减提供若干个构造方法，方便操作。
+Result类名及类中的字段并不是固定的，可以根据需要自行增减提供若干个构造方法，方便操作。
 
 ### 2.2 表现层与前端数据传输协议实现
 
@@ -747,7 +747,7 @@ public class Code {
 
 这里的 20011、50001 等都是响应体中的业务编号，不是 HTTP 状态码。后续异常示例分别设置 HTTP 400 与 500；真实接口中，资源不存在宜返回 404，成功创建可返回 201。返回空列表仍是查询成功。Axios 对默认的非 2xx 响应进入 catch，需要同时处理网络错误和业务错误。
 
-**注意:**code类中的常量设计也不是固定的，可以根据需要自行增减，例如将查询再进行细分为GET_OK,GET_ALL_OK,GET_PAGE_OK等。
+code类中的常量设计也不是固定的，可以根据需要自行增减，例如将查询再进行细分为GET_OK,GET_ALL_OK,GET_PAGE_OK等。
 
 ##### 步骤3:修改Controller类的返回值
 
@@ -858,7 +858,7 @@ public Result getById(@PathVariable Integer id) {
 
 2. 异常的种类很多，表现层如何将所有的异常都处理到呢?
 
-   ==异常分类==
+   异常分类
 
 3. 表现层处理异常，每个方法中单独书写，代码书写量巨大且意义不强，如何解决?
 
@@ -912,7 +912,7 @@ public class ProjectExceptionAdvice {
 2. 除了自定义的异常处理器，保留对Exception类型的异常处理，用于处理非预期的异常
 
 
-==确保SpringMvcConfig能够扫描到异常处理器类==
+确保SpringMvcConfig能够扫描到异常处理器类
 
 ##### 步骤2:让程序抛出异常
 
@@ -968,11 +968,11 @@ public class ProjectExceptionAdvice {
 
 | 名称 | @RestControllerAdvice              |
 | ---- | ---------------------------------- |
-| 类型 | ==类注解==                         |
+| 类型 | 类注解                         |
 | 位置 | Rest风格开发的控制器增强类定义上方 |
 | 作用 | 为Rest风格开发的控制器类做增强     |
 
-**说明:**此注解自带@ResponseBody注解与@Component注解，具备对应的功能
+`@RestControllerAdvice` 组合了 `@ControllerAdvice` 与 `@ResponseBody`。异常处理方法的返回值可通过消息转换器写入响应体。
 
 ![1630659060451](Resources/1630659060451.png)
 
@@ -980,11 +980,11 @@ public class ProjectExceptionAdvice {
 
 | 名称 | @ExceptionHandler                                            |
 | ---- | ------------------------------------------------------------ |
-| 类型 | ==方法注解==                                                 |
+| 类型 | 方法注解                                                 |
 | 位置 | 专用于异常处理的控制器方法上方                               |
 | 作用 | 设置指定异常的处理方案，功能等同于控制器方法，<br/>出现异常后终止原始控制器执行,并转入当前方法执行 |
 
-**说明：**此类方法可以根据处理的异常不同，制作多个方法分别处理对应的异常
+此类方法可以根据处理的异常不同，制作多个方法分别处理对应的异常
 
 ### 3.3 项目异常处理方案
 
@@ -2355,7 +2355,7 @@ public class ProjectInterceptor implements HandlerInterceptor {
 5. 原始方法调用完成后执行的内容
 
 
-**注意:**拦截器类要被SpringMVC容器扫描到。
+拦截器类要被SpringMVC容器扫描到。
 
 ##### 步骤2:配置拦截器类
 
@@ -2465,9 +2465,7 @@ public class SpringMvcConfig implements WebMvcConfigurer {
 
 当有拦截器后，请求会先进入preHandle方法，
 
-    如果方法返回true，则放行继续执行后面的handle[controller的方法]和后面的方法
-
-    如果返回false，则直接跳过后面方法的执行。
+`preHandle` 返回 true 时，请求继续交给下一个拦截器或控制器。返回 false 时，当前拦截器中止后续处理，并负责给客户端适当的响应。
 
 ### 5.3 拦截器参数
 
@@ -2552,7 +2550,7 @@ ex:如果处理器执行过程中出现异常对象，可以针对异常情况�
 
 因为我们现在已经有全局异常处理器类，所以该参数的使用率也不高。
 
-这三个方法中，最常用的是==preHandle==,在这个方法中可以通过返回值来决定是否要进行放行，我们可以把业务逻辑放在该方法中，如果满足业务则返回true放行，不满足则返回false拦截。
+这三个方法中，最常用的是preHandle,在这个方法中可以通过返回值来决定是否要进行放行，我们可以把业务逻辑放在该方法中，如果满足业务则返回true放行，不满足则返回false拦截。
 
 ### 5.4 拦截器链配置
 
@@ -2632,4 +2630,4 @@ postHandle:与配置顺序相反，可能不运行
 
 afterCompletion:与配置顺序相反，可能不运行。
 
-这个顺序不太好记，最终只需要把握住一个原则即可:==以最终的运行结果为准==
+这个顺序不太好记，最终只需要把握住一个原则即可:以最终的运行结果为准
